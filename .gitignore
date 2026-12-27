@@ -13,3 +13,6 @@
 !tests/Check-Assistant.ps1
 !tools/render_guide.py
 !tools/guide.css
+!KIT.txt
+!tools/guide.js
+!tests/test_handbook.py

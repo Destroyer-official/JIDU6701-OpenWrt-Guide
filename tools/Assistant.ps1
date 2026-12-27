@@ -44,7 +44,11 @@ function New-OfflineKit {
     $out=Join-Path $Root ('JIDU6701-offline-25.12.7-'+[guid]::NewGuid().ToString('N').Substring(0,8)+'.zip')
     $zip=[IO.Compression.ZipFile]::Open($out,'Create')
     try {
-        foreach ($file in @('START.cmd','GUIDE.html','README.md','tools/Assistant.ps1','tools/check_image.py','docs/stock.md','docs/hotspot.md','docs/upgrade.md','docs/backups.md','docs/windows.md','docs/troubleshooting.md','docs/test-record.md',"firmware/$ImageName")) {
+        $entries=Get-Content -LiteralPath (Join-Path $Root 'KIT.txt')
+        foreach ($entry in $entries) {
+            if ($entry -cnotmatch '^(KIT\.txt|START\.cmd|README\.md|GUIDE\.html|(?:docs|tools|tests)/[A-Za-z0-9_-]+\.(?:md|js|css|ps1|py))$') {throw 'Invalid public file list.'}
+        }
+        foreach ($file in @($entries)+"firmware/$ImageName") {
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $Root $file),$file)
         }
     } finally {$zip.Dispose()}
