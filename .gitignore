@@ -7,3 +7,9 @@
 !tools/check_image.py
 !tests/
 !tests/test_check_image.py
+!START.cmd
+!GUIDE.html
+!tools/Assistant.ps1
+!tests/Check-Assistant.ps1
+!tools/render_guide.py
+!tools/guide.css

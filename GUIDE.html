@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIDU6701 • OpenWrt field guide</title><style>*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;color:#163047;background:#f3f6f6;font:17px/1.65 system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:230px minmax(0,840px);gap:40px;max-width:1180px;padding:36px;margin:auto}
+nav{position:sticky;top:32px;align-self:start;max-height:90vh;overflow:auto}
+nav strong{font:800 26px/1.3 system-ui;letter-spacing:-1px}
+small{display:block;color:#086b61;font:bold 12px/1.5 monospace;letter-spacing:1.5px}
+nav small{margin:4px 0 24px}nav a{display:block;padding:10px 4px;border-top:1px solid #cedcdd;text-decoration:none;color:#193248;font-size:15px}
+nav a:hover,nav a:focus{background:#e2eeec}nav b{color:#087167;font:13px monospace;margin-right:12px}
+nav p,footer{font-size:14px;color:#4c6472}
+main{min-width:0}header,section{padding:clamp(20px,4vw,48px);border-radius:18px;background:white;margin-bottom:20px}
+header{background:#102e43;color:#fff}
+header small{color:#83e9d2}header p{color:#d4e7eb;max-width:53ch}
+h1,h2,h3{line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+header h1{font-size:clamp(34px,5vw,60px);margin:1.5rem 0}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#98ead8;margin-top:28px}
+.flow span{padding:6px 12px;border:1px solid #55808b;border-radius:8px;font-size:14px;color:white}
+aside{border-left:5px solid #c87e1e;background:#fff1d7;padding:18px 24px;margin-bottom:20px;color:#5b3702}
+section{border:1px solid #dce6e7}section:target{border-color:#248477}
+section h1{font-size:32px;margin-top:12px}h2{font-size:23px;margin:1.5em 0 .6em}
+a{color:#00695f;text-underline-offset:3px}code,pre{font: .91em/1.55 Consolas,monospace;overflow-wrap:anywhere;background:#edf4f4;border-radius:5px;padding:2px 4px}
+pre{padding:16px;white-space:pre-wrap}li{padding-left:5px;margin-bottom:10px}li::marker{color:#00766a;font-weight:bold}ol,ul{padding-left:24px}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:.93em;width:100%}td,th{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #dce6e7}
+th{background:#e6f3ef;color:#095f55}td:first-child{font-weight:600;min-width:7em}
+@media(max-width:850px){.wrap{display:block;padding:14px}nav{position:static;max-height:none;margin-bottom:14px}nav a{display:inline-block;padding:5px 10px;border:0}nav p{display:none}nav small{margin-bottom:10px}td,th{padding:8px}table{font-size:14px}}
+@media print{nav{display:none}.wrap{display:block;padding:0}body{background:white;font-size:10.5pt}header,section{padding:0;border:none}header,header p,header small,.flow span{background:white;color:black}.flow{color:black}section:not(:first-of-type){break-before:page}h1,h2,h3,small{break-after:avoid}tr,pre,li{break-inside:avoid}.scroll{overflow:visible}a{color:inherit}}
+</style></head>
+<body><div class="wrap"><nav aria-label="Chapters"><strong>JIDU6701</strong>
+<small>OPENWRT FIELD GUIDE</small><a href="#start"><b>00</b>Overview</a><a href="#stock"><b>01</b>Stock Jio devices</a><a href="#windows"><b>02</b>Windows assistant</a><a href="#backups"><b>03</b>Backup & restore</a><a href="#upgrade"><b>04</b>Upgrade OpenWrt</a><a href="#hotspot"><b>05</b>Hotspot setup</a><a href="#troubleshooting"><b>06</b>Fix a connection</a><a href="#test-record"><b>07</b>Test evidence</a>
+<p>Offline edition · 1.0<br>Use Ctrl + P to print.</p></nav>
+<main><header><small>JIO AIRFIBER &nbsp; / &nbsp; INDEPENDENT GUIDE</small>
+<h1>One phone.<br>Wi-Fi for the home.</h1>
+<p>Set up a JIDU6701 running OpenWrt. Save your settings, verify an upgrade and connect a wired PC.</p>
+<div class="flow"><span>Phone · 5 GHz</span> → <span>OpenWrt</span> → <span>Wi-Fi + Ethernet</span></div>
+</header><aside><b>Check the login screen first.</b> If it says Jio AirFiber Home Gateway, <a href="#stock">start with the stock device checks</a>. The upgrade file is for compatible OpenWrt systems only.</aside>
+<section id="start"><small>CHAPTER 00 / OVERVIEW</small><h2>Start with the screen you see</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Your device</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jio AirFiber Home Gateway</td>
+<td><a href="#stock">Stock firmware and hardware checks</a>. Stop before uploading any OpenWrt image.</td>
+</tr>
+<tr>
+<td>OpenWrt LuCI, already working</td>
+<td><a href="#hotspot">Configure the phone and family networks</a></td>
+</tr>
+<tr>
+<td>OpenWrt LuCI, due for an update</td>
+<td><a href="#upgrade">Back up, verify and upgrade</a></td>
+</tr>
+<tr>
+<td>No connection or unsure about the model</td>
+<td><a href="#troubleshooting">Diagnose before changing anything</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The sticker and OpenWrt use different names.</strong> Confirm the complete identity before an upgrade.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Tested value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail model</td>
+<td>JIDU6701</td>
+</tr>
+<tr>
+<td>OpenWrt model</td>
+<td>JioRouter AX6000 JIDU6J01</td>
+</tr>
+<tr>
+<td>Board ID</td>
+<td><code>jiorouter,ax6000-jidu6j01</code></td>
+</tr>
+<tr>
+<td>Target</td>
+<td><code>mediatek/filogic</code></td>
+</tr>
+<tr>
+<td>Image profile</td>
+<td><code>jiorouter_ax6000-jidu6j01</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/openwrt/openwrt/blob/main/target/linux/mediatek/image/filogic.mk">OpenWrt source definition</a> · <a href="https://firmware-selector.openwrt.org/">Firmware Selector</a> · <a href="https://downloads.openwrt.org/">Official downloads</a></p>
+<h2>Evidence and limits</h2>
+<p><a href="#test-record">Read the test record</a> for a real 25.12.6 → 25.12.7 upgrade. The optional <a href="#upgrade">image checker</a> reads local files only. No firmware or router backups are distributed here.</p>
+<p>The router uses NAT. The phone and home devices live on separate networks. Devices that rely on local discovery may need to join the same family Wi-Fi. Speed depends on mobile coverage, distance, interference and walls.</p>
+<h2>Share results safely</h2>
+<p>Include the model, OpenWrt version, target, symptom and steps to reproduce it. Remove names, addresses, SSIDs, serial numbers, MAC addresses and credentials. Never attach a configuration archive, partition dump, private key, full router log or label photo.</p>
+</section><section id="stock"><small>CHAPTER 01 / STOCK JIO DEVICES</small><h1>If you see the Jio interface</h1>
+<p>Read the sticker privately. This guide covers <strong>JIDU6701</strong>. The JIDU6101 uses a separate OpenWrt profile. Never choose an image by appearance, processor or port count alone.</p>
+<p>OpenWrt lists JIDU6701 under JIDU6J01 in its <a href="https://github.com/openwrt/openwrt/blob/main/target/linux/mediatek/image/filogic.mk">device definitions</a>. Support for the board does not establish that Jio approves conversion or that its updater accepts an OpenWrt file.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File in the <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">25.12.7 directory</a></th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initramfs-kernel.bin</code></td>
+<td>A RAM boot image for a documented compatible boot process. Do not upload it to the Jio updater.</td>
+</tr>
+<tr>
+<td><code>squashfs-sysupgrade.bin</code></td>
+<td>Upgrade an existing compatible OpenWrt installation. Do not upload it to the Jio updater.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No Jio web-installable factory image was verified for this model in that release.</strong> This guide does not provide a first-install procedure. Leave the unit unchanged without a documented, authorized method for your exact board and a recovery plan.</p>
+<ol>
+<li>Confirm ownership and permission to modify the unit. Ask <a href="https://www.jio.com/help/contact-us">Jio support</a> about leased equipment, approved firmware and service recovery.</li>
+<li>Check the case, connector and power supply against the device label. Stop if there is exposed wiring, visible heat damage, liquid damage or unstable power.</li>
+<li>Keep any device-specific backups encrypted and offline. A settings export does not preserve a whole flash chip.</li>
+<li>Never transfer another unit's identity, calibration data, flash dumps or credentials onto yours. Partition numbers can change across operating systems.</li>
+<li>If you need an immediate solution, use hardware with a documented wireless client or WISP mode.</li>
+</ol>
+<p><a href="#start">Home</a></p>
+</section><section id="windows"><small>CHAPTER 02 / WINDOWS ASSISTANT</small><h1>Start here on Windows</h1>
+<p><strong>Before you begin:</strong> look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. If the interface says Jio AirFiber Home Gateway, read the stock section first. Do not upload a file to Jio's upgrade page.</p>
+<h2>Prepare the kit once</h2>
+<ol>
+<li>Download the Windows ZIP from <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases">Releases</a>. Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.</li>
+<li>Open <strong>GUIDE.html</strong> in a browser. It includes all chapters and works offline. If you do not use Windows, use the LuCI instructions. External links are references.</li>
+<li>Windows 10/11 users can run <strong>START.cmd</strong> from the extracted folder under their ordinary Windows account. Review the included script before running it. If local policy blocks it, follow the browser instructions instead. Do not disable security controls.</li>
+<li>Select <strong>2</strong> once while online. The helper fetches the pinned 25.12.7 sysupgrade from OpenWrt, checks its exact byte count and SHA-256, then builds a personal offline ZIP in the same folder. This step requires neither a router login nor Python. If the correct file already exists in <code>firmware</code>, the helper verifies it without downloading it again.</li>
+<li>Extract that new ZIP onto the PC you will use beside the router. Select <strong>3</strong> to recheck the image offline. Keep a second copy on a private drive. An offline copy cannot tell if a newer security update exists.</li>
+</ol>
+<p><strong>Already have the personal offline ZIP?</strong> Start at step 5. There should be exactly one firmware image under <code>firmware</code>. Keep the original filename. A different version or profile is rejected.</p>
+<h2>Choose one task per launch</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What happens</th>
+<th>Router impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Read this handbook</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prepare a personal offline ZIP</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Verify the cached firmware</td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read model, board and release</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Save and verify private OpenWrt settings</td>
+<td>Reads settings</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Check upgrade eligibility, back up, verify upload and run OpenWrt validation</td>
+<td>Temporary file in RAM, no flash</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Decrypt an assistant backup into a private local archive</td>
+<td>None</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Open the Windows private backup folder</td>
+<td>None</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Check the sizes and record hashes of eight existing stock partition files</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Connect for options 4 to 6</h2>
+<p>Use a wired LAN port. In Command Prompt run <code>ipconfig</code>. Enter the router's <strong>Ethernet default gateway</strong>, without https or slashes. Check you are connected to your own router. The assistant uses the Windows OpenSSH client and the local OpenWrt <strong>root</strong> account. Windows tar is also needed for backup checks. The router may request its admin password more than once. Password input normally stays invisible. Never paste it in an issue or into a command line.</p>
+<p>Only accept an SSH host key after comparing its fingerprint with a trusted record or an independent local console. If the key changed unexpectedly, cancel and investigate. If SSH, tar or compatible scp support is missing, use LuCI. Do not expose SSH on the internet.</p>
+<p>Option 6 is limited to the tested <strong>25.12.6 SquashFS → 25.12.7</strong> profile. It stops on different builds by version or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. <strong>You review warnings and confirm the final upgrade in LuCI.</strong> A failed dry run is a stop signal.</p>
+<h2>What is inside</h2>
+<p>The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition.</p>
+<p><a href="#backups">Backups</a> · <a href="#start">Home</a></p>
+</section><section id="backups"><small>CHAPTER 03 / BACKUP & RESTORE</small><h1>Back up before changing anything</h1>
+<h2>Know which file you have</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it preserves</th>
+<th>What it cannot do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenWrt settings archive (.tar.gz)</td>
+<td>Selected settings, often including keys and passwords</td>
+<td>Reinstall firmware or recreate all packages</td>
+</tr>
+<tr>
+<td>Assistant backup (.dpapi)</td>
+<td>An encrypted settings archive tied to your Windows profile</td>
+<td>Decrypt on another Windows installation by itself</td>
+</tr>
+<tr>
+<td>Official sysupgrade image (.bin)</td>
+<td>OpenWrt system software for a compatible existing installation</td>
+<td>Restore your passwords, factory calibration or Jio system</td>
+</tr>
+<tr>
+<td>Stock partition files</td>
+<td>Data from particular regions of one physical router</td>
+<td>Serve as a universal factory installer</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A. Save settings in LuCI</h2>
+<ol>
+<li>Sign in over a trusted local LAN. Open <strong>System → Backup / Flash Firmware</strong>. Review the list of files to back up if the interface offers it.</li>
+<li>Choose <strong>Generate archive</strong> and wait for the download. Keep the .tar.gz intact. Label the containing folder with the date, model and installed release. Keep separate folders for different physical units.</li>
+<li>On Windows, run <code>tar.exe -tzf &quot;C:\path\to\backup.tar.gz&quot;</code> to list files locally. Verify network, wireless, DHCP and firewall entries under <code>etc/config</code>. Check for your custom settings and SSH authorization if used. Do not post the output.</li>
+<li>Run <code>Get-FileHash -Algorithm SHA256 -LiteralPath &quot;C:\path\to\backup.tar.gz&quot;</code> from PowerShell. Keep a copy of the checksum separately. Verify a copy on another encrypted drive before proceeding. A matching hash checks that the copy did not change. It does not prove a successful restore.</li>
+<li>Record installed packages and any extra files outside the backup list. On OpenWrt 25.12, use the software page or <code>apk info</code> in an authenticated router shell. Plan to reinstall compatible packages from the correct release.</li>
+</ol>
+<h2>B. Save settings with the assistant</h2>
+<p>Choose <strong>5</strong>. Wait for the encrypted backup success message. The helper uses OpenWrt's own backup command, lists the gzip archive in memory, checks five expected entries and verifies an encryption round trip. It stores the result outside this project under <code>%LOCALAPPDATA%\JIDU6701\Private</code>. Use <strong>8</strong> to open that folder.</p>
+<p>Windows profile protection depends on the original Windows account and its keys. Anyone running as that user may decrypt the archive. Before reinstalling Windows, create a protected portable copy using option 7 and an encrypted drive. Keep it out of cloud sync, chat and Git. A copy of the .dpapi file alone is insufficient for a different PC.</p>
+<h2>C. Restore settings to the same compatible router</h2>
+<ol>
+<li>Save the current working state first. Verify the saved archive belongs to this physical router and is compatible with its installed release. Rebuilding manually is safer across incompatible releases or layouts.</li>
+<li>If encrypted with this assistant, select <strong>7</strong>, provide the full .dpapi path and confirm <strong>EXPORT</strong>. This creates a private, unencrypted .tar.gz beside it. Do not upload .dpapi to LuCI.</li>
+<li>Connect by Ethernet. Under <strong>System → Backup / Flash Firmware</strong> find <strong>Restore backup</strong> or <strong>Upload archive</strong>. Choose the verified .tar.gz in the settings section. Never use the firmware image selector for a settings archive.</li>
+<li>Review the confirmation, then restore only if prepared for a reboot. The saved LAN address, administrator credentials and Wi-Fi settings may return. Wait for boot, renew DHCP and sign in at the saved gateway.</li>
+<li>Check LAN, DNS, uplink, family Wi-Fi, firewall and package availability. Move the plaintext archive into protected storage and remove unnecessary plaintext copies. Create a new known-good backup after verification.</li>
+</ol>
+<h2>D. Preserve original Jio backups privately</h2>
+<p>A pre-conversion backup must have been captured while the original data existed. An OpenWrt backup today cannot recreate overwritten Jio partitions. If stock firmware offers a supported settings export, follow the manufacturer's instructions and label it separately.</p>
+<p>Option <strong>9</strong> reads a folder of existing stock dumps matching one observed JIDU6701 layout. Choose the subfolder containing the eight .bin files. It checks filenames and lengths and creates a fresh SHA-256 baseline in the private folder. For a later copy, repeat the check and compare both manifests with PowerShell <code>Compare-Object (Get-Content &quot;first.sha256&quot;) (Get-Content &quot;second.sha256&quot;)</code>. No differences means the listed bytes match. Preserve any original trusted manifest too.</p>
+<p>The observed eight files cover <strong>239.5 MiB</strong> of a <strong>256 MiB</strong> device. The remaining 16.5 MiB is outside those named files. These are not a proven whole-chip recovery image. Keep the complete original directory including metadata on two protected storage devices. Never publish it, copy another router's partitions, or use a raw dump in LuCI. Contact the manufacturer or a qualified repair service for stock recovery.</p>
+<p><a href="#upgrade">Upgrade</a> · <a href="#start">Home</a></p>
+</section><section id="upgrade"><small>CHAPTER 04 / UPGRADE OPENWRT</small><h1>Upgrade a working OpenWrt JIDU6701</h1>
+<p><strong>Stop if the original Jio interface is still installed.</strong> <a href="#stock">Read the stock device page</a>. This is a maintenance procedure for an existing compatible OpenWrt system.</p>
+<h2>1. Check before downloading</h2>
+<ul>
+<li>Connect by Ethernet. Use reliable power and arrange a maintenance window. Everyone on the router will lose internet during the reboot.</li>
+<li>In LuCI, note the model, target and version. If SSH is already configured, run <code>ubus call system board</code> on the router. Compare the board ID and target to the <a href="#start">identification table</a>. Stop on any mismatch.</li>
+<li>Under <strong>System → Backup / Flash Firmware</strong>, generate and download a configuration archive. Verify that it opens locally and includes network, wireless and firewall settings. Store it encrypted, offline and outside Git. It can contain passwords and keys. This is a settings backup only.</li>
+<li>Record optional packages and the current LAN address. Additional packages may need reinstalling. Read the release notes for migration warnings, storage requirements and supported upgrade paths. A custom partition layout or custom build needs its own compatibility assessment.</li>
+</ul>
+<h2>2. Obtain and verify the file</h2>
+<p>Check <a href="https://downloads.openwrt.org/">current stable releases</a> and search the <a href="https://firmware-selector.openwrt.org/">Firmware Selector</a> for <strong>JIDU6J01</strong>. Select the correct target and the <strong>SquashFS sysupgrade</strong> image. Never substitute an initramfs file, another board or a generic factory image.</p>
+<p>Example for the tested release only, from the <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">official 25.12.7 target directory</a></p>
+<pre><code class="language-text">openwrt-25.12.7-mediatek-filogic-jiorouter_ax6000-jidu6j01-squashfs-sysupgrade.bin
+c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
+</code></pre>
+<p>Compare the complete SHA-256 digest with the official directory for <strong>your selected release</strong>. On Windows use <code>Get-FileHash -Algorithm SHA256 -LiteralPath &quot;path-to-image&quot;</code>. On Linux use <code>sha256sum</code>. Stop if any character differs. Check the signed checksum list against trusted OpenWrt release keys when available.</p>
+<h3>Optional offline double-check</h3>
+<p>Download <code>profiles.json</code> directly from the same official target directory. Run from the repository root with Python 3.9 or newer, using paths to your downloads. Keep the original image filename.</p>
+<pre><code class="language-text">python tools/check_image.py 25.12.7 profiles.json openwrt-25.12.7-mediatek-filogic-jiorouter_ax6000-jidu6j01-squashfs-sysupgrade.bin
+</code></pre>
+<p>The checker validates the release, target, profile, board entry, image kind, filename, size and SHA-256 against the supplied metadata. It cannot authenticate the metadata, choose a supported upgrade path or inspect your hardware. It never flashes a device. Run tests with <code>python -m unittest discover -s tests</code>.</p>
+<h2>3. Validate on the router and upgrade</h2>
+<ol>
+<li>Open <strong>System → Backup / Flash Firmware → Flash image</strong>. Upload the verified file. Wait for LuCI validation.</li>
+<li>Check the model, digest and warnings. Keep settings for a compatible point upgrade when the release instructions permit it. If compatibility, signature or backup validation fails, cancel. <strong>Never force the upgrade.</strong></li>
+<li>Confirm once. Leave power and Ethernet connected. The page or SSH session can disconnect during the restart. Do not interpret a disconnect alone as success or failure.</li>
+<li>Wait for boot, renew DHCP if necessary and return to the previous LAN address. Verify the new release and revision, LAN, Wi-Fi, firewall and installed packages.</li>
+<li>Test internet over Ethernet with alternative paths disabled, then on a Wi-Fi client with cellular data off. Keep the backup until all checks pass.</li>
+</ol>
+<p>If access fails, <a href="#troubleshooting">diagnose first</a>. Do not reflash blindly or restore an archive from another router.</p>
+</section><section id="hotspot"><small>CHAPTER 05 / HOTSPOT SETUP</small><h1>Phone hotspot to Wi-Fi and Ethernet</h1>
+<p>Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. <a href="#upgrade">Save a backup first</a>.</p>
+<h2>1. Prepare the LAN and phone</h2>
+<ol>
+<li>Connect to a yellow LAN port. Set Ethernet IP and DNS to automatic. If Windows Internet Connection Sharing was serving that Ethernet cable, turn off sharing on the original upstream adapter. Keep the router as the only DHCP server on this LAN.</li>
+<li>Open the Ethernet default gateway shown by <code>ipconfig</code> on Windows. Sign in to LuCI and set a unique administrator password under <strong>System → Administration</strong>. Confirm the model under <strong>Status → Overview</strong>.</li>
+<li>Turn on mobile data and a password-protected 5 GHz hotspot. Choose a unique passphrase. Disable automatic hotspot shutoff during testing. Confirm the phone has internet.</li>
+<li>The hotspot and LAN need different subnets. If they overlap, change <strong>Network → Interfaces → LAN → Edit</strong> to an unused private range such as <code>192.168.50.1/24</code>. Keep the LAN DHCP server enabled. Renew the Ethernet lease and reopen LuCI at the new address. Skip this change if the ranges already differ.</li>
+</ol>
+<h2>2. Join the phone on 5 GHz</h2>
+<ol>
+<li>Open <strong>Network → Wireless</strong>. Identify radios by frequency and set the actual country of use. Leave channel selection automatic on the client radio.</li>
+<li>On the 5 GHz radio, select <strong>Scan</strong>, find the exact hotspot and choose <strong>Join Network</strong>. Leave the option to replace the wireless configuration unchecked.</li>
+<li>Enter the hotspot password locally. Name the interface <code>wwan</code>, select the existing <strong>wan</strong> firewall zone and save. Enable the client and apply. If the connection exists, edit it instead of creating a duplicate.</li>
+<li>Check <strong>Network → Interfaces</strong>. The <code>wwan</code> DHCP client should receive an address from the phone. Under <strong>Network → Firewall</strong>, check LAN-to-WAN forwarding and WAN masquerading. Keep inbound administration blocked on WAN. Do not bridge the phone client into LAN.</li>
+<li>In <strong>Network → Diagnostics</strong>, test an IP address and then a hostname such as <code>openwrt.org</code>. If only hostnames fail, check DNS.</li>
+</ol>
+<h2>3. Broadcast family Wi-Fi on 2.4 GHz</h2>
+<p>Edit or add an access point on the 2.4 GHz radio. Attach it to <strong>lan</strong>. Choose an SSID different from the phone hotspot, WPA2-PSK with CCMP or compatible WPA2/WPA3 mixed security, and a unique strong password. Start with 20 MHz width and a clear, locally permitted channel. Disable unused open networks. Save, enable and apply.</p>
+<h2>4. Test independence</h2>
+<ul>
+<li>Disconnect USB tethering and disable alternate internet paths on the PC. Verify the Ethernet gateway and open a fresh HTTPS page.</li>
+<li>Join the family SSID on a second phone with its mobile data off. Test from the intended room. Turn off the PC and retest, leaving the hotspot phone on.</li>
+<li>Restart the hotspot when convenient and confirm reconnection. Update the client profile whenever the phone changes its band, name or password.</li>
+<li>Place the IDU where it receives a strong phone signal. Radio link rate alone cannot tell you internet download speed.</li>
+</ul>
+<p><a href="#troubleshooting">Troubleshooting</a> · <a href="#start">Home</a></p>
+</section><section id="troubleshooting"><small>CHAPTER 06 / FIX A CONNECTION</small><h1>Troubleshooting by symptom</h1>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannot open LuCI</td>
+<td>Check power and LAN link. Read the Ethernet gateway with <code>ipconfig</code>. Use the current address, which can differ from the old Jio address. Check for an old static IP, Windows sharing, VPN routes or overlapping networks.</td>
+</tr>
+<tr>
+<td>PC gets a 169.254 address</td>
+<td>Set IP and DNS to automatic, reconnect the cable and verify the DHCP server is enabled on LAN. Try a known-good cable and port.</td>
+</tr>
+<tr>
+<td>Phone missing from Scan</td>
+<td>Check the hotspot is on, visible and using a supported band. Bring it close. Set the actual regulatory region. Scan using the correct radio.</td>
+</tr>
+<tr>
+<td>Phone appears but will not connect</td>
+<td>Confirm SSID, credentials and compatible WPA settings. Check the phone's allowed-device list, maximum clients and auto-shutoff. Keep encryption enabled.</td>
+</tr>
+<tr>
+<td>Router has internet but clients do not</td>
+<td>Ensure the AP is on LAN, LAN DHCP is enabled, the client interface is in WAN, and LAN-to-WAN forwarding and WAN masquerading are enabled.</td>
+</tr>
+<tr>
+<td>PC works only with USB attached</td>
+<td>Inspect the Ethernet lease, default gateway and DNS. Restore automatic metrics and default routes if previously disabled. Test after disconnecting tethering.</td>
+</tr>
+<tr>
+<td>Connection drops in another room</td>
+<td>Move the IDU closer to the phone first. Check uplink signal and client coverage separately. Test several destinations before blaming the radio.</td>
+</tr>
+<tr>
+<td>Upgrade validation fails</td>
+<td>Cancel. Check the exact board ID, target, release, supported transition, image type and checksum. Never force a mismatch.</td>
+</tr>
+<tr>
+<td>No response during upgrade</td>
+<td>Keep power steady. Wait for boot and check link lights, DHCP and the saved LAN address. If still unreachable, consult documented recovery for the exact model or a technician before changing flash contents.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid factory resets as a first step. A reset can erase working settings and does not reinstall the previous operating system.</p>
+<p><a href="#start">Home</a></p>
+</section><section id="test-record"><small>CHAPTER 07 / TEST EVIDENCE</small><h1>Single-device test record</h1>
+<p><strong>27 December 2026 · JIDU6701 · mediatek/filogic</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting system</td>
+<td>OpenWrt 25.12.6, r33311-981c978eff</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>Official JIDU6J01 SquashFS sysupgrade, 10,096,930 bytes</td>
+</tr>
+<tr>
+<td>Preflight</td>
+<td>SHA-256 matched the official listing on the PC and router. The router accepted device compatibility and settings preservation.</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>Configuration archive saved off-device, encrypted and checked after decryption</td>
+</tr>
+<tr>
+<td>Boot after upgrade</td>
+<td>OpenWrt 25.12.7, r33553-be3d18fc70, Linux 6.12.122</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Wireless, network, firewall, DHCP, account password file and SSH authorized keys matched their pre-upgrade hashes</td>
+</tr>
+<tr>
+<td>Uplink</td>
+<td>5 GHz phone hotspot automatically rejoined after reboot</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>2.4 GHz WPA2 active, one associated client observed</td>
+</tr>
+<tr>
+<td>Ethernet</td>
+<td>LAN1 negotiated 1 Gbps. HTTPS traffic bound to the Ethernet address succeeded.</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Existing SSH key worked. The HTTPS LuCI login page loaded.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Active UBI reported 1,120 good blocks and no bad or corrupted blocks at startup</td>
+</tr>
+</tbody>
+</table></div>
+<p>These observations cover a point upgrade on one board. They do not establish first installation from Jio firmware, every hardware revision, recovery from a failed write, internet on the associated Wi-Fi client, whole-home coverage or long-term stability.</p>
+<p><a href="#upgrade">Upgrade guide</a> · <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">Official image listing</a></p>
+</section><footer>Community documentation · Tested on one JIDU6701 · Independent of Jio and OpenWrt</footer></main></div></body></html>
