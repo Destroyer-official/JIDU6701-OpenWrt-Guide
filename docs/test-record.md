@@ -34,7 +34,16 @@ A temporary comment in the system configuration distinguished the live copy from
 | PC HTTPS request bound to the wired LAN address returned 200 | 32.9 seconds |
 | A Wi-Fi station associated again | 41.6 seconds |
 
-Times are upper bounds from polling in one trial, not guaranteed boot times. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. All eight hotspot probe checks passed before and after restart. LuCI returned its login form. LAN1 negotiated 1 Gbps. The active UBI reported zero bad and zero corrupted blocks.
+Times are upper bounds from polling in one trial. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. The hotspot probe passed 8/8 checks before restart and 8/8 after. LuCI returned its login form.
+
+| Post-reboot reading | Observed value |
+|---|---|
+| Thermal zone 0 | 42.8 °C |
+| LAN1 negotiated link | 1 Gbps |
+| LAN1 receive / transmit errors | 0 / 0 |
+| Active UBI bad / corrupted blocks | 0 / 0 |
+
+These readings describe one unit at a single point in time. The link speed does not measure internet throughput.
 
 This exercise restored a recent same-version configuration on a working system. It does not establish restoration after a factory reset, a failed flash, a different release or a different router. Wireless association and traffic counters do not prove that a person browsed successfully from the client.
 

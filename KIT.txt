@@ -1,3 +1,4 @@
+docs/a-to-z.md
 docs/access-point.md
 docs/backups.md
 docs/basics.md

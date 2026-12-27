@@ -6,7 +6,8 @@ from markdown_it import MarkdownIt
 root = Path(__file__).resolve().parents[1]
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
 groups = {
-    "Start here": [("start", "Choose a project"), ("stock", "Stock Jio devices"), ("hardware", "Hardware check"),
+    "Start here": [("start", "Choose a project"), ("a-to-z", "A to Z setup"),
+                   ("stock", "Stock Jio devices"), ("hardware", "Hardware check"),
                    ("basics", "First 15 minutes"), ("windows", "Windows helper"),
                    ("backups", "Backup & restore")],
     "Build a network": [("access-point", "Wired access point"), ("gateway", "Ethernet gateway"),

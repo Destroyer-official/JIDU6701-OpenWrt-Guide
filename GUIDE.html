@@ -69,14 +69,15 @@ section{overflow-wrap:anywhere}
 <div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.2</small>
 <div class="interactive"><input id="search" type="search" placeholder="Search all chapters" aria-label="Search chapters">
 <div id="results" aria-live="polite"></div></div>
-<div id="contents"><h3>Start here</h3><a href="#start"><b>00</b>Choose a project</a><a href="#stock"><b>01</b>Stock Jio devices</a><a href="#hardware"><b>02</b>Hardware check</a><a href="#basics"><b>03</b>First 15 minutes</a><a href="#windows"><b>04</b>Windows helper</a><a href="#backups"><b>05</b>Backup & restore</a><h3>Build a network</h3><a href="#access-point"><b>06</b>Wired access point</a><a href="#gateway"><b>07</b>Ethernet gateway</a><a href="#hotspot"><b>08</b>Phone hotspot</a><a href="#isolation"><b>09</b>Guest & IoT</a><h3>Add services</h3><a href="#performance"><b>10</b>SQM & monitoring</a><a href="#services"><b>11</b>DNS & storage</a><a href="#vpn"><b>12</b>WireGuard</a><h3>Operate</h3><a href="#upgrade"><b>13</b>Upgrade OpenWrt</a><a href="#verification"><b>14</b>Test your network</a><a href="#recovery"><b>15</b>Recovery decisions</a><a href="#troubleshooting"><b>16</b>Troubleshoot</a><a href="#operations"><b>17</b>Command line</a><h3>Develop</h3><a href="#developer"><b>18</b>Developer lab</a><a href="#contributing"><b>19</b>Contribute</a><a href="#test-record"><b>20</b>Test evidence</a></div></nav>
+<div id="contents"><h3>Start here</h3><a href="#start"><b>00</b>Choose a project</a><a href="#a-to-z"><b>01</b>A to Z setup</a><a href="#stock"><b>02</b>Stock Jio devices</a><a href="#hardware"><b>03</b>Hardware check</a><a href="#basics"><b>04</b>First 15 minutes</a><a href="#windows"><b>05</b>Windows helper</a><a href="#backups"><b>06</b>Backup & restore</a><h3>Build a network</h3><a href="#access-point"><b>07</b>Wired access point</a><a href="#gateway"><b>08</b>Ethernet gateway</a><a href="#hotspot"><b>09</b>Phone hotspot</a><a href="#isolation"><b>10</b>Guest & IoT</a><h3>Add services</h3><a href="#performance"><b>11</b>SQM & monitoring</a><a href="#services"><b>12</b>DNS & storage</a><a href="#vpn"><b>13</b>WireGuard</a><h3>Operate</h3><a href="#upgrade"><b>14</b>Upgrade OpenWrt</a><a href="#verification"><b>15</b>Test your network</a><a href="#recovery"><b>16</b>Recovery decisions</a><a href="#troubleshooting"><b>17</b>Troubleshoot</a><a href="#operations"><b>18</b>Command line</a><h3>Develop</h3><a href="#developer"><b>19</b>Developer lab</a><a href="#contributing"><b>20</b>Contribute</a><a href="#test-record"><b>21</b>Test evidence</a></div></nav>
 <main><header><small>FIELD EDITION &nbsp; / &nbsp; JIO AIRFIBER</small>
 <h1>One router.<br>Choose your network.</h1>
-<p>From your first Ethernet cable to a custom package plan. Explore 21 chapters offline.</p>
+<p>From your first Ethernet cable to a custom package plan. Explore 22 chapters offline.</p>
 <div class="paths"><a href="#basics">01 &nbsp; First setup →</a><a href="#operations">02 &nbsp; Operations →</a><a href="#developer">03 &nbsp; Developer lab →</a></div>
 </header><aside><b>See the Jio login screen?</b> Follow the <a href="#stock">stock device checklist</a> first. The upgrade instructions require a compatible OpenWrt installation.</aside>
 <div class="bar interactive"><a href="#planner">Subnet planner</a><a href="#verification">Test my setup</a><button id="print">Print guide</button></div>
 <section id="start"><small>00 &nbsp; / &nbsp; START HERE</small><h2>Choose your starting point</h2>
+<p><strong><a href="#a-to-z">A to Z · Set up and test your first network</a></strong> walks you through choosing a layout, saving a backup, connecting clients and checking that the network works with the PC switched off.</p>
 <p><strong>After setup:</strong> run <strong>START.cmd → N</strong> to <a href="#verification">check a network layout</a>. Open the field worksheet in GUIDE.html to record actual client tests. <a href="#recovery">Recovery decisions</a> · <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml">Submit a field report</a></p>
 <p><strong>Check the hardware first.</strong> On an existing OpenWrt installation, run <strong>START.cmd → H</strong> for a read-only snapshot of CPU, memory, temperature, flash counters, Ethernet, wireless and USB. <a href="#hardware">Hardware checks and Linux/macOS instructions</a></p>
 <div class="scroll"><table>
@@ -166,7 +167,88 @@ section{overflow-wrap:anywhere}
 <p>The public kit contains no private flash dumps, preloaded passwords, third-party packages or firmware binaries. Option 2 obtains a pinned official image once and builds an offline copy. Extra services and custom firmware builds require their own dependencies. No automatic installation runs when the handbook opens.</p>
 <h2>Reporting a problem</h2>
 <p>Give the model, OpenWrt release, target, intended layout, symptom and steps to reproduce it. Remove credentials, addresses, device identifiers and personal data. Never upload backups, private keys, full logs or label photographs. <a href="#contributing">How to contribute</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="stock"><small>01 &nbsp; / &nbsp; START HERE</small><h1>If you see the Jio interface</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="a-to-z"><small>01 &nbsp; / &nbsp; START HERE</small><h1>JIDU6701 from A to Z</h1>
+<p>This community guide starts with <strong>OpenWrt already running</strong>. If you see the original Jio dashboard, stop at <a href="#stock">Stock Jio devices</a>. Direct installation through that dashboard remains unverified. You do not need to flash an image to change your network layout.</p>
+<h2>1. Pick the source of your internet</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Internet comes from</th>
+<th>Choose</th>
+<th>Who gives home devices their addresses?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A phone hotspot</td>
+<td><a href="#hotspot">Wireless uplink</a></td>
+<td>The IDU</td>
+</tr>
+<tr>
+<td>A main router over a cable, with all devices on one network</td>
+<td><a href="#access-point">Wired access point</a></td>
+<td>The main router</td>
+</tr>
+<tr>
+<td>A modem or router over a cable, with a separate home network</td>
+<td><a href="#gateway">Ethernet gateway</a></td>
+<td>The IDU</td>
+</tr>
+</tbody>
+</table></div>
+<p>The phone setup below was tried on one unit. The wired layouts are worked examples. Follow only the chapter for your chosen layout after step 2. Use verified data ports and leave any powered outdoor-unit port disconnected.</p>
+<h2>2. Get a way back before changing anything</h2>
+<ol>
+<li>Connect a PC to a yellow LAN port. Leave Ethernet IP and DNS automatic. On Windows run <code>ipconfig</code> and open the <strong>Ethernet</strong> default gateway in your browser. If it is blank, see <a href="#troubleshooting">Troubleshooting</a> before resetting anything.</li>
+<li>In LuCI, the OpenWrt web panel, check <strong>Status → Overview</strong>. Record the model, release and LAN address privately. The tested retail label was JIDU6701 and OpenWrt reported JioRouter AX6000 JIDU6J01. Check <a href="#hardware">Hardware</a> if the names differ.</li>
+<li>Set a unique administrator password in <strong>System → Administration</strong>. In <strong>System → Backup / Flash Firmware</strong>, choose <strong>Generate archive</strong>. Save it securely off the router. It can contain passwords and keys. See <a href="#backups">Backup and restore</a> for verification.</li>
+<li>Keep the cable connected. Change one setting at a time. If LuCI loses contact during a timed change, allow the rollback timer to finish before retrying. Record any new LAN address before applying it.</li>
+</ol>
+<h2>3. Worked setup for a phone hotspot</h2>
+<pre><code class="language-text">Phone with mobile data
+    └── 5 GHz hotspot → IDU wireless client
+                           ├── 2.4 GHz home Wi-Fi → family devices
+                           └── LAN cable → PC
+</code></pre>
+<ol>
+<li>Enable mobile data and a protected 5 GHz hotspot. Keep the phone where it gets good reception and the IDU can hear it. Disable hotspot auto-shutoff during testing.</li>
+<li>Check that the hotspot and IDU LAN address ranges do not overlap. Use the <a href="#basics">subnet planner in the offline handbook</a>. If you change the LAN range, reconnect Ethernet and open the new gateway. Keep LAN DHCP enabled.</li>
+<li>Under <strong>Network → Wireless</strong>, set the correct country. Scan on 5 GHz and join your phone. Keep existing wireless settings. Use a DHCP client named <code>wwan</code> in the existing <strong>wan</strong> firewall zone. Enter the phone password locally. Save and apply.</li>
+<li>Under <strong>Network → Interfaces</strong>, confirm that <code>wwan</code> received an address. Check that LAN can forward to WAN and WAN masquerading is enabled. Keep administration closed to WAN.</li>
+<li>Edit the 2.4 GHz radio's access point or add one if absent. Select <strong>lan</strong>, choose a different network name from the phone and use WPA2-PSK with a unique passphrase. Enable the access point and apply. See <a href="#hotspot">Phone hotspot</a> for detailed checks.</li>
+</ol>
+<h2>4. Prove which connection is working</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What to check if it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disconnect USB tethering and disable PC Wi-Fi. Open a fresh website over Ethernet.</td>
+<td>Check the Ethernet gateway, then the router's upstream address and DNS.</td>
+</tr>
+<tr>
+<td>On a second phone, turn off mobile data and join the home Wi-Fi. Load a new page.</td>
+<td>Check its network name, IP address and gateway. Association alone does not prove internet access.</td>
+</tr>
+<tr>
+<td>Switch off the PC. Keep the source phone's hotspot on. Load another page from the second phone in the target room.</td>
+<td>Check that the IDU joins the source phone directly. If it works only nearby, try moving the IDU closer to the room while retaining a reliable uplink.</td>
+</tr>
+<tr>
+<td>Restart the IDU once when an interruption is convenient. Repeat both client tests.</td>
+<td>Check that the hotspot stayed on and both wireless interfaces are enabled.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Save a second backup after the tests pass. Label it with the device, date and release. Keep the original backup separate. A settings archive cannot recover a router that fails to boot.</p>
+<h2>5. Record results and maintain the router</h2>
+<p>Use the <a href="#verification">verification worksheet</a> to distinguish router checks from client browsing. Compare with the <a href="#test-record">single-device test record</a> before reporting a result. Keep passwords, device identifiers and backups out of public reports.</p>
+<p>For a future firmware change, follow <a href="#upgrade">Upgrade OpenWrt</a> and check <a href="#recovery">Recovery decisions</a> first. Developers can reproduce the handbook build and tests in the <a href="#developer">developer lab</a>.</p>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="stock"><small>02 &nbsp; / &nbsp; START HERE</small><h1>If you see the Jio interface</h1>
 <p>Read the sticker privately. This guide covers <strong>JIDU6701</strong>. The JIDU6101 uses a separate OpenWrt profile. Never choose an image by appearance, processor or port count alone.</p>
 <p>OpenWrt lists JIDU6701 under JIDU6J01 in its <a href="https://github.com/openwrt/openwrt/blob/main/target/linux/mediatek/image/filogic.mk">device definitions</a>. Support for the board does not establish that Jio approves conversion or that its updater accepts an OpenWrt file.</p>
 <div class="scroll"><table>
@@ -196,7 +278,7 @@ section{overflow-wrap:anywhere}
 <li>If you need an immediate solution, use hardware with a documented wireless client or WISP mode.</li>
 </ol>
 <p><a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="hardware"><small>02 &nbsp; / &nbsp; START HERE</small><h1>Hardware check</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="hardware"><small>03 &nbsp; / &nbsp; START HERE</small><h1>Hardware check</h1>
 <p>Run this on <strong>your own JIDU6701 already running OpenWrt</strong>. It needs SSH access and a trusted connection. It does not unlock stock firmware, install packages, change settings, scan networks, stress the CPU or read flash contents. The board ID identifies a shared family. Confirm the exact model on the sticker.</p>
 <h2>Windows</h2>
 <ol>
@@ -249,7 +331,7 @@ ssh -T root@192.168.50.1 'sh -s' &lt; tools/hardware.sh &gt; hardware-report.txt
 </ul>
 <p>The script omits passwords, network names, IP addresses, MAC addresses and serial numbers from its own output. Review unusual SSH login banners before sharing a file. Compare snapshots within one boot because many counters reset on reboot. No result certifies hardware safety or authorizes flashing.</p>
 <p><a href="#operations">Operations</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="basics"><small>03 &nbsp; / &nbsp; START HERE</small><h1>Your first 15 minutes</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="basics"><small>04 &nbsp; / &nbsp; START HERE</small><h1>Your first 15 minutes</h1>
 <p>The indoor unit can connect devices in three distinct ways. Pick <strong>one base layout</strong> before adding features. This chapter assumes the router already runs OpenWrt. If you see the Jio login screen, go to <a href="#stock">Stock devices</a>.</p>
 <div class="scroll"><table>
 <thead>
@@ -310,7 +392,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <label>IDU LAN<input id="lan" value="192.168.50.1/24" required></label>
 <button>Check ranges</button></form>
 <output id="answer" aria-live="polite"></output>
-<p>Local calculation only. This does not check live addresses, other subnets or router settings.</p></div><a class="back" href="#top">↑ Back to contents</a></section><section id="windows"><small>04 &nbsp; / &nbsp; START HERE</small><h1>Start here on Windows</h1>
+<p>Local calculation only. This does not check live addresses, other subnets or router settings.</p></div><a class="back" href="#top">↑ Back to contents</a></section><section id="windows"><small>05 &nbsp; / &nbsp; START HERE</small><h1>Start here on Windows</h1>
 <p><strong>Before you begin:</strong> look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. If the interface says Jio AirFiber Home Gateway, read the stock section first. Do not upload a file to Jio's upgrade page.</p>
 <h2>Prepare the kit once</h2>
 <ol>
@@ -395,7 +477,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <h2>What is inside</h2>
 <p>The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition.</p>
 <p><a href="#backups">Backups</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="backups"><small>05 &nbsp; / &nbsp; START HERE</small><h1>Back up before changing anything</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="backups"><small>06 &nbsp; / &nbsp; START HERE</small><h1>Back up before changing anything</h1>
 <h2>Know which file you have</h2>
 <div class="scroll"><table>
 <thead>
@@ -452,7 +534,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p>Option <strong>9</strong> reads a folder of existing stock dumps matching one observed JIDU6701 layout. Choose the subfolder containing the eight .bin files. It checks filenames and lengths and creates a fresh SHA-256 baseline in the private folder. For a later copy, repeat the check and compare both manifests with PowerShell <code>Compare-Object (Get-Content &quot;first.sha256&quot;) (Get-Content &quot;second.sha256&quot;)</code>. No differences means the listed bytes match. Preserve any original trusted manifest too.</p>
 <p>The observed eight files cover <strong>239.5 MiB</strong> of a <strong>256 MiB</strong> device. The remaining 16.5 MiB is outside those named files. These are not a proven whole-chip recovery image. Keep the complete original directory including metadata on two protected storage devices. Never publish it, copy another router's partitions, or use a raw dump in LuCI. Contact the manufacturer or a qualified repair service for stock recovery.</p>
 <p><a href="#upgrade">Upgrade</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="access-point"><small>06 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Wired access point and switch</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="access-point"><small>07 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Wired access point and switch</h1>
 <p><strong>Worked example · One home network.</strong> Use a LAN cable to carry internet to a different room. A printer, TV and laptop can remain on the main router's subnet. This layout does not require NAT on the IDU.</p>
 <pre><code class="language-text">Main router LAN ── single cable ── IDU LAN bridge
                                     ├── Wi-Fi clients
@@ -473,7 +555,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p><strong>If locked out</strong>, disconnect the uplink and connect directly by cable. Give the PC an unused static address in the planned management subnet, check the new and previous management addresses, and revert the settings if needed. Restore automatic addressing afterwards. Never connect two parallel LAN cables to the same network.</p>
 <p><strong>Isolation caveat.</strong> A second SSID on this same bridge can still reach home devices. The <a href="#isolation">guest recipe</a> assumes a routed gateway. A bridged AP needs an upstream isolation design such as matching VLANs and upstream firewall rules.</p>
 <p><a href="https://openwrt.org/docs/guide-user/network/wifi/wifiextenders/bridgedap">OpenWrt bridged AP reference</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="gateway"><small>07 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Ethernet gateway</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="gateway"><small>08 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Ethernet gateway</h1>
 <p><strong>Worked example · Separate routed LAN.</strong> Use a verified data-only WAN interface to obtain internet from an existing router or compatible modem. One Ethernet cable carries the uplink. The IDU runs DHCP and firewall policy for the home.</p>
 <pre><code class="language-text">Upstream LAN 192.168.1.0/24
        │
@@ -495,7 +577,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p>A private WAN behind another router usually introduces double NAT. Inbound services and some games may need a different design. For simple coverage on one network use <a href="#access-point">wired AP mode</a>. Check IPv6 separately. An IPv4-only test does not verify IPv6 firewall behavior.</p>
 <p>If the WAN gets a home-LAN address, unplug it and inspect bridge membership and subnet overlaps. To reverse the change, first disconnect the uplink, remove its interface assignment and return the spare port to the original bridge. Restore the previous settings archive if needed.</p>
 <p><a href="#isolation">Next: guest networks</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="hotspot"><small>08 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Phone hotspot to Wi-Fi and Ethernet</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="hotspot"><small>09 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Phone hotspot to Wi-Fi and Ethernet</h1>
 <p>Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. <a href="#upgrade">Save a backup first</a>.</p>
 <h2>1. Prepare the LAN and phone</h2>
 <ol>
@@ -522,7 +604,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <li>Place the IDU where it receives a strong phone signal. Radio link rate alone cannot tell you internet download speed.</li>
 </ul>
 <p><a href="#troubleshooting">Troubleshooting</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="isolation"><small>09 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Guest Wi-Fi and smart devices</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="isolation"><small>10 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Guest Wi-Fi and smart devices</h1>
 <p><strong>Worked example for a routed gateway.</strong> An extra SSID on LAN still shares that LAN. Use a dedicated network for visitors. Keep a wired admin session and a backup. This IPv4 example requires separate testing for every active IP protocol.</p>
 <div class="scroll"><table>
 <thead>
@@ -566,7 +648,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p>If any test fails, disable the guest AP and check bridge membership, zones and rule ordering. To undo, remove the new AP, its rules, zone, interface and empty bridge in that order.</p>
 <p>For IoT devices, repeat with a different subnet, zone and SSID. Start without internet forwarding. Allow only documented services from a trusted controller. Discovery across subnets may stop working.</p>
 <p><a href="https://openwrt.org/docs/guide-user/network/wifi/guestwifi/guest-wlan">OpenWrt guest networks</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="performance"><small>10 &nbsp; / &nbsp; ADD SERVICES</small><h1>Reduce lag and measure usage</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="performance"><small>11 &nbsp; / &nbsp; ADD SERVICES</small><h1>Reduce lag and measure usage</h1>
 <p><strong>Worked example with optional packages.</strong> On 25.12 open <strong>System → Package Manager</strong> or <strong>Software</strong> and refresh the lists while online. Check available storage first. The package names in this handbook refer to the <a href="https://downloads.openwrt.org/releases/25.12.7/packages/aarch64_cortex-a53/luci/">25.12.7 LuCI feed</a>.</p>
 <h2>Find the bottleneck</h2>
 <ol>
@@ -586,7 +668,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <h2>Usage reporting</h2>
 <p>For per-host bandwidth totals, try <code>luci-app-nlbwmon</code>. Check monitored subnets and accounting interval. Test a known transfer, then compare with provider figures before relying on estimates. For graphs use <code>luci-app-statistics</code> with just the collectors needed. Keep records local, inform network users and avoid excessive writes to internal flash.</p>
 <p><a href="https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm">OpenWrt SQM</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="services"><small>11 &nbsp; / &nbsp; ADD SERVICES</small><h1>DNS filtering and USB storage</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="services"><small>12 &nbsp; / &nbsp; ADD SERVICES</small><h1>DNS filtering and USB storage</h1>
 <p><strong>Optional recipes.</strong> Check package availability, power and storage first. These services require additional packages and have not been tested on the project device.</p>
 <h2>Filter domains</h2>
 <ol>
@@ -606,7 +688,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <li>Stop the service before unmounting the disk. If the mount disappears, disable sharing so nothing writes to the underlying internal flash. To reverse, disable Samba and remove only the newly added mount entry.</li>
 </ol>
 <p><a href="https://openwrt.org/docs/guide-user/storage/usb-drives">Storage reference</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="vpn"><small>12 &nbsp; / &nbsp; ADD SERVICES</small><h1>Reach a home service with WireGuard</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="vpn"><small>13 &nbsp; / &nbsp; ADD SERVICES</small><h1>Reach a home service with WireGuard</h1>
 <p><strong>Advanced example.</strong> Keep administration local. This split tunnel allows one remote device to reach one home service. It requires an endpoint you can reach from the internet.</p>
 <p>A phone hotspot or carrier NAT often prevents inbound connections. A private WAN behind a router you administer may be reachable using upstream port forwarding. With carrier NAT and no inbound path, consider an outbound tunnel to a trusted endpoint you control or keep access local. Do not disable the firewall.</p>
 <div class="scroll"><table>
@@ -646,7 +728,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 </ol>
 <p>To revoke access remove the peer and its rule. To undo the setup disable the tunnel and remove its rules and upstream port mapping. Keep keys and configuration QR codes private.</p>
 <p><a href="https://openwrt.org/docs/guide-user/services/vpn/wireguard/server">OpenWrt WireGuard reference</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="upgrade"><small>13 &nbsp; / &nbsp; OPERATE</small><h1>Upgrade a working OpenWrt JIDU6701</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="upgrade"><small>14 &nbsp; / &nbsp; OPERATE</small><h1>Upgrade a working OpenWrt JIDU6701</h1>
 <p><strong>Stop if the original Jio interface is still installed.</strong> <a href="#stock">Read the stock device page</a>. This is a maintenance procedure for an existing compatible OpenWrt system.</p>
 <h2>1. Check before downloading</h2>
 <ul>
@@ -676,7 +758,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 <li>Test internet over Ethernet with alternative paths disabled, then on a Wi-Fi client with cellular data off. Keep the backup until all checks pass.</li>
 </ol>
 <p>If access fails, <a href="#troubleshooting">diagnose first</a>. Do not reflash blindly or restore an archive from another router.</p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="verification"><small>14 &nbsp; / &nbsp; OPERATE</small><h1>Verify a working installation</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="verification"><small>15 &nbsp; / &nbsp; OPERATE</small><h1>Verify a working installation</h1>
 <p><strong>Existing OpenWrt only.</strong> The network check tests the router in its current layout. It never configures radios, changes routing, reboots or writes firmware. It performs DNS and IPv4 HTTPS requests to downloads.openwrt.org. The remote site can see your public IP. Use the hardware snapshot instead if you need a local-only test.</p>
 <h2>Start the check</h2>
 <p>On Windows extract the whole kit, run <strong>START.cmd → N</strong>, enter the IDU's private management address, then choose a layout. In bridged mode the IDU address may differ from your PC's gateway. Verify the SSH host key independently before authenticating. Option <strong>8</strong> opens local reports. Treat unexpected login banners as private.</p>
@@ -757,7 +839,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 <h2>Submit a result</h2>
 <p>Use the <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml">field report form</a> or the offline worksheet in GUIDE.html. Review the draft before sharing. Submit no device identifiers, network names, addresses or raw logs. Reports are voluntary, public and subject to selection bias. Do not equate software tests with independent hardware trials.</p>
 <p><a href="#recovery">Recovery decisions</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="recovery"><small>15 &nbsp; / &nbsp; OPERATE</small><h1>Recovery decisions</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="recovery"><small>16 &nbsp; / &nbsp; OPERATE</small><h1>Recovery decisions</h1>
 <p>Choose the symptom before taking action. Preserve the known working setup, backup files and current power state. A factory reset erases configuration and cannot reinstall Jio firmware.</p>
 <div class="scroll"><table>
 <thead>
@@ -815,7 +897,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 <h2>What to record for support</h2>
 <p>Privately note the last confirmed action, elapsed time, power and LED behavior, link status and whether the PC received a lease. For a public report share only the model, release, layout and sanitized symptoms. For original equipment support use <a href="https://www.jio.com/help/contact-us">Jio support</a>.</p>
 <p><a href="#verification">Verification</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="troubleshooting"><small>16 &nbsp; / &nbsp; OPERATE</small><h1>Troubleshooting by symptom</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="troubleshooting"><small>17 &nbsp; / &nbsp; OPERATE</small><h1>Troubleshooting by symptom</h1>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -864,7 +946,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </table></div>
 <p>Avoid factory resets as a first step. A reset can erase working settings and does not reinstall the previous operating system.</p>
 <p><a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="operations"><small>17 &nbsp; / &nbsp; OPERATE</small><h1>Run and maintain OpenWrt</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="operations"><small>18 &nbsp; / &nbsp; OPERATE</small><h1>Run and maintain OpenWrt</h1>
 <p><strong>For administrators.</strong> Keep management on a trusted network. These examples use an authenticated SSH shell on your own OpenWrt router. Run them individually. Names, addresses and identifiers in command output are private.</p>
 <h2>Read the system from the inside out</h2>
 <div class="scroll"><table>
@@ -936,7 +1018,7 @@ uci get 'system.@system[0].hostname'
 <p>On <strong>25.12</strong> check <code>apk info</code> for installed packages. With a working clock and DNS, <code>apk update</code> refreshes repository metadata. For example, <code>apk add luci-app-sqm</code> installs the SQM interface and dependencies if available. Use official feeds matching the release, target and kernel. Never force dependencies or use a blanket package upgrade to change firmware. Older releases may use opkg.</p>
 <p>Before an update, record the installed package list locally and compare it after boot. Check WAN, DHCP, DNS, guest separation and management access. Keep the previous backup until these checks pass. For monthly maintenance check the <a href="https://downloads.openwrt.org/">stable release list</a>, free space, unusual restarts, time sync and backup readability.</p>
 <p><a href="#developer">Developer lab</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="developer"><small>18 &nbsp; / &nbsp; DEVELOP</small><h1>Developer lab</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="developer"><small>19 &nbsp; / &nbsp; DEVELOP</small><h1>Developer lab</h1>
 <p><strong>Scope.</strong> Reproduce a package plan and inspect a custom image offline before considering any deployment. This is an optional build exercise on a Linux x86-64 workstation. The Windows helper intentionally rejects custom images. Nothing in this chapter flashes a router.</p>
 <h2>Select the right tool</h2>
 <div class="scroll"><table>
@@ -1000,7 +1082,7 @@ sha256sum bin/targets/mediatek/filogic/*jidu6j01*sysupgrade.bin
 <p>For a package change, use the SDK matching the target and release. Pin the feeds and package revision. Work in a disposable tree, start with one package and capture the build log. An example for an existing package present in the SDK is <code>make package/example/compile V=s</code> after substituting its actual package path. Check the archive contents and ABI, then test install, service startup, removal and upgrade on a lab router.</p>
 <p>For a documentation or driver issue, reproduce on an official image first. Record the exact revision and hardware variant. Compare configurations one variable at a time. Avoid public logs containing identity, keys or network addresses. Follow <a href="https://openwrt.org/submitting-patches">OpenWrt contributions</a> for upstream work.</p>
 <p><a href="https://openwrt.org/docs/guide-user/additional-software/imagebuilder">ImageBuilder reference</a> · <a href="https://github.com/openwrt/openwrt/blob/openwrt-25.12/target/imagebuilder/files/Makefile">Makefile for this release branch</a> · <a href="#contributing">Project workflow</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="contributing"><small>19 &nbsp; / &nbsp; DEVELOP</small><h1>Maintain and contribute</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="contributing"><small>20 &nbsp; / &nbsp; DEVELOP</small><h1>Maintain and contribute</h1>
 <h2>Project map</h2>
 <div class="scroll"><table>
 <thead>
@@ -1071,7 +1153,7 @@ Rollback outcome:
 </code></pre>
 <p>Use generic addresses and substitute example names. Do not publish identifiers, passwords, backups, full logs or QR codes. Report suspected security issues privately to the relevant maintainers.</p>
 <p><a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="test-record"><small>20 &nbsp; / &nbsp; DEVELOP</small><h1>Single-device test record</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="test-record"><small>21 &nbsp; / &nbsp; DEVELOP</small><h1>Single-device test record</h1>
 <p><strong>27 December 2026 · JIDU6701 · mediatek/filogic</strong></p>
 <div class="scroll"><table>
 <thead>
@@ -1155,7 +1237,34 @@ Rollback outcome:
 </tr>
 </tbody>
 </table></div>
-<p>Times are upper bounds from polling in one trial, not guaranteed boot times. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. All eight hotspot probe checks passed before and after restart. LuCI returned its login form. LAN1 negotiated 1 Gbps. The active UBI reported zero bad and zero corrupted blocks.</p>
+<p>Times are upper bounds from polling in one trial. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. The hotspot probe passed 8/8 checks before restart and 8/8 after. LuCI returned its login form.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Post-reboot reading</th>
+<th>Observed value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermal zone 0</td>
+<td>42.8 °C</td>
+</tr>
+<tr>
+<td>LAN1 negotiated link</td>
+<td>1 Gbps</td>
+</tr>
+<tr>
+<td>LAN1 receive / transmit errors</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>Active UBI bad / corrupted blocks</td>
+<td>0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>These readings describe one unit at a single point in time. The link speed does not measure internet throughput.</p>
 <p>This exercise restored a recent same-version configuration on a working system. It does not establish restoration after a factory reset, a failed flash, a different release or a different router. Wireless association and traffic counters do not prove that a person browsed successfully from the client.</p>
 <p><a href="#upgrade">Upgrade guide</a> · <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">Official image listing</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><footer>Independent community handbook · One device tested · No affiliation with Jio or OpenWrt</footer></main></div>
