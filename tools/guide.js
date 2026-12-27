@@ -58,3 +58,56 @@ function compare(e) {
 el("plan").addEventListener("submit", compare);
 for (const id of ["up","lan"]) el(id).addEventListener("input", () => {el("answer").textContent = "Check again to update.";});
 compare();
+const layouts = {
+  hotspot: ["Phone hotspot", "hotspot", "Check the IDU has joined the phone on the client radio."],
+  gateway: ["Ethernet gateway", "gateway", "Confirm a separate, electrically verified WAN port and upstream lease."],
+  bridge: ["Bridged AP", "access-point", "Ensure a single upstream DHCP server and a unique AP management address."]
+};
+const worksheet = document.createElement("div");
+worksheet.className = "worksheet";
+worksheet.id = "worksheet";
+worksheet.innerHTML = '<h2>My field test</h2><p>Choose a layout. Record only checks you performed. No data is sent or stored. Reloading clears your draft.</p><label>Network layout <select id="profile"></select></label><div id="checks"></div><output id="progress" aria-live="polite"></output><button id="draft" type="button">Save text report</button>';
+el("verification").querySelector("small").after(worksheet);
+for (const [key, value] of Object.entries(layouts)) el("profile").add(new Option(value[0],key));
+const states = {};
+function summary() {
+  const answers = [...el("checks").querySelectorAll("select")].map(s => s.value);
+  const pending = answers.filter(s => s === "Untested").length;
+  const failures = answers.filter(s => s === "Failed").length;
+  const status = failures ? "Failed" : pending ? "Incomplete" : "Passed";
+  el("progress").className = status === "Passed" ? "ok" : "warn";
+  el("progress").textContent = status + " · " + pending + " untested · " + failures + " failed";
+}
+function drawChecks() {
+  const key = el("profile").value;
+  const items = ["Confirm model and compatible OpenWrt release.", "Verify a private backup.", layouts[key][2],
+    "Run the network check and review all results.", "Browse over Ethernet without alternate internet paths.",
+    "Browse on a Wi-Fi client with mobile data off.", "Confirm reconnection after an uplink restart."];
+  if (!states[key]) states[key] = items.map(() => "Untested");
+  const link = document.createElement("a");
+  link.href = "#" + layouts[key][1];
+  link.textContent = "Open this setup guide";
+  el("checks").replaceChildren(link);
+  items.forEach((item,i) => {
+    const label = document.createElement("label");
+    const control = document.createElement("select");
+    for (const status of ["Untested","Passed","Failed"]) control.add(new Option(status,status));
+    control.value = states[key][i];
+    control.onchange = () => {states[key][i] = control.value; summary();};
+    label.append(item, control);
+    el("checks").append(label);
+  });
+  summary();
+}
+el("profile").onchange = drawChecks;
+el("draft").onclick = () => {
+  const lines = ["JIDU6701 / Guide 2.2 / Self-reported field test", layouts[el("profile").value][0],
+    el("progress").textContent, ...[...el("checks").querySelectorAll("label")].map(label =>
+    label.querySelector("select").value + " - " + label.firstChild.textContent)];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+  link.download = "JIDU6701-field-test.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+drawChecks();

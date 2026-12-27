@@ -1,0 +1,37 @@
+name: Verify handbook
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run isolated tests and validate shell syntax
+        run: |
+          sh -n tools/hardware.sh
+          sh -n tools/network.sh
+          python3 -m unittest discover -s tests -v
+      - name: Rebuild offline handbook and detect stale content
+        run: |
+          python3 -m venv "$RUNNER_TEMP/handbook"
+          "$RUNNER_TEMP/handbook/bin/pip" install markdown-it-py==4.0.0
+          "$RUNNER_TEMP/handbook/bin/python" tools/render_guide.py
+          git diff --exit-code -- GUIDE.html
+      - name: Check source and release packaging
+        run: python3 tools/package.py
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run Windows assistant guard tests
+        shell: powershell
+        run: .\tests\Check-Assistant.ps1
+      - name: Run portable tests
+        run: python -m unittest discover -s tests -v

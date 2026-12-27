@@ -17,7 +17,7 @@
 Run from the project root. The Python checker uses the standard library. Rebuilding the guide requires Python 3.10+ and markdown-it-py. Readers do not need either dependency.
 
 ```text
-python -m pip install markdown-it-py==4.4.0
+python -m pip install markdown-it-py==4.0.0
 python tools/render_guide.py
 python -m unittest discover -s tests
 powershell.exe -NoProfile -File tests/Check-Assistant.ps1
@@ -33,6 +33,10 @@ Use a virtual environment for Python. On Windows run the PowerShell tests with W
 3. For new firmware support, verify official metadata and the full digest before editing the pin. Review version guards, image length, package differences, upgrade path, configuration backup and refusal cases. Never remove safeguards to pass a test.
 4. Review `git diff --cached` before publishing. Export only tracked guide files. Never bundle a working directory, system settings, firmware dumps or personal ZIPs.
 5. Test the released ZIP in a clean folder. Check that archives agree with the public manifest and verify the published digest. Update the test record only with completed checks.
+
+## Release checks
+
+The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant guard tests. After committing changes, run `python tools/package.py` to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.
 
 ## Suggested field report
 

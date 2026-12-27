@@ -19,3 +19,11 @@
 !tools/hardware.sh
 !tests/test_hardware.py
 !.gitattributes
+!tools/network.sh
+!tools/package.py
+!tests/test_network.py
+!.github/
+!.github/workflows/
+!.github/workflows/verify.yml
+!.github/ISSUE_TEMPLATE/
+!.github/ISSUE_TEMPLATE/field-report.yml

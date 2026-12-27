@@ -10,6 +10,8 @@
 
 ## Choose your starting point
 
+**After setup:** run **START.cmd → N** to [check a network layout](docs/verification.md). Open the field worksheet in GUIDE.html to record actual client tests. [Recovery decisions](docs/recovery.md) · [Submit a field report](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml)
+
 **Check the hardware first.** On an existing OpenWrt installation, run **START.cmd → H** for a read-only snapshot of CPU, memory, temperature, flash counters, Ethernet, wireless and USB. [Hardware checks and Linux/macOS instructions](docs/hardware.md)
 
 | Your goal | Read in order |

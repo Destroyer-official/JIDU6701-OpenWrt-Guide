@@ -1,0 +1,54 @@
+name: JIDU6701 field report
+description: Record a successful, failed or incomplete test on a real device.
+title: "[Field report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Do not upload archives, logs, screenshots, credentials, addresses, SSIDs or device identifiers. Use a separate report for each device and procedure. Report failures too.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Scope
+      options:
+        - label: I tested my own or an authorized JIDU6701 and removed all private details.
+          required: true
+  - type: input
+    id: build
+    attributes:
+      label: OpenWrt version, revision and handbook version
+      placeholder: "25.12.7 / r33553-be3d18fc70 / guide 2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Procedure
+      options:
+        - Hotspot gateway
+        - Ethernet gateway
+        - Bridged AP
+        - Settings backup
+        - Settings restore
+        - OpenWrt point upgrade
+        - Hardware snapshot
+        - Optional service
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Outcome
+      options:
+        - Passed
+        - Failed
+        - Incomplete
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: What did you do and observe?
+      description: Include expected behavior, actual outcome, tests with alternate internet paths disabled, failures and rollback if applicable. Identify repeat runs on a previously reported unit using the earlier issue number.
+    validations:
+      required: true

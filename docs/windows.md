@@ -26,14 +26,15 @@
 | 8 | Open the Windows private backup folder | None |
 | 9 | Check the sizes and record hashes of eight existing stock partition files | None |
 | H | [Check hardware](hardware.md) and save a local text report. Use option 8 to find it. | Read only |
+| N | [Test a network layout](verification.md) with DNS and HTTPS to downloads.openwrt.org | Read only |
 
-## Connect for options 4 to 6 and H
+## Connect for options 4 to 6, H and N
 
 Use a wired LAN port. In Command Prompt run `ipconfig`. Enter the router's **Ethernet default gateway**, without https or slashes. Check you are connected to your own router. The assistant uses the Windows OpenSSH client and the local OpenWrt **root** account. Windows tar is also needed for backup checks. The router may request its admin password more than once. Password input normally stays invisible. Never paste it in an issue or into a command line.
 
 Only accept an SSH host key after comparing its fingerprint with a trusted record or an independent local console. If the key changed unexpectedly, cancel and investigate. If SSH, tar or compatible scp support is missing, use LuCI. Do not expose SSH on the internet.
 
-Option 6 is limited to the tested **25.12.6 SquashFS → 25.12.7** profile. It stops on different builds by version or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. **You review warnings and confirm the final upgrade in LuCI.** A failed dry run is a stop signal.
+Option 6 is limited to the tested **25.12.6 r33311-981c978eff SquashFS → 25.12.7** profile. It stops on different builds by version, revision or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. **You review warnings and confirm the final upgrade in LuCI.** A failed dry run is a stop signal.
 
 ## What is inside
 

@@ -1,13 +1,15 @@
 # JIDU6701 offline assistant. No administrator privileges required.
 [CmdletBinding()]
 param(
-    [ValidateSet('Menu','Build','Verify','Check','Backup','Preflight','RestoreFile','Library','AuditStock','Hardware')]
+    [ValidateSet('Menu','Build','Verify','Check','Backup','Preflight','RestoreFile','Library','AuditStock','Hardware','Network')]
     [string]$Action='Menu',
     [string]$Router,
     [string]$IdentityFile,
     [string]$KnownHostsFile,
     [string]$BackupFile,
-    [string]$StockFolder
+    [string]$StockFolder,
+    [ValidateSet('hotspot','gateway','bridge')]
+    [string]$Layout
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -109,6 +111,31 @@ function Show-Hardware {
     $lines | ForEach-Object {Write-Host $_}
     Write-Host "Local hardware report: $path" -ForegroundColor Cyan
 }
+function Show-Network {
+    if (!$Layout) {
+        switch (Read-Host '1 Phone hotspot   2 Ethernet gateway   3 Bridged AP or switch') {
+            '1' {$script:Layout='hotspot'}
+            '2' {$script:Layout='gateway'}
+            '3' {$script:Layout='bridge'}
+            default {throw 'Select one of the three layouts.'}
+        }
+    }
+    $mode=$Layout.ToLowerInvariant()
+    if ($mode -cnotin @('hotspot','gateway','bridge')) {throw 'Unknown layout.'}
+    $probe=Join-Path $PSScriptRoot 'network.sh'
+    if (!(Test-Path -LiteralPath $probe -PathType Leaf)) {throw 'Extract the entire kit first.'}
+    $lines=@(Get-Content -LiteralPath $probe -Encoding ASCII | & $SSH @Options "root@$Router" "tr -d '\015' | sh -s -- $mode")
+    $code=$LASTEXITCODE
+    if ($code -notin @(0,3) -or !$lines.Count -or $lines[-1] -ne 'END OF NETWORK SNAPSHOT') {
+        throw 'Network check incomplete. Verify SSH access, board and OpenWrt tools.'
+    }
+    [void][IO.Directory]::CreateDirectory($Private)
+    $path=Join-Path $Private ("network-$(Get-Date -Format yyyyMMdd-HHmmss)-$([guid]::NewGuid().ToString('N').Substring(0,6)).txt")
+    $lines | Set-Content -LiteralPath $path -Encoding UTF8
+    $lines | ForEach-Object {Write-Host $_}
+    Write-Host "Local network report: $path" -ForegroundColor Cyan
+    if ($code -eq 3) {exit 3}
+}
 function Assert-Board($Board) {
     if ($Board.board_name -cne 'jiorouter,ax6000-jidu6j01' -or $Board.release.target -cne 'mediatek/filogic' -or $Board.release.distribution -cne 'OpenWrt') {throw 'Unexpected board, distribution or target. Stop.'}
 }
@@ -182,7 +209,12 @@ function Export-Private {
 }
 function Assert-Transition($Board) {
     Assert-Board $Board
-    if($Board.release.version -cne '25.12.6' -or $Board.rootfs_type -cne 'squashfs') {throw 'Automated preflight covers only 25.12.6 SquashFS to 25.12.7. Do not downgrade or force.'}
+    if($Board.release.version -cne '25.12.6' -or $Board.rootfs_type -cne 'squashfs' -or $Board.release.revision -cne 'r33311-981c978eff') {throw 'Automated preflight covers only the recorded 25.12.6 SquashFS revision to 25.12.7. Do not downgrade or force.'}
+}
+function Assert-Validation($reply) {
+    foreach ($test in @($reply.valid,$reply.allow_backup,$reply.tests.fwtool_device_match,$reply.tests.fwtool_signature)) {
+        if ($test -isnot [bool] -or !$test) {throw 'Firmware validation did not pass.'}
+    }
 }
 function Test-Upgrade {
     Assert-Image $Image
@@ -199,7 +231,7 @@ function Test-Upgrade {
         if (($hash -split '\s+')[0] -ne $Expected) {throw 'Router copy mismatch.'}
         [void](Invoke-Router "sysupgrade -T $remote")
         $reply=Invoke-Router ('ubus call system validate_firmware_image ''{\"path\":\"'+$remote+'\"}''') | ConvertFrom-Json
-        if ($reply.valid -ne $true -or $reply.allow_backup -ne $true -or $reply.tests.fwtool_device_match -ne $true -or $reply.tests.fwtool_signature -ne $true) {throw 'Firmware validation did not pass.'}
+        Assert-Validation $reply
         Write-Host 'Router validation passed. Nothing flashed. Complete the final check in LuCI using GUIDE.html.' -ForegroundColor Green
     } finally { [void](Invoke-Router "rm -f $remote") }
 }
@@ -214,8 +246,10 @@ try {
         Write-Host '7  Decrypt a private backup     8  Open private backup folder'
         Write-Host '9  Audit existing stock files locally (no router connection)'
         Write-Host 'H  Hardware check and local report (OpenWrt, read only)'
+        Write-Host 'N  Network check (DNS and HTTPS to downloads.openwrt.org)'
         switch (Read-Host 'Select one action, or Enter to exit') {
             'H' {$Action='Hardware'}
+            'N' {$Action='Network'}
             '1' {Start-Process (Join-Path $Root 'GUIDE.html');return}
             '2' {$Action='Build'}
             '3' {$Action='Verify'}
@@ -230,6 +264,7 @@ try {
     }
     switch($Action){
         'Hardware' {Connect-Local;Show-Hardware}
+        'Network' {Connect-Local;Show-Network}
         'Build' {New-OfflineKit}
         'AuditStock' {Test-StockFiles $StockFolder}
         'Verify' {Assert-Image $Image}

@@ -30,3 +30,8 @@ tools/render_guide.py
 tools/hardware.sh
 docs/hardware.md
 tests/test_hardware.py
+tools/network.sh
+tools/package.py
+tests/test_network.py
+docs/verification.md
+docs/recovery.md

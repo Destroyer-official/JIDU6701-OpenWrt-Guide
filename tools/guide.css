@@ -55,3 +55,9 @@ output.ok{background:#d2f0e5;color:#114d40}
 section{overflow-wrap:anywhere}
 @media(max-width:850px){nav{max-height:none;padding:0}nav h3{font-size:11px;margin:8px 0 0}nav a{font-size:13px;padding:4px}nav b{margin-right:4px}#contents{max-height:170px;overflow:auto;border-bottom:1px solid #bcc}#results{max-height:180px;overflow:auto}.paths a{font-size:13px;padding:8px}section h1{font-size:26px}.planner{padding:12px}header{margin-top:12px}}
 @media print{.js .interactive,.js .planner,.paths,.back,.skip{display:none!important}header{background:none;color:#000}header h1{font-size:30pt}}
+.worksheet{padding:20px;background:#f1f6f6;border-radius:14px;margin:16px 0 32px}
+.worksheet h2{margin:0}.worksheet label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #c6d6d6;font-size:15px}
+.worksheet select{padding:8px;border-radius:7px;color:#123;background:white;font:inherit;max-width:100%}
+#checks a{display:inline-block;margin:10px 0}#draft{margin-top:12px}
+@media(max-width:560px){.worksheet label{align-items:flex-start;flex-direction:column}.worksheet{padding:14px}}
+@media print{.worksheet{display:none}}

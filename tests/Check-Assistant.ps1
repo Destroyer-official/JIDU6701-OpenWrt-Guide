@@ -10,9 +10,22 @@ function Expect-Stop([scriptblock]$Case) {
 $sample=[pscustomobject]@{
     board_name='jiorouter,ax6000-jidu6j01'
     rootfs_type='squashfs'
-    release=[pscustomobject]@{target='mediatek/filogic';distribution='OpenWrt';version='25.12.6'}
+    release=[pscustomobject]@{target='mediatek/filogic';distribution='OpenWrt';version='25.12.6';revision='r33311-981c978eff'}
 }
 Assert-Transition $sample
+$sample.release.revision='different'
+Expect-Stop {Assert-Transition $sample}
+$sample.release.revision='r33311-981c978eff'
+$reply='{"valid":true,"allow_backup":true,"tests":{"fwtool_device_match":true,"fwtool_signature":true}}' | ConvertFrom-Json
+Assert-Validation $reply
+foreach ($value in @('true','false',1,$null,$false)) {
+    $reply.valid=$value
+    Expect-Stop {Assert-Validation $reply}
+}
+$reply.valid=$true
+$reply.tests.fwtool_signature=$false
+Expect-Stop {Assert-Validation $reply}
+Expect-Stop {Assert-Validation ([pscustomobject]@{valid=$true})}
 $sample.release.version='25.12.7'
 Expect-Stop { Assert-Transition $sample }
 $sample.release.version='25.12.8'

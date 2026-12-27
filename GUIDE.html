@@ -58,19 +58,26 @@ output.ok{background:#d2f0e5;color:#114d40}
 section{overflow-wrap:anywhere}
 @media(max-width:850px){nav{max-height:none;padding:0}nav h3{font-size:11px;margin:8px 0 0}nav a{font-size:13px;padding:4px}nav b{margin-right:4px}#contents{max-height:170px;overflow:auto;border-bottom:1px solid #bcc}#results{max-height:180px;overflow:auto}.paths a{font-size:13px;padding:8px}section h1{font-size:26px}.planner{padding:12px}header{margin-top:12px}}
 @media print{.js .interactive,.js .planner,.paths,.back,.skip{display:none!important}header{background:none;color:#000}header h1{font-size:30pt}}
+.worksheet{padding:20px;background:#f1f6f6;border-radius:14px;margin:16px 0 32px}
+.worksheet h2{margin:0}.worksheet label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #c6d6d6;font-size:15px}
+.worksheet select{padding:8px;border-radius:7px;color:#123;background:white;font:inherit;max-width:100%}
+#checks a{display:inline-block;margin:10px 0}#draft{margin-top:12px}
+@media(max-width:560px){.worksheet label{align-items:flex-start;flex-direction:column}.worksheet{padding:14px}}
+@media print{.worksheet{display:none}}
 </style></head>
 <body id="top"><a class="skip" href="#start">Skip to guide</a>
-<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.1</small>
+<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.2</small>
 <div class="interactive"><input id="search" type="search" placeholder="Search all chapters" aria-label="Search chapters">
 <div id="results" aria-live="polite"></div></div>
-<div id="contents"><h3>Start here</h3><a href="#start"><b>00</b>Choose a project</a><a href="#stock"><b>01</b>Stock Jio devices</a><a href="#hardware"><b>02</b>Hardware check</a><a href="#basics"><b>03</b>First 15 minutes</a><a href="#windows"><b>04</b>Windows helper</a><a href="#backups"><b>05</b>Backup & restore</a><h3>Build a network</h3><a href="#access-point"><b>06</b>Wired access point</a><a href="#gateway"><b>07</b>Ethernet gateway</a><a href="#hotspot"><b>08</b>Phone hotspot</a><a href="#isolation"><b>09</b>Guest & IoT</a><h3>Add services</h3><a href="#performance"><b>10</b>SQM & monitoring</a><a href="#services"><b>11</b>DNS & storage</a><a href="#vpn"><b>12</b>WireGuard</a><h3>Operate</h3><a href="#upgrade"><b>13</b>Upgrade OpenWrt</a><a href="#troubleshooting"><b>14</b>Troubleshoot</a><a href="#operations"><b>15</b>Command line</a><h3>Develop</h3><a href="#developer"><b>16</b>Developer lab</a><a href="#contributing"><b>17</b>Contribute</a><a href="#test-record"><b>18</b>Test evidence</a></div></nav>
+<div id="contents"><h3>Start here</h3><a href="#start"><b>00</b>Choose a project</a><a href="#stock"><b>01</b>Stock Jio devices</a><a href="#hardware"><b>02</b>Hardware check</a><a href="#basics"><b>03</b>First 15 minutes</a><a href="#windows"><b>04</b>Windows helper</a><a href="#backups"><b>05</b>Backup & restore</a><h3>Build a network</h3><a href="#access-point"><b>06</b>Wired access point</a><a href="#gateway"><b>07</b>Ethernet gateway</a><a href="#hotspot"><b>08</b>Phone hotspot</a><a href="#isolation"><b>09</b>Guest & IoT</a><h3>Add services</h3><a href="#performance"><b>10</b>SQM & monitoring</a><a href="#services"><b>11</b>DNS & storage</a><a href="#vpn"><b>12</b>WireGuard</a><h3>Operate</h3><a href="#upgrade"><b>13</b>Upgrade OpenWrt</a><a href="#verification"><b>14</b>Test your network</a><a href="#recovery"><b>15</b>Recovery decisions</a><a href="#troubleshooting"><b>16</b>Troubleshoot</a><a href="#operations"><b>17</b>Command line</a><h3>Develop</h3><a href="#developer"><b>18</b>Developer lab</a><a href="#contributing"><b>19</b>Contribute</a><a href="#test-record"><b>20</b>Test evidence</a></div></nav>
 <main><header><small>FIELD EDITION &nbsp; / &nbsp; JIO AIRFIBER</small>
 <h1>One router.<br>Choose your network.</h1>
-<p>From your first Ethernet cable to a custom package plan. Explore 19 chapters offline.</p>
+<p>From your first Ethernet cable to a custom package plan. Explore 21 chapters offline.</p>
 <div class="paths"><a href="#basics">01 &nbsp; First setup →</a><a href="#operations">02 &nbsp; Operations →</a><a href="#developer">03 &nbsp; Developer lab →</a></div>
 </header><aside><b>See the Jio login screen?</b> Follow the <a href="#stock">stock device checklist</a> first. The upgrade instructions require a compatible OpenWrt installation.</aside>
-<div class="bar interactive"><a href="#planner">Subnet planner</a><button id="print">Print guide</button></div>
+<div class="bar interactive"><a href="#planner">Subnet planner</a><a href="#verification">Test my setup</a><button id="print">Print guide</button></div>
 <section id="start"><small>00 &nbsp; / &nbsp; START HERE</small><h2>Choose your starting point</h2>
+<p><strong>After setup:</strong> run <strong>START.cmd → N</strong> to <a href="#verification">check a network layout</a>. Open the field worksheet in GUIDE.html to record actual client tests. <a href="#recovery">Recovery decisions</a> · <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml">Submit a field report</a></p>
 <p><strong>Check the hardware first.</strong> On an existing OpenWrt installation, run <strong>START.cmd → H</strong> for a read-only snapshot of CPU, memory, temperature, flash counters, Ethernet, wireless and USB. <a href="#hardware">Hardware checks and Linux/macOS instructions</a></p>
 <div class="scroll"><table>
 <thead>
@@ -374,12 +381,17 @@ For a bridged AP, use the same subnet and a different unused management address.
 <td><a href="#hardware">Check hardware</a> and save a local text report. Use option 8 to find it.</td>
 <td>Read only</td>
 </tr>
+<tr>
+<td>N</td>
+<td><a href="#verification">Test a network layout</a> with DNS and HTTPS to downloads.openwrt.org</td>
+<td>Read only</td>
+</tr>
 </tbody>
 </table></div>
-<h2>Connect for options 4 to 6 and H</h2>
+<h2>Connect for options 4 to 6, H and N</h2>
 <p>Use a wired LAN port. In Command Prompt run <code>ipconfig</code>. Enter the router's <strong>Ethernet default gateway</strong>, without https or slashes. Check you are connected to your own router. The assistant uses the Windows OpenSSH client and the local OpenWrt <strong>root</strong> account. Windows tar is also needed for backup checks. The router may request its admin password more than once. Password input normally stays invisible. Never paste it in an issue or into a command line.</p>
 <p>Only accept an SSH host key after comparing its fingerprint with a trusted record or an independent local console. If the key changed unexpectedly, cancel and investigate. If SSH, tar or compatible scp support is missing, use LuCI. Do not expose SSH on the internet.</p>
-<p>Option 6 is limited to the tested <strong>25.12.6 SquashFS → 25.12.7</strong> profile. It stops on different builds by version or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. <strong>You review warnings and confirm the final upgrade in LuCI.</strong> A failed dry run is a stop signal.</p>
+<p>Option 6 is limited to the tested <strong>25.12.6 r33311-981c978eff SquashFS → 25.12.7</strong> profile. It stops on different builds by version, revision or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. <strong>You review warnings and confirm the final upgrade in LuCI.</strong> A failed dry run is a stop signal.</p>
 <h2>What is inside</h2>
 <p>The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition.</p>
 <p><a href="#backups">Backups</a> · <a href="#start">Home</a></p>
@@ -664,7 +676,146 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 <li>Test internet over Ethernet with alternative paths disabled, then on a Wi-Fi client with cellular data off. Keep the backup until all checks pass.</li>
 </ol>
 <p>If access fails, <a href="#troubleshooting">diagnose first</a>. Do not reflash blindly or restore an archive from another router.</p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="troubleshooting"><small>14 &nbsp; / &nbsp; OPERATE</small><h1>Troubleshooting by symptom</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="verification"><small>14 &nbsp; / &nbsp; OPERATE</small><h1>Verify a working installation</h1>
+<p><strong>Existing OpenWrt only.</strong> The network check tests the router in its current layout. It never configures radios, changes routing, reboots or writes firmware. It performs DNS and IPv4 HTTPS requests to downloads.openwrt.org. The remote site can see your public IP. Use the hardware snapshot instead if you need a local-only test.</p>
+<h2>Start the check</h2>
+<p>On Windows extract the whole kit, run <strong>START.cmd → N</strong>, enter the IDU's private management address, then choose a layout. In bridged mode the IDU address may differ from your PC's gateway. Verify the SSH host key independently before authenticating. Option <strong>8</strong> opens local reports. Treat unexpected login banners as private.</p>
+<p>On Linux or macOS substitute the IDU's address and use one of <code>hotspot</code>, <code>gateway</code> or <code>bridge</code>.</p>
+<pre><code class="language-sh">ssh -T root@192.168.50.1 'sh -s -- hotspot' &lt; tools/network.sh
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Additional checks</th>
+<th>Manual confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone hotspot</td>
+<td>Forwarding, fw4 table, associated default Wi-Fi client and enabled access point</td>
+<td>Phone is the intended upstream. Test from another phone with its mobile data off.</td>
+</tr>
+<tr>
+<td>Ethernet gateway</td>
+<td>Forwarding and fw4 table</td>
+<td>Verify a dedicated WAN and the expected upstream lease.</td>
+</tr>
+<tr>
+<td>Bridged AP or switch</td>
+<td>LAN DHCP ignore setting</td>
+<td>Check the main router is the only DHCP server and confirm the client gateway.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All modes inspect LAN state, the first default device in the main IPv4 routing table, AP status, DNS and an HTTPS fetch. An offline switch may intentionally lack an internet path. VPNs, multiple routes and custom interface names can require manual interpretation. A loaded firewall table does not prove guest isolation or safe policy. DNS and HTTPS from the IDU cannot establish client connectivity.</p>
+<p><strong>Exit codes.</strong> Zero means the checks for this layout completed without a review flag. Three means review or missing measurements. Two from the shell probe means wrong board, mode or missing system information. Treat any other nonzero exit, SSH failure or missing end marker as incomplete. The Windows wrapper stops on an incomplete probe.</p>
+<h2>Demonstrate the client path</h2>
+<ol>
+<li><strong>Ethernet.</strong> Turn off the computer's Wi-Fi, USB tethering and other fallback connections temporarily. Keep the phone hotspot active if it is the uplink. Check the Ethernet lease and gateway, then open a fresh HTTPS page. Re-enable previous connections after testing.</li>
+<li><strong>Home Wi-Fi.</strong> Connect a second device with cellular data disabled. Confirm an address and DNS, browse a fresh page and retest from the intended room. On a standalone gateway repeat with the computer off.</li>
+<li><strong>Segmentation.</strong> For a guest network, test internet and verify denial of home services and administration. Repeat with IPv6 where enabled. See <a href="#isolation">Guest checks</a>.</li>
+<li><strong>Reconnect.</strong> During a maintenance window, restart only the uplink and record time until both clients work. Keep power stable. Do not perform disruption tests during an upgrade.</li>
+<li><strong>Repeatability.</strong> Run the same check at different times, note failures and compare results. A series on a single device still counts as one device.</li>
+</ol>
+<h2>Evidence and open work</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence or next requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routed hotspot on JIDU6701</td>
+<td>One physical unit. <a href="#test-record">Field record</a>. Repeat on independent units.</td>
+</tr>
+<tr>
+<td>25.12.6 → 25.12.7</td>
+<td>One upgrade with settings comparison. Repeated dry runs are not additional upgrades.</td>
+</tr>
+<tr>
+<td>Other versions, wired gateway and bridged AP</td>
+<td>Documentation and simulated checks only. Need hardware reports per layout and version.</td>
+</tr>
+<tr>
+<td>Restore from a configuration backup</td>
+<td>Archive verification is available. Restore is unproven until tested on compatible hardware.</td>
+</tr>
+<tr>
+<td>Stock conversion and original firmware recovery</td>
+<td>No verified Jio web installer or supported return procedure. <a href="#stock">Stock limitations</a>.</td>
+</tr>
+<tr>
+<td>Community success rates</td>
+<td>Unknown. Report distinct units, failures, incomplete tests and denominator before drawing conclusions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Submit a result</h2>
+<p>Use the <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml">field report form</a> or the offline worksheet in GUIDE.html. Review the draft before sharing. Submit no device identifiers, network names, addresses or raw logs. Reports are voluntary, public and subject to selection bias. Do not equate software tests with independent hardware trials.</p>
+<p><a href="#recovery">Recovery decisions</a> · <a href="#start">Home</a></p>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="recovery"><small>15 &nbsp; / &nbsp; OPERATE</small><h1>Recovery decisions</h1>
+<p>Choose the symptom before taking action. Preserve the known working setup, backup files and current power state. A factory reset erases configuration and cannot reinstall Jio firmware.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First action</th>
+<th>Stop when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File fails its checksum or platform check</td>
+<td>Cancel. Recheck board, release and official digest.</td>
+<td>Any discrepancy persists. Never force or rename a mismatched file.</td>
+</tr>
+<tr>
+<td>Admin page disconnected during an upgrade</td>
+<td>Keep power connected. Wait for normal boot and lease renewal.</td>
+<td>You cannot distinguish a running upgrade from a stalled boot. Do not repeat the write.</td>
+</tr>
+<tr>
+<td>Browser no longer reaches a working router</td>
+<td>Connect a single PC to a known LAN jack. Check link, DHCP lease, gateway and saved management address.</td>
+<td>The address points to another device or its identity is unexpected.</td>
+</tr>
+<tr>
+<td>Lost access after a LuCI change</td>
+<td>Wait for the rollback timer. Reconnect at the previous address. For an AP use its management address.</td>
+<td>No known address responds. Do not guess a flash layout.</td>
+</tr>
+<tr>
+<td>Router works locally but internet fails</td>
+<td>Run <strong>N</strong>. Check association, upstream lease, clock and DNS. Compare a wired client with no fallback.</td>
+<td>The issue is upstream. Do not reflash to correct a carrier outage.</td>
+</tr>
+<tr>
+<td>Configuration restore needed</td>
+<td>Check the saved digest and compatibility. Preserve the current archive first. Follow <a href="#backups">Restore settings</a>.</td>
+<td>Archive is from another device or unknown release.</td>
+</tr>
+<tr>
+<td>Power instability, damaged hardware, no known recovery path</td>
+<td>Stop experiments. Seek qualified help for the exact hardware revision.</td>
+<td>No approved recovery path is available.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A rehearsal that does not touch flash</h2>
+<ol>
+<li>Save an encrypted backup using option <strong>5</strong> on a working router. Use <strong>8</strong> to locate it.</li>
+<li>On a trusted PC with protected storage, use <strong>7</strong> to export a temporary private archive. This can expose passwords locally. Skip this step on shared PCs.</li>
+<li>Run <code>tar.exe -tzf &quot;path-to-archive.tar.gz&quot;</code> privately. Confirm the files described in <a href="#backups">Backups</a>. Check the digest of a second protected copy. Record whether both match.</li>
+<li>Keep a recoverable encrypted copy separate from the original Windows profile. Remove unnecessary plaintext copies. This rehearsal checks that you can retrieve files. It does not test restoration, boot or factory recovery.</li>
+</ol>
+<h2>What to record for support</h2>
+<p>Privately note the last confirmed action, elapsed time, power and LED behavior, link status and whether the PC received a lease. For a public report share only the model, release, layout and sanitized symptoms. For original equipment support use <a href="https://www.jio.com/help/contact-us">Jio support</a>.</p>
+<p><a href="#verification">Verification</a> · <a href="#start">Home</a></p>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="troubleshooting"><small>16 &nbsp; / &nbsp; OPERATE</small><h1>Troubleshooting by symptom</h1>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -713,7 +864,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </table></div>
 <p>Avoid factory resets as a first step. A reset can erase working settings and does not reinstall the previous operating system.</p>
 <p><a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="operations"><small>15 &nbsp; / &nbsp; OPERATE</small><h1>Run and maintain OpenWrt</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="operations"><small>17 &nbsp; / &nbsp; OPERATE</small><h1>Run and maintain OpenWrt</h1>
 <p><strong>For administrators.</strong> Keep management on a trusted network. These examples use an authenticated SSH shell on your own OpenWrt router. Run them individually. Names, addresses and identifiers in command output are private.</p>
 <h2>Read the system from the inside out</h2>
 <div class="scroll"><table>
@@ -785,7 +936,7 @@ uci get 'system.@system[0].hostname'
 <p>On <strong>25.12</strong> check <code>apk info</code> for installed packages. With a working clock and DNS, <code>apk update</code> refreshes repository metadata. For example, <code>apk add luci-app-sqm</code> installs the SQM interface and dependencies if available. Use official feeds matching the release, target and kernel. Never force dependencies or use a blanket package upgrade to change firmware. Older releases may use opkg.</p>
 <p>Before an update, record the installed package list locally and compare it after boot. Check WAN, DHCP, DNS, guest separation and management access. Keep the previous backup until these checks pass. For monthly maintenance check the <a href="https://downloads.openwrt.org/">stable release list</a>, free space, unusual restarts, time sync and backup readability.</p>
 <p><a href="#developer">Developer lab</a> · <a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="developer"><small>16 &nbsp; / &nbsp; DEVELOP</small><h1>Developer lab</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="developer"><small>18 &nbsp; / &nbsp; DEVELOP</small><h1>Developer lab</h1>
 <p><strong>Scope.</strong> Reproduce a package plan and inspect a custom image offline before considering any deployment. This is an optional build exercise on a Linux x86-64 workstation. The Windows helper intentionally rejects custom images. Nothing in this chapter flashes a router.</p>
 <h2>Select the right tool</h2>
 <div class="scroll"><table>
@@ -849,7 +1000,7 @@ sha256sum bin/targets/mediatek/filogic/*jidu6j01*sysupgrade.bin
 <p>For a package change, use the SDK matching the target and release. Pin the feeds and package revision. Work in a disposable tree, start with one package and capture the build log. An example for an existing package present in the SDK is <code>make package/example/compile V=s</code> after substituting its actual package path. Check the archive contents and ABI, then test install, service startup, removal and upgrade on a lab router.</p>
 <p>For a documentation or driver issue, reproduce on an official image first. Record the exact revision and hardware variant. Compare configurations one variable at a time. Avoid public logs containing identity, keys or network addresses. Follow <a href="https://openwrt.org/submitting-patches">OpenWrt contributions</a> for upstream work.</p>
 <p><a href="https://openwrt.org/docs/guide-user/additional-software/imagebuilder">ImageBuilder reference</a> · <a href="https://github.com/openwrt/openwrt/blob/openwrt-25.12/target/imagebuilder/files/Makefile">Makefile for this release branch</a> · <a href="#contributing">Project workflow</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="contributing"><small>17 &nbsp; / &nbsp; DEVELOP</small><h1>Maintain and contribute</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="contributing"><small>19 &nbsp; / &nbsp; DEVELOP</small><h1>Maintain and contribute</h1>
 <h2>Project map</h2>
 <div class="scroll"><table>
 <thead>
@@ -891,7 +1042,7 @@ sha256sum bin/targets/mediatek/filogic/*jidu6j01*sysupgrade.bin
 </table></div>
 <h2>Local verification</h2>
 <p>Run from the project root. The Python checker uses the standard library. Rebuilding the guide requires Python 3.10+ and markdown-it-py. Readers do not need either dependency.</p>
-<pre><code class="language-text">python -m pip install markdown-it-py==4.4.0
+<pre><code class="language-text">python -m pip install markdown-it-py==4.0.0
 python tools/render_guide.py
 python -m unittest discover -s tests
 powershell.exe -NoProfile -File tests/Check-Assistant.ps1
@@ -906,6 +1057,8 @@ git diff --check
 <li>Review <code>git diff --cached</code> before publishing. Export only tracked guide files. Never bundle a working directory, system settings, firmware dumps or personal ZIPs.</li>
 <li>Test the released ZIP in a clean folder. Check that archives agree with the public manifest and verify the published digest. Update the test record only with completed checks.</li>
 </ol>
+<h2>Release checks</h2>
+<p>The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant guard tests. After committing changes, run <code>python tools/package.py</code> to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.</p>
 <h2>Suggested field report</h2>
 <pre><code class="language-text">Retail model / hardware revision:
 OpenWrt release / target:
@@ -918,7 +1071,7 @@ Rollback outcome:
 </code></pre>
 <p>Use generic addresses and substitute example names. Do not publish identifiers, passwords, backups, full logs or QR codes. Report suspected security issues privately to the relevant maintainers.</p>
 <p><a href="#start">Home</a></p>
-<a class="back" href="#top">↑ Back to contents</a></section><section id="test-record"><small>18 &nbsp; / &nbsp; DEVELOP</small><h1>Single-device test record</h1>
+<a class="back" href="#top">↑ Back to contents</a></section><section id="test-record"><small>20 &nbsp; / &nbsp; DEVELOP</small><h1>Single-device test record</h1>
 <p><strong>27 December 2026 · JIDU6701 · mediatek/filogic</strong></p>
 <div class="scroll"><table>
 <thead>
@@ -975,6 +1128,8 @@ Rollback outcome:
 </tbody>
 </table></div>
 <p>These observations cover a point upgrade on one board. They do not establish first installation from Jio firmware, every hardware revision, recovery from a failed write, internet on the associated Wi-Fi client, whole-home coverage or long-term stability.</p>
+<h2>Post-install verification on the same unit</h2>
+<p>With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.</p>
 <p><a href="#upgrade">Upgrade guide</a> · <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">Official image listing</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><footer>Independent community handbook · One device tested · No affiliation with Jio or OpenWrt</footer></main></div>
 <script>"use strict";
@@ -1037,4 +1192,57 @@ function compare(e) {
 el("plan").addEventListener("submit", compare);
 for (const id of ["up","lan"]) el(id).addEventListener("input", () => {el("answer").textContent = "Check again to update.";});
 compare();
+const layouts = {
+  hotspot: ["Phone hotspot", "hotspot", "Check the IDU has joined the phone on the client radio."],
+  gateway: ["Ethernet gateway", "gateway", "Confirm a separate, electrically verified WAN port and upstream lease."],
+  bridge: ["Bridged AP", "access-point", "Ensure a single upstream DHCP server and a unique AP management address."]
+};
+const worksheet = document.createElement("div");
+worksheet.className = "worksheet";
+worksheet.id = "worksheet";
+worksheet.innerHTML = '<h2>My field test</h2><p>Choose a layout. Record only checks you performed. No data is sent or stored. Reloading clears your draft.</p><label>Network layout <select id="profile"></select></label><div id="checks"></div><output id="progress" aria-live="polite"></output><button id="draft" type="button">Save text report</button>';
+el("verification").querySelector("small").after(worksheet);
+for (const [key, value] of Object.entries(layouts)) el("profile").add(new Option(value[0],key));
+const states = {};
+function summary() {
+  const answers = [...el("checks").querySelectorAll("select")].map(s => s.value);
+  const pending = answers.filter(s => s === "Untested").length;
+  const failures = answers.filter(s => s === "Failed").length;
+  const status = failures ? "Failed" : pending ? "Incomplete" : "Passed";
+  el("progress").className = status === "Passed" ? "ok" : "warn";
+  el("progress").textContent = status + " · " + pending + " untested · " + failures + " failed";
+}
+function drawChecks() {
+  const key = el("profile").value;
+  const items = ["Confirm model and compatible OpenWrt release.", "Verify a private backup.", layouts[key][2],
+    "Run the network check and review all results.", "Browse over Ethernet without alternate internet paths.",
+    "Browse on a Wi-Fi client with mobile data off.", "Confirm reconnection after an uplink restart."];
+  if (!states[key]) states[key] = items.map(() => "Untested");
+  const link = document.createElement("a");
+  link.href = "#" + layouts[key][1];
+  link.textContent = "Open this setup guide";
+  el("checks").replaceChildren(link);
+  items.forEach((item,i) => {
+    const label = document.createElement("label");
+    const control = document.createElement("select");
+    for (const status of ["Untested","Passed","Failed"]) control.add(new Option(status,status));
+    control.value = states[key][i];
+    control.onchange = () => {states[key][i] = control.value; summary();};
+    label.append(item, control);
+    el("checks").append(label);
+  });
+  summary();
+}
+el("profile").onchange = drawChecks;
+el("draft").onclick = () => {
+  const lines = ["JIDU6701 / Guide 2.2 / Self-reported field test", layouts[el("profile").value][0],
+    el("progress").textContent, ...[...el("checks").querySelectorAll("label")].map(label =>
+    label.querySelector("select").value + " - " + label.firstChild.textContent)];
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+  link.download = "JIDU6701-field-test.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+drawChecks();
 </script></body></html>

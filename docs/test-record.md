@@ -18,4 +18,8 @@
 
 These observations cover a point upgrade on one board. They do not establish first installation from Jio firmware, every hardware revision, recovery from a failed write, internet on the associated Wi-Fi client, whole-home coverage or long-term stability.
 
+## Post-install verification on the same unit
+
+With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.
+
 [Upgrade guide](upgrade.md) · [Official image listing](https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/)

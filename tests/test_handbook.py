@@ -24,7 +24,7 @@ class HandbookTests(unittest.TestCase):
                 self.assertIn('docs/' + slug + '.md', FILES)
 
     def test_offline(self):
-        self.assertNotRegex(HTML, r'(?i)<(?:script|img|iframe)[^>]+src=|@import|url\(')
+        self.assertNotRegex(HTML, r'(?i)<(?:script|img|iframe)[^>]+src=|@import|\burl\s*\(')
         self.assertIn("default-src 'none'", HTML)
         ids = re.findall(r' id="([^"]+)"', HTML)
         self.assertEqual(len(ids), len(set(ids)))
