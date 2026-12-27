@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!docs/
+!docs/*.md
+!tools/
+!tools/check_image.py
+!tests/
+!tests/test_check_image.py
