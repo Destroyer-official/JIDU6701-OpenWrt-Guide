@@ -12,7 +12,7 @@ class HandbookTests(unittest.TestCase):
     def test_manifest(self):
         self.assertEqual(len(FILES), len(set(FILES)))
         for item in FILES:
-            self.assertRegex(item, r'^(KIT\.txt|START\.cmd|README\.md|GUIDE\.html|(?:docs|tools|tests)/[A-Za-z0-9_-]+\.(?:md|js|css|ps1|py))$')
+            self.assertRegex(item, r'^(KIT\.txt|START\.cmd|README\.md|GUIDE\.html|(?:docs|tools|tests)/[A-Za-z0-9_-]+\.(?:md|js|css|ps1|py|sh))$')
             self.assertTrue((ROOT / item).is_file(), item)
 
     def test_all_chapters(self):

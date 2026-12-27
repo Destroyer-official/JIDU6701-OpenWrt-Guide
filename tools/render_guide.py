@@ -6,7 +6,7 @@ from markdown_it import MarkdownIt
 root = Path(__file__).resolve().parents[1]
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
 groups = {
-    "Start here": [("start", "Choose a project"), ("stock", "Stock Jio devices"),
+    "Start here": [("start", "Choose a project"), ("stock", "Stock Jio devices"), ("hardware", "Hardware check"),
                    ("basics", "First 15 minutes"), ("windows", "Windows helper"),
                    ("backups", "Backup & restore")],
     "Build a network": [("access-point", "Wired access point"), ("gateway", "Ethernet gateway"),
@@ -51,7 +51,7 @@ page = f"""<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>JIDU6701 · OpenWrt Handbook</title><style>{css}</style></head>
 <body id="top"><a class="skip" href="#start">Skip to guide</a>
-<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.0</small>
+<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.1</small>
 <div class="interactive"><input id="search" type="search" placeholder="Search all chapters" aria-label="Search chapters">
 <div id="results" aria-live="polite"></div></div>
 <div id="contents">{''.join(nav)}</div></nav>

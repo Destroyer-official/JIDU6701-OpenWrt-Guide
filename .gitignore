@@ -16,3 +16,6 @@
 !KIT.txt
 !tools/guide.js
 !tests/test_handbook.py
+!tools/hardware.sh
+!tests/test_hardware.py
+!.gitattributes

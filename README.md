@@ -10,6 +10,8 @@
 
 ## Choose your starting point
 
+**Check the hardware first.** On an existing OpenWrt installation, run **START.cmd → H** for a read-only snapshot of CPU, memory, temperature, flash counters, Ethernet, wireless and USB. [Hardware checks and Linux/macOS instructions](docs/hardware.md)
+
 | Your goal | Read in order |
 |---|---|
 | First time using a router | [Basics and hardware](docs/basics.md) → [Save settings](docs/backups.md) → choose one layout below |

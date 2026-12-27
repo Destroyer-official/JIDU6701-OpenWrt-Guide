@@ -25,8 +25,9 @@
 | 7 | Decrypt an assistant backup into a private local archive | None |
 | 8 | Open the Windows private backup folder | None |
 | 9 | Check the sizes and record hashes of eight existing stock partition files | None |
+| H | [Check hardware](hardware.md) and save a local text report. Use option 8 to find it. | Read only |
 
-## Connect for options 4 to 6
+## Connect for options 4 to 6 and H
 
 Use a wired LAN port. In Command Prompt run `ipconfig`. Enter the router's **Ethernet default gateway**, without https or slashes. Check you are connected to your own router. The assistant uses the Windows OpenSSH client and the local OpenWrt **root** account. Windows tar is also needed for backup checks. The router may request its admin password more than once. Password input normally stays invisible. Never paste it in an issue or into a command line.
 

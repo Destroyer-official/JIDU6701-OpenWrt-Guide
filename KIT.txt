@@ -27,3 +27,6 @@ tools/check_image.py
 tools/guide.css
 tools/guide.js
 tools/render_guide.py
+tools/hardware.sh
+docs/hardware.md
+tests/test_hardware.py

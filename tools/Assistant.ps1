@@ -1,7 +1,7 @@
 # JIDU6701 offline assistant. No administrator privileges required.
 [CmdletBinding()]
 param(
-    [ValidateSet('Menu','Build','Verify','Check','Backup','Preflight','RestoreFile','Library','AuditStock')]
+    [ValidateSet('Menu','Build','Verify','Check','Backup','Preflight','RestoreFile','Library','AuditStock','Hardware')]
     [string]$Action='Menu',
     [string]$Router,
     [string]$IdentityFile,
@@ -46,7 +46,7 @@ function New-OfflineKit {
     try {
         $entries=Get-Content -LiteralPath (Join-Path $Root 'KIT.txt')
         foreach ($entry in $entries) {
-            if ($entry -cnotmatch '^(KIT\.txt|START\.cmd|README\.md|GUIDE\.html|(?:docs|tools|tests)/[A-Za-z0-9_-]+\.(?:md|js|css|ps1|py))$') {throw 'Invalid public file list.'}
+            if ($entry -cnotmatch '^(KIT\.txt|START\.cmd|README\.md|GUIDE\.html|(?:docs|tools|tests)/[A-Za-z0-9_-]+\.(?:md|js|css|ps1|py|sh))$') {throw 'Invalid public file list.'}
         }
         foreach ($file in @($entries)+"firmware/$ImageName") {
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $Root $file),$file)
@@ -95,6 +95,19 @@ function Invoke-Router([string]$Command) {
     $result=& $SSH @Options "root@$Router" $Command
     if ($LASTEXITCODE -ne 0) {throw 'SSH command failed. Check the LAN address and login. No automatic retry.'}
     return ($result -join [Environment]::NewLine)
+}
+function Show-Hardware {
+    $probe=Join-Path $PSScriptRoot 'hardware.sh'
+    if (!(Test-Path -LiteralPath $probe -PathType Leaf)) {throw 'Missing tools/hardware.sh. Extract the full kit.'}
+    $lines=@(Get-Content -LiteralPath $probe -Encoding ASCII | & $SSH @Options "root@$Router" "tr -d '\015' | sh -s")
+    if ($LASTEXITCODE -ne 0 -or !$lines.Count -or $lines[-1] -ne 'END OF HARDWARE SNAPSHOT') {
+        throw 'Hardware check stopped. Check the JIDU6J01 board, SSH connection and OpenWrt tools. No report saved.'
+    }
+    [void][IO.Directory]::CreateDirectory($Private)
+    $path=Join-Path $Private ("hardware-$(Get-Date -Format yyyyMMdd-HHmmss)-$([guid]::NewGuid().ToString('N').Substring(0,6)).txt")
+    $lines | Set-Content -LiteralPath $path -Encoding UTF8
+    $lines | ForEach-Object {Write-Host $_}
+    Write-Host "Local hardware report: $path" -ForegroundColor Cyan
 }
 function Assert-Board($Board) {
     if ($Board.board_name -cne 'jiorouter,ax6000-jidu6j01' -or $Board.release.target -cne 'mediatek/filogic' -or $Board.release.distribution -cne 'OpenWrt') {throw 'Unexpected board, distribution or target. Stop.'}
@@ -200,7 +213,9 @@ try {
         Write-Host '5  Save encrypted settings      6  Backup + router upgrade dry run'
         Write-Host '7  Decrypt a private backup     8  Open private backup folder'
         Write-Host '9  Audit existing stock files locally (no router connection)'
+        Write-Host 'H  Hardware check and local report (OpenWrt, read only)'
         switch (Read-Host 'Select one action, or Enter to exit') {
+            'H' {$Action='Hardware'}
             '1' {Start-Process (Join-Path $Root 'GUIDE.html');return}
             '2' {$Action='Build'}
             '3' {$Action='Verify'}
@@ -214,6 +229,7 @@ try {
         }
     }
     switch($Action){
+        'Hardware' {Connect-Local;Show-Hardware}
         'Build' {New-OfflineKit}
         'AuditStock' {Test-StockFiles $StockFolder}
         'Verify' {Assert-Image $Image}
