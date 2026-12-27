@@ -37,7 +37,7 @@ All modes inspect LAN state, the first default device in the main IPv4 routing t
 | Routed hotspot on JIDU6701 | One physical unit. [Field record](test-record.md). Repeat on independent units. |
 | 25.12.6 → 25.12.7 | One upgrade with settings comparison. Repeated dry runs are not additional upgrades. |
 | Other versions, wired gateway and bridged AP | Documentation and simulated checks only. Need hardware reports per layout and version. |
-| Restore from a configuration backup | Archive verification is available. Restore is unproven until tested on compatible hardware. |
+| Restore from a configuration backup | One same-unit 25.12.7 settings restore and reboot passed. See the [controlled test](test-record.md). No stock firmware recovery was attempted. |
 | Stock conversion and original firmware recovery | No verified Jio web installer or supported return procedure. [Stock limitations](stock.md). |
 | Community success rates | Unknown. Report distinct units, failures, incomplete tests and denominator before drawing conclusions. |
 

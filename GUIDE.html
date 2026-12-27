@@ -742,7 +742,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </tr>
 <tr>
 <td>Restore from a configuration backup</td>
-<td>Archive verification is available. Restore is unproven until tested on compatible hardware.</td>
+<td>One same-unit 25.12.7 settings restore and reboot passed. See the <a href="#test-record">controlled test</a>. No stock firmware recovery was attempted.</td>
 </tr>
 <tr>
 <td>Stock conversion and original firmware recovery</td>
@@ -1130,6 +1130,33 @@ Rollback outcome:
 <p>These observations cover a point upgrade on one board. They do not establish first installation from Jio firmware, every hardware revision, recovery from a failed write, internet on the associated Wi-Fi client, whole-home coverage or long-term stability.</p>
 <h2>Post-install verification on the same unit</h2>
 <p>With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.</p>
+<h2>Controlled settings restore and restart</h2>
+<p>On the same JIDU6701 running OpenWrt 25.12.7, the Windows assistant created a fresh encrypted settings archive. After local decryption, all 36 saved files matched the live files by SHA-256 and permission bits. The archive also contained a generated one-time service script, checked separately as a no-op on this unit.</p>
+<p>A temporary comment in the system configuration distinguished the live copy from the backup. OpenWrt's settings restore removed the marker. All 36 files matched again before and after a normal software reboot. The boot identifier changed. No firmware was flashed and no original Jio partitions were written.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>First confirmed after reboot request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH, enabled access point and wireless default route</td>
+<td>32.4 seconds</td>
+</tr>
+<tr>
+<td>PC HTTPS request bound to the wired LAN address returned 200</td>
+<td>32.9 seconds</td>
+</tr>
+<tr>
+<td>A Wi-Fi station associated again</td>
+<td>41.6 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Times are upper bounds from polling in one trial, not guaranteed boot times. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. All eight hotspot probe checks passed before and after restart. LuCI returned its login form. LAN1 negotiated 1 Gbps. The active UBI reported zero bad and zero corrupted blocks.</p>
+<p>This exercise restored a recent same-version configuration on a working system. It does not establish restoration after a factory reset, a failed flash, a different release or a different router. Wireless association and traffic counters do not prove that a person browsed successfully from the client.</p>
 <p><a href="#upgrade">Upgrade guide</a> · <a href="https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/">Official image listing</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><footer>Independent community handbook · One device tested · No affiliation with Jio or OpenWrt</footer></main></div>
 <script>"use strict";

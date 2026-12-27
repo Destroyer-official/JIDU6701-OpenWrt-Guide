@@ -22,4 +22,20 @@ These observations cover a point upgrade on one board. They do not establish fir
 
 With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.
 
+## Controlled settings restore and restart
+
+On the same JIDU6701 running OpenWrt 25.12.7, the Windows assistant created a fresh encrypted settings archive. After local decryption, all 36 saved files matched the live files by SHA-256 and permission bits. The archive also contained a generated one-time service script, checked separately as a no-op on this unit.
+
+A temporary comment in the system configuration distinguished the live copy from the backup. OpenWrt's settings restore removed the marker. All 36 files matched again before and after a normal software reboot. The boot identifier changed. No firmware was flashed and no original Jio partitions were written.
+
+| Observation | First confirmed after reboot request |
+|---|---|
+| SSH, enabled access point and wireless default route | 32.4 seconds |
+| PC HTTPS request bound to the wired LAN address returned 200 | 32.9 seconds |
+| A Wi-Fi station associated again | 41.6 seconds |
+
+Times are upper bounds from polling in one trial, not guaranteed boot times. The PC also had USB tethering available, so the Ethernet test explicitly selected the wired address. All eight hotspot probe checks passed before and after restart. LuCI returned its login form. LAN1 negotiated 1 Gbps. The active UBI reported zero bad and zero corrupted blocks.
+
+This exercise restored a recent same-version configuration on a working system. It does not establish restoration after a factory reset, a failed flash, a different release or a different router. Wireless association and traffic counters do not prove that a person browsed successfully from the client.
+
 [Upgrade guide](upgrade.md) · [Official image listing](https://downloads.openwrt.org/releases/25.12.7/targets/mediatek/filogic/)
