@@ -239,7 +239,7 @@ if ($Action -eq 'Library') {return}
 try {
     if($Action -eq 'Menu'){
         Write-Host 'JIDU6701  /  OpenWrt helper     |     No automatic flash or reset' -ForegroundColor Cyan
-        Write-Host 'Stock Jio screen? Choose 1 only. Check the physical JIDU6701 label first.'
+        Write-Host 'Stock Jio screen? Choose 1 and read "Install from stock" first. This helper never flashes from Jio firmware.'
         Write-Host '1  Open offline handbook        2  Prepare offline ZIP (one download)'
         Write-Host '3  Verify cached image          4  Check OpenWrt board and version'
         Write-Host '5  Save encrypted settings      6  Backup + router upgrade dry run'

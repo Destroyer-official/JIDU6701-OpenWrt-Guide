@@ -1,6 +1,6 @@
 # Your first 15 minutes
 
-The indoor unit can connect devices in three distinct ways. Pick **one base layout** before adding features. This chapter assumes the router already runs OpenWrt. If you see the Jio login screen, go to [Stock devices](stock.md).
+The indoor unit can connect devices in three distinct ways. Pick **one base layout** before adding features. This chapter assumes the router already runs OpenWrt. If you see the Jio login screen, go to [Install OpenWrt on a stock JIDU6701](stock.md).
 
 | Layout | Connection to the internet | Who allocates addresses? | Best fit |
 |---|---|---|---|

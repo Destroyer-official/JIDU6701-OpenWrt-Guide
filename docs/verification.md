@@ -34,11 +34,12 @@ All modes inspect LAN state, the first default device in the main IPv4 routing t
 
 | Claim | Evidence or next requirement |
 |---|---|
-| Routed hotspot on JIDU6701 | One physical unit. [Field record](test-record.md). Repeat on independent units. |
-| 25.12.6 → 25.12.7 | One upgrade with settings comparison. Repeated dry runs are not additional upgrades. |
+| Routed hotspot on JIDU6701 | One physical unit (Unit A). [Field record](test-record.md). Repeat on independent units. |
+| Stock conversion to OpenWrt 25.12.6 | Two physical units on two stock releases (`R3.2.3` and `R2.0.19.5`) completed the same pinned route. Unit B was checked as a fresh install only. See the [install walkthrough](stock.md) and [field record](test-record.md). Direct Jio web-dashboard upload remains unsupported. |
+| 25.12.6 → 25.12.7 | One upgrade with settings comparison on Unit A. Repeated dry runs are not additional upgrades. |
 | Other versions, wired gateway and bridged AP | Documentation and simulated checks only. Need hardware reports per layout and version. |
-| Restore from a configuration backup | One same-unit 25.12.7 settings restore and reboot passed. See the [controlled test](test-record.md). No stock firmware recovery was attempted. |
-| Stock conversion and original firmware recovery | No verified Jio web installer or supported return procedure. [Stock limitations](stock.md). |
+| Restore from a configuration backup | One same-unit 25.12.7 settings restore and reboot passed on Unit A. See the [controlled test](test-record.md). No stock firmware recovery was attempted. |
+| Original firmware recovery | No verified return procedure. Both units were backed up privately before flashing, but restoring those partitions was not exercised. [Stock install notes](stock.md). |
 | Community success rates | Unknown. Report distinct units, failures, incomplete tests and denominator before drawing conclusions. |
 
 ## Submit a result

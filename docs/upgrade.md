@@ -1,6 +1,6 @@
 # Upgrade a working OpenWrt JIDU6701
 
-**Stop if the original Jio interface is still installed.** [Read the stock device page](stock.md). This is a maintenance procedure for an existing compatible OpenWrt system.
+**Stop if the original Jio interface is still installed.** Follow [Install OpenWrt on a stock JIDU6701](stock.md) first. This is a maintenance procedure for an existing compatible OpenWrt system. A fresh install from that walkthrough lands on OpenWrt 25.12.6 `r33311-981c978eff`, which is the recorded starting point for the verified 25.12.7 upgrade.
 
 ## 1. Check before downloading
 

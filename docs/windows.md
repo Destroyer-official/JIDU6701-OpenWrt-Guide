@@ -1,6 +1,6 @@
 # Start here on Windows
 
-**Before you begin:** look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. If the interface says Jio AirFiber Home Gateway, read the stock section first. Do not upload a file to Jio's upgrade page.
+**Before you begin:** look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. **This helper manages an existing OpenWrt installation; it never installs from Jio firmware or writes flash partitions.** If the interface still shows the Jio screen, follow [Install OpenWrt on a stock JIDU6701](stock.md) first. Do not upload a file to Jio's upgrade page.
 
 ## Prepare the kit once
 
@@ -38,6 +38,6 @@ Option 6 is limited to the tested **25.12.6 r33311-981c978eff SquashFS → 25.12
 
 ## What is inside
 
-The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition.
+The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition. Installing OpenWrt on a stock Jio router is a separate procedure with its own prerequisites; see [Install OpenWrt on a stock JIDU6701](stock.md).
 
 [Backups](backups.md) · [Home](../README.md)

@@ -12,6 +12,10 @@ Choose the symptom before taking action. Preserve the known working setup, backu
 | Configuration restore needed | Check the saved digest and compatibility. Preserve the current archive first. Follow [Restore settings](backups.md). | Archive is from another device or unknown release. |
 | Power instability, damaged hardware, no known recovery path | Stop experiments. Seek qualified help for the exact hardware revision. | No approved recovery path is available. |
 
+## Stock conversion recovery limits
+
+Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the recovery notes in the [stock install walkthrough](stock.md) and the upstream tool. Do not force an image, use the Jio web uploader, or write another unit's partitions.
+
 ## A rehearsal that does not touch flash
 
 1. Save an encrypted backup using option **5** on a working router. Use **8** to locate it.

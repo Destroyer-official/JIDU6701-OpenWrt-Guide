@@ -6,11 +6,13 @@
 
 **Extract the ZIP and open `GUIDE.html`.** Both GitHub's Code → Download ZIP and the release include a searchable, printable handbook, a local subnet planner, scripts, source and tests. No install, sign-in or internet needed to read it. On Windows, `START.cmd` also opens a menu. Never run scripts from an unknown copy.
 
-> **Still on the original Jio screen?** [Start here](docs/stock.md). OpenWrt sysupgrade files cannot be assumed compatible with the Jio updater. No first-install or universal factory restore image is supplied.
+> **Still on the original Jio screen?** [Install OpenWrt on a stock JIDU6701](docs/stock.md) is the complete step-by-step walkthrough. It uses the independent [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock) tool, which completed the install on both tested units (stock `R3.2.3` and `R2.0.19.5`). Uploading an OpenWrt file through the Jio web dashboard remains unsupported, and the handbook does not bundle the installer or a universal factory restore image.
 
 ## Choose your starting point
 
-**[A to Z · Set up and test your first network](docs/a-to-z.md)** walks you through choosing a layout, saving a backup, connecting clients and checking that the network works with the PC switched off.
+**Still on the Jio screen?** Start with [Install OpenWrt on a stock JIDU6701](docs/stock.md): prepare the PC, detect and check the router, unlock, save a private stock backup, install OpenWrt 25.12.6, and verify the first login. Then continue below.
+
+**[A to Z · Set up and test your first network](docs/a-to-z.md)** walks you through choosing a layout, saving a backup, connecting clients and checking that the network works with the PC switched off. It starts with **OpenWrt already running**.
 
 **After setup:** run **START.cmd → N** to [check a network layout](docs/verification.md). Open the field worksheet in GUIDE.html to record actual client tests. [Recovery decisions](docs/recovery.md) · [Submit a field report](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/issues/new?template=field-report.yml)
 
@@ -18,6 +20,7 @@
 
 | Your goal | Read in order |
 |---|---|
+| Still on the Jio screen | [Install OpenWrt on a stock JIDU6701](docs/stock.md) → [A to Z setup](docs/a-to-z.md) → [Upgrade OpenWrt](docs/upgrade.md) |
 | First time using a router | [Basics and hardware](docs/basics.md) → [Save settings](docs/backups.md) → choose one layout below |
 | Extend an existing home LAN | [Wired access point and switch](docs/access-point.md) |
 | Route a wired internet connection | [Ethernet gateway](docs/gateway.md) |
@@ -31,7 +34,7 @@
 
 ## Identify your board
 
-| Field | Value on the tested unit |
+| Field | Value on the tested units |
 |---|---|
 | Sticker | JIDU6701 |
 | OpenWrt model | JioRouter AX6000 JIDU6J01 |
@@ -43,7 +46,7 @@
 
 ## What was verified
 
-[Single-device test record](docs/test-record.md) covers the phone uplink, family access point, wired internet and 25.12.6 → 25.12.7 upgrade. Other recipes are worked examples. Check hardware, packages and local requirements before applying them. Only the documented point upgrade is eligible for the Windows dry run.
+[Two-unit field test record](docs/test-record.md) records what was actually observed. **Unit A** was converted from stock `R3.2.3`, point-upgraded 25.12.6 → 25.12.7, run as a phone-hotspot extender with a 2.4 GHz access point, and passed a same-device settings-restore and reboot trial. **Unit B** was converted from stock `R2.0.19.5` to fresh OpenWrt 25.12.6 and checked for install integrity only. Other recipes are worked examples. Check hardware, packages and local requirements before applying them. Only the documented point upgrade is eligible for the Windows dry run.
 
 The public kit contains no private flash dumps, preloaded passwords, third-party packages or firmware binaries. Option 2 obtains a pinned official image once and builds an offline copy. Extra services and custom firmware builds require their own dependencies. No automatic installation runs when the handbook opens.
 

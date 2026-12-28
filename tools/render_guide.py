@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[1]
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
 groups = {
     "Start here": [("start", "Choose a project"), ("a-to-z", "A to Z setup"),
-                   ("stock", "Stock Jio devices"), ("hardware", "Hardware check"),
+                   ("stock", "Install from stock"), ("hardware", "Hardware check"),
                    ("basics", "First 15 minutes"), ("windows", "Windows helper"),
                    ("backups", "Backup & restore")],
     "Build a network": [("access-point", "Wired access point"), ("gateway", "Ethernet gateway"),
@@ -53,7 +53,7 @@ page = f"""<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>JIDU6701 · OpenWrt Handbook</title><style>{css}</style></head>
 <body id="top"><a class="skip" href="#start">Skip to guide</a>
-<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.2</small>
+<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.3</small>
 <div class="interactive"><input id="search" type="search" placeholder="Search all chapters" aria-label="Search chapters">
 <div id="results" aria-live="polite"></div></div>
 <div id="contents">{''.join(nav)}</div></nav>
@@ -61,9 +61,9 @@ page = f"""<!doctype html>
 <h1>One router.<br>Choose your network.</h1>
 <p>From your first Ethernet cable to a custom package plan. Explore {i} chapters offline.</p>
 <div class="paths"><a href="#basics">01 &nbsp; First setup →</a><a href="#operations">02 &nbsp; Operations →</a><a href="#developer">03 &nbsp; Developer lab →</a></div>
-</header><aside><b>See the Jio login screen?</b> Follow the <a href="#stock">stock device checklist</a> first. The upgrade instructions require a compatible OpenWrt installation.</aside>
+</header><aside><b>See the Jio login screen?</b> The <a href="#stock">stock install walkthrough</a> covers a complete first installation from Jio firmware over Ethernet. The upgrade instructions require a compatible OpenWrt installation.</aside>
 <div class="bar interactive"><a href="#planner">Subnet planner</a><a href="#verification">Test my setup</a><button id="print">Print guide</button></div>
-{''.join(body)}<footer>Independent community handbook · One device tested · No affiliation with Jio or OpenWrt</footer></main></div>
+{''.join(body)}<footer>Independent community handbook · Two units converted from Jio firmware · No affiliation with Jio or OpenWrt</footer></main></div>
 <script>{js}</script></body></html>"""
 assert set(re.findall(r'href="#([^"]+)"', page)) <= set(re.findall(r'id="([^"]+)"', page))
 (root / "GUIDE.html").write_text(page, encoding="utf-8", newline="\n")

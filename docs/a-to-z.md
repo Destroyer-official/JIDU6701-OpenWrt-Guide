@@ -1,6 +1,6 @@
 # JIDU6701 from A to Z
 
-This community guide starts with **OpenWrt already running**. If you see the original Jio dashboard, stop at [Stock Jio devices](stock.md). Direct installation through that dashboard remains unverified. You do not need to flash an image to change your network layout.
+This community guide starts with **OpenWrt already running**. If you see the original Jio dashboard, first follow [Install OpenWrt on a stock JIDU6701](stock.md), the first-install walkthrough proven on two units. Direct upload through the Jio dashboard remains unsupported. You do not need to flash an image to change your network layout.
 
 ## 1. Pick the source of your internet
 
@@ -47,6 +47,6 @@ Save a second backup after the tests pass. Label it with the device, date and re
 
 ## 5. Record results and maintain the router
 
-Use the [verification worksheet](verification.md) to distinguish router checks from client browsing. Compare with the [single-device test record](test-record.md) before reporting a result. Keep passwords, device identifiers and backups out of public reports.
+Use the [verification worksheet](verification.md) to distinguish router checks from client browsing. Compare with the [two-unit field test record](test-record.md) before reporting a result. Keep passwords, device identifiers and backups out of public reports.
 
 For a future firmware change, follow [Upgrade OpenWrt](upgrade.md) and check [Recovery decisions](recovery.md) first. Developers can reproduce the handbook build and tests in the [developer lab](developer.md).
