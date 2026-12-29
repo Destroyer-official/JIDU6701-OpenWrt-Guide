@@ -27,11 +27,11 @@ powershell.exe -NoProfile -File tests/Check-StockInstall.ps1
 git diff --check
 ```
 
-On **macOS or Linux**, also run the upstream installer's own tests from the bundled copy. They expect POSIX file modes and OpenSSL, so run them there (or in WSL), not with native Windows Python:
+On **macOS or Linux**, also run the upstream installer's own tests from the bundled copy. They expect POSIX file modes, OpenSSL and Python 3.13 at this upstream revision; the offline `breeze` tests fail on Python 3.14's stricter tar extraction defaults. Run them there (or in WSL) with Python 3.13, not with native Windows Python:
 
 ```sh
-python3 -m pip install -r stock-install/requirements.txt
-(cd stock-install && python3 -m unittest discover -s tests)
+python3.13 -m pip install -r stock-install/requirements.txt
+(cd stock-install && python3.13 -m unittest discover -s tests)
 ```
 
 Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the Ubuntu CI job runs the bundled project's tests. `Stock-Install.cmd` is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the backup gate, the incomplete-key guard and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
