@@ -4,7 +4,7 @@
 
 ## Prepare the kit once
 
-1. Download the Windows ZIP from [Releases](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases). Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.
+1. Download `JIDU6701-Guide.zip` from [Releases](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases). Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.
 2. Open **GUIDE.html** in a browser. It includes all chapters and works offline. If you do not use Windows, use the LuCI instructions. External links are references.
 3. Windows 10/11 users can run **START.cmd** from the extracted folder under their ordinary Windows account. Review the included script before running it. If local policy blocks it, follow the browser instructions instead. Do not disable security controls.
 4. Select **2** once while online. The helper fetches the pinned 25.12.7 sysupgrade from OpenWrt, checks its exact byte count and SHA-256, then builds a personal offline ZIP in the same folder. This step requires neither a router login nor Python. If the correct file already exists in `firmware`, the helper verifies it without downloading it again.

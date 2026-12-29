@@ -38,7 +38,7 @@ These observations cover a point upgrade on Unit A. They do not establish every 
 
 ### 3. Post-install verification on the same unit
 
-With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.
+The hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.
 
 ### 4. Controlled settings restore and restart
 
@@ -76,7 +76,7 @@ This exercise restored a recent same-version configuration on a working system. 
 | Stock backup before flash | All eight partitions (`mtd1`–`mtd8`) saved; file lengths matched `/proc/mtd`. Credentials, U-Boot environment, factory environment and partition map were present. Kept private. |
 | Install | Windows `fwflash.ps1 6j01` with the pinned factory stage and official 25.12.6 sysupgrade; cached images matched the manifest hashes; installer exited successfully |
 | Boot after install | OpenWrt 25.12.6, r33311-981c978eff, Linux 6.12.112; board `jiorouter,ax6000-jidu6j01`; model `JioRouter AX6000 JIDU6J01` |
-| Network after install | LAN `192.168.1.1/24`; wired PC received a DHCP lease of `192.168.1.117`; HTTP and HTTPS on the router returned 200; TCP ports 22, 80 and 443 answered; ICMP echo 4/4 replies |
+| Network after install | LAN `192.168.1.1/24`; wired PC received a DHCP lease in `192.168.1.0/24`; HTTP and HTTPS on the router returned 200; TCP ports 22, 80 and 443 answered; ICMP echo 4/4 replies |
 | Storage | Overlay 109.0 MB total and 104.2 MB free; UBI `bad_peb_count=0` with 1,120 LEBs; `fw4 check` passed |
 | Software and services | `apk` 3.0.5 with 165 packages; `dropbear`, `uhttpd`, `dnsmasq` and `odhcpd` running |
 | Identity | Live factory (MFG) partition matched the pre-flash backup; the installer required matching identities at both stages |

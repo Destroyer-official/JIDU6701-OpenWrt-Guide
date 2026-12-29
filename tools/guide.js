@@ -101,7 +101,7 @@ function drawChecks() {
 }
 el("profile").onchange = drawChecks;
 el("draft").onclick = () => {
-  const lines = ["JIDU6701 / Guide 2.2 / Self-reported field test", layouts[el("profile").value][0],
+  const lines = ["JIDU6701 / Guide 2.3 / Self-reported field test", layouts[el("profile").value][0],
     el("progress").textContent, ...[...el("checks").querySelectorAll("label")].map(label =>
     label.querySelector("select").value + " - " + label.firstChild.textContent)];
   const link = document.createElement("a");

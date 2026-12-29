@@ -89,6 +89,7 @@ ssh-keygen -t rsa -b 2048 -f $HOME\.ssh\idu_rsa
 On **macOS or Linux**:
 
 ```sh
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
 ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 ```
 
@@ -138,7 +139,9 @@ sudo ./flash.sh backup --key ~/.ssh/idu_rsa
 
 The tool unlocks persistent root SSH on the stock firmware, installs your public key, and saves a device backup in the current folder. On Windows, if the firewall asks for permission for Python, allow it on **Private** networks only. Unlocking succeeded on both tested units without any manual payload, including on stock `R3.2.3` where the older password route was already patched and on stock `R2.0.19.5`. The tool chooses the working route itself.
 
-The backup folder is named after the stock Wi-Fi network and contains:
+> **The stock system is briefly passwordless for root.** A new unlock clears the stock root password even when your key is installed, so anyone on the same LAN could sign in as root until step 6 finishes. If the unlock uses the router's DoS-prevention settings, it puts them back only best-effort. Keep the router on your own trusted LAN and continue to step 6 without a long pause. If you stop after this step, set a stock root password over SSH (`ssh -i "$HOME\.ssh\idu_rsa" root@192.168.31.1 passwd` on Windows, or `ssh -i ~/.ssh/idu_rsa root@192.168.31.1 passwd` on macOS/Linux) and check the DoS-prevention settings in the Jio web interface. If the tool warns that it could not restore those settings, check them before flashing.
+
+The backup folder is named after the stock Wi-Fi network (or the model and serial if that name cannot be read) and contains:
 
 ```text
 AirFiber-XXXXXX/
@@ -171,7 +174,7 @@ On **macOS or Linux** (this command saves a stock backup first, then downloads a
 sudo ./flash.sh flash --key ~/.ssh/idu_rsa
 ```
 
-`6j01` is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select `6101` or `6j11`. The Windows installer lists the files it will write and asks you to type `6j01` to continue. Type `6j01` and press Enter. Do not add `-Yes` on your first run. If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.
+`6j01` is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select `6101` or `6j11`. The installer lists the files it will write and asks you to type `6j01` to continue. Type `6j01` and press Enter. On your first run, do not skip this confirmation with `-Yes` (Windows) or `--yes` (macOS/Linux, an option of `firmware/fwflash.sh`). If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.
 
 Both images come from the tool's pinned `fw-2026.10` manifest. The installer verifies them against these values and refuses a bad copy:
 
@@ -199,7 +202,7 @@ The progress on the tested install looked like this:
 2. Open `http://192.168.1.1` in a browser. If it does not load, run `ipconfig`, find the **Ethernet** adapter's default gateway, turn off Wi-Fi and USB tethering on the computer, unplug and replug the Ethernet cable, and wait for a fresh lease. An address starting `169.254.` means no lease was received; see [Troubleshooting](troubleshooting.md).
 3. Sign in to LuCI with username `root` and a blank password. The fresh OpenWrt system has no administrator password yet, so anyone on the LAN could sign in. Immediately open **System → Administration** and set a strong unique password. Write it down privately; never reuse it on another router.
 4. Open **Status → Overview**. The fresh install from this route reported OpenWrt 25.12.6, kernel `6.12.112`, model **JioRouter AX6000 JIDU6J01**, board `jiorouter,ax6000-jidu6j01` and target `mediatek/filogic`. The second tested unit's wired computer received a `192.168.1.x` lease from the new OpenWrt system, and the router answered on ports 22, 80 and 443.
-5. On Windows you can now use the rest of this handbook. Extract the handbook release ZIP, run **START.cmd**, and choose **4** to check the OpenWrt board and version over SSH, using the password you just set. Choose **5** to save an encrypted settings backup. Option **6** prepares and validates the recorded 25.12.6 → 25.12.7 upgrade; you still confirm the final step in LuCI.
+5. On Windows you can now use the rest of this handbook. Extract the handbook release ZIP, run **START.cmd**, and choose **4** to check the OpenWrt board and version over SSH, using the password you just set. Choose **5** to save an encrypted settings backup. To prepare and validate the recorded 25.12.6 → 25.12.7 upgrade, first choose **2** once while online to download the pinned image, then choose **6**; you still confirm the final step in LuCI. See [Windows helper](windows.md) and [Upgrade OpenWrt](upgrade.md).
 6. The fresh install has **no Wi-Fi or internet uplink configured yet**, and the old Jio Wi-Fi names are gone. Continue with [A to Z setup](a-to-z.md) to pick a phone hotspot, wired access point, or Ethernet gateway layout. To move to the 25.12.7 release used in the handbook examples, follow [Upgrade OpenWrt](upgrade.md); the tested helper covers exactly this 25.12.6 revision to 25.12.7.
 7. Save a settings backup after the install and after each working change. See [Backups](backups.md).
 

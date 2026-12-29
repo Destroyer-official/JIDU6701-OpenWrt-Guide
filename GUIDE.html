@@ -173,7 +173,7 @@ section{overflow-wrap:anywhere}
 <h2>Reporting a problem</h2>
 <p>Give the model, OpenWrt release, target, intended layout, symptom and steps to reproduce it. Remove credentials, addresses, device identifiers and personal data. Never upload backups, private keys, full logs or label photographs. <a href="#contributing">How to contribute</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><section id="a-to-z"><small>01 &nbsp; / &nbsp; START HERE</small><h1>JIDU6701 from A to Z</h1>
-<p>This community guide starts with <strong>OpenWrt already running</strong>. If you see the original Jio dashboard, first follow <a href="#stock">Install OpenWrt on a stock JIDU6701</a>, the first-install walkthrough proven on two units. Direct upload through the Jio dashboard remains unsupported. You do not need to flash an image to change your network layout.</p>
+<p>This community guide starts with <strong>OpenWrt already running</strong>. If you see the original Jio dashboard, first follow <a href="#stock">Install OpenWrt on a stock JIDU6701</a>, the first-install walkthrough completed on two units. Direct upload through the Jio dashboard remains unsupported. You do not need to flash an image to change your network layout.</p>
 <h2>1. Pick the source of your internet</h2>
 <div class="scroll"><table>
 <thead>
@@ -373,7 +373,8 @@ Fresh OpenWrt 25.12.6 at 192.168.1.1  →  set an admin password  →  A to Z se
 ssh-keygen -t rsa -b 2048 -f $HOME\.ssh\idu_rsa
 </code></pre>
 <p>On <strong>macOS or Linux</strong>:</p>
-<pre><code class="language-sh">ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
+<pre><code class="language-sh">mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 </code></pre>
 <p>Press Enter when asked for a passphrase so the scripts can use the key unattended, and press Enter again to confirm. Skip this section if <code>idu_rsa</code> and <code>idu_rsa.pub</code> already exist. Never reuse another person's key or copy a key from a different computer.</p>
 <h2>Step 4 — Detect and check the router (read only)</h2>
@@ -422,7 +423,10 @@ ssh-keygen -t rsa -b 2048 -f $HOME\.ssh\idu_rsa
 <pre><code class="language-sh">sudo ./flash.sh backup --key ~/.ssh/idu_rsa
 </code></pre>
 <p>The tool unlocks persistent root SSH on the stock firmware, installs your public key, and saves a device backup in the current folder. On Windows, if the firewall asks for permission for Python, allow it on <strong>Private</strong> networks only. Unlocking succeeded on both tested units without any manual payload, including on stock <code>R3.2.3</code> where the older password route was already patched and on stock <code>R2.0.19.5</code>. The tool chooses the working route itself.</p>
-<p>The backup folder is named after the stock Wi-Fi network and contains:</p>
+<blockquote>
+<p><strong>The stock system is briefly passwordless for root.</strong> A new unlock clears the stock root password even when your key is installed, so anyone on the same LAN could sign in as root until step 6 finishes. If the unlock uses the router's DoS-prevention settings, it puts them back only best-effort. Keep the router on your own trusted LAN and continue to step 6 without a long pause. If you stop after this step, set a stock root password over SSH (<code>ssh -i &quot;$HOME\.ssh\idu_rsa&quot; root@192.168.31.1 passwd</code> on Windows, or <code>ssh -i ~/.ssh/idu_rsa root@192.168.31.1 passwd</code> on macOS/Linux) and check the DoS-prevention settings in the Jio web interface. If the tool warns that it could not restore those settings, check them before flashing.</p>
+</blockquote>
+<p>The backup folder is named after the stock Wi-Fi network (or the model and serial if that name cannot be read) and contains:</p>
 <pre><code class="language-text">AirFiber-XXXXXX/
 ├── credentials.txt
 ├── uboot_credentials.env
@@ -445,7 +449,7 @@ ssh-keygen -t rsa -b 2048 -f $HOME\.ssh\idu_rsa
 <p>On <strong>macOS or Linux</strong> (this command saves a stock backup first, then downloads and installs OpenWrt; if you already ran step 5 it makes a second backup):</p>
 <pre><code class="language-sh">sudo ./flash.sh flash --key ~/.ssh/idu_rsa
 </code></pre>
-<p><code>6j01</code> is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select <code>6101</code> or <code>6j11</code>. The Windows installer lists the files it will write and asks you to type <code>6j01</code> to continue. Type <code>6j01</code> and press Enter. Do not add <code>-Yes</code> on your first run. If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.</p>
+<p><code>6j01</code> is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select <code>6101</code> or <code>6j11</code>. The installer lists the files it will write and asks you to type <code>6j01</code> to continue. Type <code>6j01</code> and press Enter. On your first run, do not skip this confirmation with <code>-Yes</code> (Windows) or <code>--yes</code> (macOS/Linux, an option of <code>firmware/fwflash.sh</code>). If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.</p>
 <p>Both images come from the tool's pinned <code>fw-2026.10</code> manifest. The installer verifies them against these values and refuses a bad copy:</p>
 <div class="scroll"><table>
 <thead>
@@ -488,7 +492,7 @@ ssh-keygen -t rsa -b 2048 -f $HOME\.ssh\idu_rsa
 <li>Open <code>http://192.168.1.1</code> in a browser. If it does not load, run <code>ipconfig</code>, find the <strong>Ethernet</strong> adapter's default gateway, turn off Wi-Fi and USB tethering on the computer, unplug and replug the Ethernet cable, and wait for a fresh lease. An address starting <code>169.254.</code> means no lease was received; see <a href="#troubleshooting">Troubleshooting</a>.</li>
 <li>Sign in to LuCI with username <code>root</code> and a blank password. The fresh OpenWrt system has no administrator password yet, so anyone on the LAN could sign in. Immediately open <strong>System → Administration</strong> and set a strong unique password. Write it down privately; never reuse it on another router.</li>
 <li>Open <strong>Status → Overview</strong>. The fresh install from this route reported OpenWrt 25.12.6, kernel <code>6.12.112</code>, model <strong>JioRouter AX6000 JIDU6J01</strong>, board <code>jiorouter,ax6000-jidu6j01</code> and target <code>mediatek/filogic</code>. The second tested unit's wired computer received a <code>192.168.1.x</code> lease from the new OpenWrt system, and the router answered on ports 22, 80 and 443.</li>
-<li>On Windows you can now use the rest of this handbook. Extract the handbook release ZIP, run <strong>START.cmd</strong>, and choose <strong>4</strong> to check the OpenWrt board and version over SSH, using the password you just set. Choose <strong>5</strong> to save an encrypted settings backup. Option <strong>6</strong> prepares and validates the recorded 25.12.6 → 25.12.7 upgrade; you still confirm the final step in LuCI.</li>
+<li>On Windows you can now use the rest of this handbook. Extract the handbook release ZIP, run <strong>START.cmd</strong>, and choose <strong>4</strong> to check the OpenWrt board and version over SSH, using the password you just set. Choose <strong>5</strong> to save an encrypted settings backup. To prepare and validate the recorded 25.12.6 → 25.12.7 upgrade, first choose <strong>2</strong> once while online to download the pinned image, then choose <strong>6</strong>; you still confirm the final step in LuCI. See <a href="#windows">Windows helper</a> and <a href="#upgrade">Upgrade OpenWrt</a>.</li>
 <li>The fresh install has <strong>no Wi-Fi or internet uplink configured yet</strong>, and the old Jio Wi-Fi names are gone. Continue with <a href="#a-to-z">A to Z setup</a> to pick a phone hotspot, wired access point, or Ethernet gateway layout. To move to the 25.12.7 release used in the handbook examples, follow <a href="#upgrade">Upgrade OpenWrt</a>; the tested helper covers exactly this 25.12.6 revision to 25.12.7.</li>
 <li>Save a settings backup after the install and after each working change. See <a href="#backups">Backups</a>.</li>
 </ol>
@@ -686,7 +690,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p><strong>Before you begin:</strong> look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. <strong>This helper manages an existing OpenWrt installation; it never installs from Jio firmware or writes flash partitions.</strong> If the interface still shows the Jio screen, follow <a href="#stock">Install OpenWrt on a stock JIDU6701</a> first. Do not upload a file to Jio's upgrade page.</p>
 <h2>Prepare the kit once</h2>
 <ol>
-<li>Download the Windows ZIP from <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases">Releases</a>. Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.</li>
+<li>Download <code>JIDU6701-Guide.zip</code> from <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases">Releases</a>. Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.</li>
 <li>Open <strong>GUIDE.html</strong> in a browser. It includes all chapters and works offline. If you do not use Windows, use the LuCI instructions. External links are references.</li>
 <li>Windows 10/11 users can run <strong>START.cmd</strong> from the extracted folder under their ordinary Windows account. Review the included script before running it. If local policy blocks it, follow the browser instructions instead. Do not disable security controls.</li>
 <li>Select <strong>2</strong> once while online. The helper fetches the pinned 25.12.7 sysupgrade from OpenWrt, checks its exact byte count and SHA-256, then builds a personal offline ZIP in the same folder. This step requires neither a router login nor Python. If the correct file already exists in <code>firmware</code>, the helper verifies it without downloading it again.</li>
@@ -833,7 +837,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <h2>Plan addresses first</h2>
 <p>Suppose your main gateway is <code>192.168.1.1/24</code> and its DHCP pool is .100–.199. Reserve or exclude an unused address such as <code>192.168.1.2</code> for IDU management after checking the router inventory and static devices. A failed ping alone does not prove an address is free. If both routers currently have the same address, keep them disconnected until step 5.</p>
 <ol>
-<li>With a computer connected only to the IDU by LAN, <a href="#backups">back up settings</a>. Record the new management address.</li>
+<li>With a computer connected only to the IDU by LAN, <a href="#backups">back up settings</a>. Record the planned management address.</li>
 <li>Under <strong>Network → Interfaces → LAN → Edit</strong>, set a static address on the main subnet, using the planned example .2 and subnet mask /24. Set the gateway and DNS for the IDU to the main router's .1 address. Keep the existing LAN bridge and at least one known management port.</li>
 <li>Under <strong>LAN → DHCP Server</strong>, enable <strong>Ignore interface</strong> to stop DHCPv4 on this LAN. Under IPv6 settings disable local RA, DHCPv6 service and NDP proxy on that interface. Clear an existing LAN IPv6 prefix assignment if the IDU still advertises its own prefix. Let the main router supply IPv6.</li>
 <li>Under <strong>Network → Wireless</strong>, attach each desired AP to <strong>lan</strong>. Choose WPA2-CCMP or compatible mixed WPA2/WPA3. For a first test use a different SSID. Disable an old wireless client uplink if present. Leave unused WAN ports disconnected.</li>
@@ -868,7 +872,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p>If the WAN gets a home-LAN address, unplug it and inspect bridge membership and subnet overlaps. To reverse the change, first disconnect the uplink, remove its interface assignment and return the spare port to the original bridge. Restore the previous settings archive if needed.</p>
 <p><a href="#isolation">Next: guest networks</a> · <a href="#start">Home</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><section id="hotspot"><small>09 &nbsp; / &nbsp; BUILD A NETWORK</small><h1>Phone hotspot to Wi-Fi and Ethernet</h1>
-<p>Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. <a href="#upgrade">Save a backup first</a>.</p>
+<p>Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. <a href="#backups">Save a backup first</a>.</p>
 <h2>1. Prepare the LAN and phone</h2>
 <ol>
 <li>Connect to a yellow LAN port. Set Ethernet IP and DNS to automatic. If Windows Internet Connection Sharing was serving that Ethernet cable, turn off sharing on the original upstream adapter. Keep the router as the only DHCP server on this LAN.</li>
@@ -1166,7 +1170,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </tr>
 <tr>
 <td>Router works locally but internet fails</td>
-<td>Run <strong>N</strong>. Check association, upstream lease, clock and DNS. Compare a wired client with no fallback.</td>
+<td>Run <strong>START.cmd → N</strong> (Windows) or the <a href="#verification">network check</a>. Check association, upstream lease, clock and DNS. Compare a wired client with no fallback.</td>
 <td>The issue is upstream. Do not reflash to correct a carrier outage.</td>
 </tr>
 <tr>
@@ -1236,7 +1240,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </tr>
 <tr>
 <td>Stock install stops or reports an error</td>
-<td>Note the exact message. If it stopped before writing, confirm the Jio page still opens at <code>192.168.31.1</code>. If it wrote the factory stage and no OpenWrt answers at <code>192.168.1.1</code> after 200 seconds, keep power steady and read the install page's recovery row before retrying. Never force an image.</td>
+<td>Note the exact message. If it stopped before writing, confirm the Jio page still opens at <code>192.168.31.1</code>. If it wrote the factory stage and no OpenWrt answers at <code>192.168.1.1</code> after 200 seconds, keep power steady and read the recovery rows on the <a href="#stock">install page</a> before retrying. Never force an image.</td>
 </tr>
 <tr>
 <td>After an install, <code>192.168.1.1</code> does not open</td>
@@ -1558,7 +1562,7 @@ Rollback outcome:
 </table></div>
 <p>These observations cover a point upgrade on Unit A. They do not establish every hardware revision, recovery from a failed write, internet on the associated Wi-Fi client, whole-home coverage or long-term stability.</p>
 <h3>3. Post-install verification on the same unit</h3>
-<p>With guide 2.2, the hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.</p>
+<p>The hotspot probe reported an active LAN, IPv4 default device and forwarding, a loaded fw4 table, an associated upstream radio, an enabled AP, successful DNS and an HTTPS fetch. A separate PC HTTPS request bound to the Ethernet address succeeded while USB tethering was also active. This was a repeat check on the same hardware. No additional unit or separate Wi-Fi client browsing result is claimed.</p>
 <h3>4. Controlled settings restore and restart</h3>
 <p>On the same JIDU6701 running OpenWrt 25.12.7, the Windows assistant created a fresh encrypted settings archive. After local decryption, all 36 saved files matched the live files by SHA-256 and permission bits. The archive also contained a generated one-time service script, checked separately as a no-op on this unit.</p>
 <p>A temporary comment in the system configuration distinguished the live copy from the backup. OpenWrt's settings restore removed the marker. All 36 files matched again before and after a normal software reboot. The boot identifier changed. No firmware was flashed and no original Jio partitions were written.</p>
@@ -1645,7 +1649,7 @@ Rollback outcome:
 </tr>
 <tr>
 <td>Network after install</td>
-<td>LAN <code>192.168.1.1/24</code>; wired PC received a DHCP lease of <code>192.168.1.117</code>; HTTP and HTTPS on the router returned 200; TCP ports 22, 80 and 443 answered; ICMP echo 4/4 replies</td>
+<td>LAN <code>192.168.1.1/24</code>; wired PC received a DHCP lease in <code>192.168.1.0/24</code>; HTTP and HTTPS on the router returned 200; TCP ports 22, 80 and 443 answered; ICMP echo 4/4 replies</td>
 </tr>
 <tr>
 <td>Storage</td>
@@ -1777,7 +1781,7 @@ function drawChecks() {
 }
 el("profile").onchange = drawChecks;
 el("draft").onclick = () => {
-  const lines = ["JIDU6701 / Guide 2.2 / Self-reported field test", layouts[el("profile").value][0],
+  const lines = ["JIDU6701 / Guide 2.3 / Self-reported field test", layouts[el("profile").value][0],
     el("progress").textContent, ...[...el("checks").querySelectorAll("label")].map(label =>
     label.querySelector("select").value + " - " + label.firstChild.textContent)];
   const link = document.createElement("a");

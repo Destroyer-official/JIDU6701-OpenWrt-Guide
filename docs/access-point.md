@@ -12,7 +12,7 @@ Main router LAN ── single cable ── IDU LAN bridge
 
 Suppose your main gateway is `192.168.1.1/24` and its DHCP pool is .100–.199. Reserve or exclude an unused address such as `192.168.1.2` for IDU management after checking the router inventory and static devices. A failed ping alone does not prove an address is free. If both routers currently have the same address, keep them disconnected until step 5.
 
-1. With a computer connected only to the IDU by LAN, [back up settings](backups.md). Record the new management address.
+1. With a computer connected only to the IDU by LAN, [back up settings](backups.md). Record the planned management address.
 2. Under **Network → Interfaces → LAN → Edit**, set a static address on the main subnet, using the planned example .2 and subnet mask /24. Set the gateway and DNS for the IDU to the main router's .1 address. Keep the existing LAN bridge and at least one known management port.
 3. Under **LAN → DHCP Server**, enable **Ignore interface** to stop DHCPv4 on this LAN. Under IPv6 settings disable local RA, DHCPv6 service and NDP proxy on that interface. Clear an existing LAN IPv6 prefix assignment if the IDU still advertises its own prefix. Let the main router supply IPv6.
 4. Under **Network → Wireless**, attach each desired AP to **lan**. Choose WPA2-CCMP or compatible mixed WPA2/WPA3. For a first test use a different SSID. Disable an old wireless client uplink if present. Leave unused WAN ports disconnected.

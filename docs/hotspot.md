@@ -1,6 +1,6 @@
 # Phone hotspot to Wi-Fi and Ethernet
 
-Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. [Save a backup first](upgrade.md).
+Start with working OpenWrt and local administrator access. Keep the PC on a LAN port during setup. [Save a backup first](backups.md).
 
 ## 1. Prepare the LAN and phone
 

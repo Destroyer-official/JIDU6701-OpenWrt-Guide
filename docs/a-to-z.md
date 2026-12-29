@@ -1,6 +1,6 @@
 # JIDU6701 from A to Z
 
-This community guide starts with **OpenWrt already running**. If you see the original Jio dashboard, first follow [Install OpenWrt on a stock JIDU6701](stock.md), the first-install walkthrough proven on two units. Direct upload through the Jio dashboard remains unsupported. You do not need to flash an image to change your network layout.
+This community guide starts with **OpenWrt already running**. If you see the original Jio dashboard, first follow [Install OpenWrt on a stock JIDU6701](stock.md), the first-install walkthrough completed on two units. Direct upload through the Jio dashboard remains unsupported. You do not need to flash an image to change your network layout.
 
 ## 1. Pick the source of your internet
 

@@ -8,7 +8,7 @@ Choose the symptom before taking action. Preserve the known working setup, backu
 | Admin page disconnected during an upgrade | Keep power connected. Wait for normal boot and lease renewal. | You cannot distinguish a running upgrade from a stalled boot. Do not repeat the write. |
 | Browser no longer reaches a working router | Connect a single PC to a known LAN jack. Check link, DHCP lease, gateway and saved management address. | The address points to another device or its identity is unexpected. |
 | Lost access after a LuCI change | Wait for the rollback timer. Reconnect at the previous address. For an AP use its management address. | No known address responds. Do not guess a flash layout. |
-| Router works locally but internet fails | Run **N**. Check association, upstream lease, clock and DNS. Compare a wired client with no fallback. | The issue is upstream. Do not reflash to correct a carrier outage. |
+| Router works locally but internet fails | Run **START.cmd → N** (Windows) or the [network check](verification.md). Check association, upstream lease, clock and DNS. Compare a wired client with no fallback. | The issue is upstream. Do not reflash to correct a carrier outage. |
 | Configuration restore needed | Check the saved digest and compatibility. Preserve the current archive first. Follow [Restore settings](backups.md). | Archive is from another device or unknown release. |
 | Power instability, damaged hardware, no known recovery path | Stop experiments. Seek qualified help for the exact hardware revision. | No approved recovery path is available. |
 

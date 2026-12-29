@@ -47,13 +47,18 @@ class HandbookTests(unittest.TestCase):
         for required in ['\\flash.ps1 detect', '\\flash.ps1 backup --key $HOME\\.ssh\\idu_rsa',
                          'firmware\\fwflash.ps1 6j01 -Router 192.168.31.1 -Key $HOME\\.ssh\\idu_rsa',
                          'sudo ./flash.sh flash --key ~/.ssh/idu_rsa', 'R3.2.3', 'R2.0.19.5',
-                         'https://github.com/wpfyorg/idu-unlock', 'mtd6', '192.168.1.1']:
+                         'https://github.com/wpfyorg/idu-unlock', 'mtd6', '192.168.1.1',
+                         'mkdir -p ~/.ssh && chmod 700 ~/.ssh', 'briefly passwordless for root',
+                         'DoS-prevention', '--yes']:
             self.assertIn(required, stock)
         self.assertNotIn('--password', stock)
         record = (ROOT / 'docs/test-record.md').read_text(encoding='utf-8')
         for required in ['SKYWJIO_JIDU6701_R3.2.3', 'SKYWJIO_JIDU6701_R2.0.19.5',
                          'No upgrade to 25.12.7']:
             self.assertIn(required, record)
+        self.assertNotIn('192.168.1.117', record)
+        hotspot = (ROOT / 'docs/hotspot.md').read_text(encoding='utf-8')
+        self.assertIn('[Save a backup first](backups.md)', hotspot)
 
     def test_bundled_assets(self):
         for item in ['tools/guide.css', 'tools/guide.js']:
