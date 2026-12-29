@@ -56,7 +56,7 @@ class HandbookTests(unittest.TestCase):
         for required in ['SKYWJIO_JIDU6701_R3.2.3', 'SKYWJIO_JIDU6701_R2.0.19.5',
                          'No upgrade to 25.12.7']:
             self.assertIn(required, record)
-        self.assertNotIn('192.168.1.117', record)
+        self.assertIn('DHCP lease in `192.168.1.0/24`', record)
         hotspot = (ROOT / 'docs/hotspot.md').read_text(encoding='utf-8')
         self.assertIn('[Save a backup first](backups.md)', hotspot)
 
