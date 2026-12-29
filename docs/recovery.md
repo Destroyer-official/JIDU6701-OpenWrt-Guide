@@ -14,7 +14,7 @@ Choose the symptom before taking action. Preserve the known working setup, backu
 
 ## Stock conversion recovery limits
 
-Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the recovery notes in the [stock install walkthrough](stock.md) and the upstream tool. Do not force an image, use the Jio web uploader, or write another unit's partitions.
+Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the [stock install walkthrough](stock.md) and the notes bundled in `stock-install/` (start with `stock-install/docs/TROUBLESHOOTING.md` and `stock-install/docs/models/JIDU6701.md`). Do not force an image, use the Jio web uploader, or write another unit's partitions.
 
 ## A rehearsal that does not touch flash
 

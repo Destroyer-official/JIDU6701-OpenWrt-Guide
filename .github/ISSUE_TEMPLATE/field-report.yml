@@ -17,7 +17,7 @@ body:
     id: build
     attributes:
       label: OpenWrt version, revision and handbook version
-      placeholder: "25.12.7 / r33553-be3d18fc70 / guide 2.3"
+      placeholder: "25.12.7 / r33553-be3d18fc70 / guide 2.4"
     validations:
       required: true
   - type: dropdown

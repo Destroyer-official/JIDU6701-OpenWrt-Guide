@@ -2,7 +2,7 @@
 
 **This is the complete first-install walkthrough for a JIDU6701 that still shows the Jio interface.** Two physical units were converted from Jio stock firmware to OpenWrt over Ethernet with this route. Read the warnings first. If OpenWrt is already running, skip to [A to Z setup](a-to-z.md).
 
-> **What this does.** The walkthrough uses the independent community tool [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock), which is not bundled with this handbook. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.
+> **What this does.** The walkthrough uses the community tool [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock), bundled unmodified in this handbook at revision `11a627b` under its PolyForm Noncommercial 1.0.0 license (`stock-install/`). You do not need to download anything from another repository. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.
 
 > **Before you continue.** Modify only a router you own or have explicit permission to change. Converting it replaces the Jio software and may void warranty or affect service terms; leave leased equipment unchanged. Use **Ethernet only** from a direct cable between the computer and a router LAN port. Never upload an OpenWrt image through the Jio web page, never use a forced-write option such as `-F` or `--force`, and never disconnect power during a write.
 
@@ -45,19 +45,19 @@ Fresh OpenWrt 25.12.6 at 192.168.1.1  →  set an admin password  →  A to Z se
 |---|---|---|
 | Python 3 | Open PowerShell and run `winget install Python.Python.3.12`, or install from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Reopen PowerShell afterwards and check `python --version` or `py -3 --version`. | Install Python 3 with your package manager or from [python.org](https://www.python.org/downloads/). Check `python3 --version`. |
 | SSH client | Included with Windows 10/11. Check `ssh -V`. If it is missing, run `Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0` in PowerShell as Administrator. | Included with macOS and most Linux systems. Check `ssh -V`. |
-| Internet | Needed once to download the tool, its Python dependency and the firmware images. | Same. |
+| Internet | Needed once to install the tool's Python dependency and download the firmware images. The installer itself is already in this package. | Same. |
 | Connection | Disable Wi-Fi, USB tethering and VPN on the computer while connected by Ethernet. Do not use WSL2 for the unlock or backup steps. | Use a physical Ethernet adapter, not a virtual machine with NAT. Binding port 80 may require `sudo`. |
 | Time and power | Use reliable mains power for the router and allow about half an hour without interruptions. | Same. |
 
-## Step 3 — Get the installer and create a key
+## Step 3 — Extract the handbook and create a key
 
-### 3.1 Download and extract the tool
+### 3.1 Extract the handbook and find the bundled installer
 
-1. Open [github.com/wpfyorg/idu-unlock](https://github.com/wpfyorg/idu-unlock) in a browser.
-2. Choose **Code → Download ZIP**. If you use Git, `git clone https://github.com/wpfyorg/idu-unlock.git` is equivalent.
-3. Extract the whole ZIP into a writable folder such as **Documents**. You should see a folder named `idu-unlock-main` containing `flash.ps1`, `flash.sh`, `idu.py` and a `firmware` folder. Never run scripts from inside the ZIP.
+1. Download `JIDU6701-Guide.zip` from the [handbook Releases page](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest) if you have not already done so. Extract the whole ZIP into a writable folder such as **Documents** (on Windows: right-click the ZIP, choose **Extract All**, then open the extracted folder). Never run scripts from inside the ZIP.
+2. The stock installer is already inside the extracted folder, in `stock-install/`. It is the unmodified upstream revision `11a627b` used for both tested conversions, so do not download or mix in a different copy. `stock-install/NOTICE.md` records its source and license, and `stock-install/SHA256SUMS.txt` lists the exact file hashes.
+3. On Windows, the extracted folder also contains **Stock-Install.cmd**, a menu that runs the steps below in order. Double-click it and use choices 1 to 5; the two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.
 
-On **Windows**, open the extracted folder, click its address bar, type `powershell` and press Enter. The prompt should start with `PS` and show that folder. Check that the files are present:
+On **Windows** (manual route), open the `stock-install` folder inside the extracted handbook, click its address bar, type `powershell` and press Enter. The prompt should start with `PS` and show that folder. Check that the files are present:
 
 ```powershell
 Get-ChildItem flash.ps1, firmware\fwflash.ps1
@@ -69,7 +69,7 @@ If PowerShell reports that running scripts is disabled, allow scripts for this w
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-On **macOS or Linux**, open Terminal in the extracted folder and make the launchers executable:
+On **macOS or Linux**, extract the handbook ZIP, open Terminal in its `stock-install` folder, and make the launchers executable:
 
 ```sh
 chmod +x flash.sh firmware/fwflash.sh
@@ -79,7 +79,7 @@ chmod +x flash.sh firmware/fwflash.sh
 
 The backup and flash scripts log in automatically after the unlock. Create an RSA key once, outside the tool folder and never in Git. Keep the private key on this computer only.
 
-On **Windows**:
+On **Windows** (`Stock-Install.cmd` choice **1** creates the same key, or run):
 
 ```powershell
 New-Item -ItemType Directory -Force $HOME\.ssh | Out-Null
@@ -99,7 +99,7 @@ Press Enter when asked for a passphrase so the scripts can use the key unattende
 
 Before you run anything, confirm that the computer is connected directly to the router by Ethernet, the other computer adapters and VPN are off, the Jio browser tab is closed, and the admin password is ready.
 
-On **Windows**:
+On **Windows** (in `Stock-Install.cmd`: choice **2** then choice **3**):
 
 ```powershell
 .\flash.ps1 detect
@@ -119,13 +119,13 @@ The command asks for the router admin password. Typing stays hidden. The tool th
 |---|---|---|
 | `YES` | At least one known unlock route is available on this build. | Continue to step 5. |
 | `TEST` | No route is confirmed for this exact build, so the tool will probe the router before sending anything. | Continue to step 5 and watch the messages. |
-| `NO` | Neither known route is available on this build. | **Stop.** Do not use `--force`. Ask for help with your exact stock version, or read the upstream README about the offline `breeze` and UART/TFTP alternatives. Those alternatives were not tested for this handbook. |
+| `NO` | Neither known route is available on this build. | **Stop.** Do not use `--force`. Ask for help with your exact stock version, or read the bundled `stock-install/README.md` and `stock-install/docs/BREEZE.md` about the offline `breeze` and UART/TFTP alternatives. Those alternatives were not tested for this handbook. |
 
 Too many wrong password attempts (about five) temporarily block the Jio login. If that happens, stop, wait, confirm the password, close other admin sessions, and try again once.
 
 ## Step 5 — Unlock and save the stock backup first
 
-On **Windows**:
+On **Windows** (in `Stock-Install.cmd`: choice **4**; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up):
 
 ```powershell
 .\flash.ps1 backup --key $HOME\.ssh\idu_rsa
@@ -137,7 +137,7 @@ On **macOS or Linux**:
 sudo ./flash.sh backup --key ~/.ssh/idu_rsa
 ```
 
-The tool unlocks persistent root SSH on the stock firmware, installs your public key, and saves a device backup in the current folder. On Windows, if the firewall asks for permission for Python, allow it on **Private** networks only. Unlocking succeeded on both tested units without any manual payload, including on stock `R3.2.3` where the older password route was already patched and on stock `R2.0.19.5`. The tool chooses the working route itself.
+The tool unlocks persistent root SSH on the stock firmware, installs your public key, and saves a device backup in the current folder (the `stock-install` folder if you followed step 3.1). On Windows, if the firewall asks for permission for Python, allow it on **Private** networks only. Unlocking succeeded on both tested units without any manual payload, including on stock `R3.2.3` where the older password route was already patched and on stock `R2.0.19.5`. The tool chooses the working route itself.
 
 > **The stock system is briefly passwordless for root.** A new unlock clears the stock root password even when your key is installed, so anyone on the same LAN could sign in as root until step 6 finishes. If the unlock uses the router's DoS-prevention settings, it puts them back only best-effort. Keep the router on your own trusted LAN and continue to step 6 without a long pause. If you stop after this step, set a stock root password over SSH (`ssh -i "$HOME\.ssh\idu_rsa" root@192.168.31.1 passwd` on Windows, or `ssh -i ~/.ssh/idu_rsa root@192.168.31.1 passwd` on macOS/Linux) and check the DoS-prevention settings in the Jio web interface. If the tool warns that it could not restore those settings, check them before flashing.
 
@@ -162,7 +162,7 @@ Open the new folder and check that the five text files and the `backup` subfolde
 
 ## Step 6 — Install OpenWrt
 
-On **Windows**:
+On **Windows** (in `Stock-Install.cmd`: choice **5**, available after choice 4 succeeded; type `INSTALL` in the menu, then `6j01` in the installer):
 
 ```powershell
 .\firmware\fwflash.ps1 6j01 -Router 192.168.31.1 -Key $HOME\.ssh\idu_rsa
@@ -202,7 +202,7 @@ The progress on the tested install looked like this:
 2. Open `http://192.168.1.1` in a browser. If it does not load, run `ipconfig`, find the **Ethernet** adapter's default gateway, turn off Wi-Fi and USB tethering on the computer, unplug and replug the Ethernet cable, and wait for a fresh lease. An address starting `169.254.` means no lease was received; see [Troubleshooting](troubleshooting.md).
 3. Sign in to LuCI with username `root` and a blank password. The fresh OpenWrt system has no administrator password yet, so anyone on the LAN could sign in. Immediately open **System → Administration** and set a strong unique password. Write it down privately; never reuse it on another router.
 4. Open **Status → Overview**. The fresh install from this route reported OpenWrt 25.12.6, kernel `6.12.112`, model **JioRouter AX6000 JIDU6J01**, board `jiorouter,ax6000-jidu6j01` and target `mediatek/filogic`. The second tested unit's wired computer received a `192.168.1.x` lease from the new OpenWrt system, and the router answered on ports 22, 80 and 443.
-5. On Windows you can now use the rest of this handbook. Extract the handbook release ZIP, run **START.cmd**, and choose **4** to check the OpenWrt board and version over SSH, using the password you just set. Choose **5** to save an encrypted settings backup. To prepare and validate the recorded 25.12.6 → 25.12.7 upgrade, first choose **2** once while online to download the pinned image, then choose **6**; you still confirm the final step in LuCI. See [Windows helper](windows.md) and [Upgrade OpenWrt](upgrade.md).
+5. On Windows you can now use the rest of this handbook. In the handbook folder you already extracted, run **START.cmd**, and choose **4** to check the OpenWrt board and version over SSH, using the password you just set. Choose **5** to save an encrypted settings backup. To prepare and validate the recorded 25.12.6 → 25.12.7 upgrade, first choose **2** once while online to download the pinned image, then choose **6**; you still confirm the final step in LuCI. See [Windows helper](windows.md) and [Upgrade OpenWrt](upgrade.md).
 6. The fresh install has **no Wi-Fi or internet uplink configured yet**, and the old Jio Wi-Fi names are gone. Continue with [A to Z setup](a-to-z.md) to pick a phone hotspot, wired access point, or Ethernet gateway layout. To move to the 25.12.7 release used in the handbook examples, follow [Upgrade OpenWrt](upgrade.md); the tested helper covers exactly this 25.12.6 revision to 25.12.7.
 7. Save a settings backup after the install and after each working change. See [Backups](backups.md).
 
@@ -210,13 +210,13 @@ The progress on the tested install looked like this:
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `check` prints `NO` | Neither known unlock route is available on this stock build. | Stop. Do not use `--force`. Keep the unit as it is and ask for help with its exact version, or read the upstream alternatives. |
+| `check` prints `NO` | Neither known unlock route is available on this stock build. | Stop. Do not use `--force`. Keep the unit as it is and ask for help with its exact version, or read the bundled `stock-install/README.md` and `stock-install/docs/BREEZE.md`. |
 | Password rejected or login blocked | The stock firmware temporarily locks the admin login after about five wrong attempts. | Stop retrying, wait for the lockout to clear, confirm the admin password, close all Jio browser sessions and try once more. |
 | Unlock starts, then says the router never called back | The router could not reach the small callback server on the computer. | Confirm same LAN and no VPN, allow Python on Private networks, run PowerShell as Administrator, disable other adapters, or pass `--address` with the computer's Ethernet IPv4 address from `ipconfig`. |
 | `cannot listen on port 80` or `already in use` | Another program owns port 80 or Windows denied the port. | Close the program using port 80, or reopen PowerShell as Administrator and retry. `netstat -ano \| findstr :80` lists the holder. |
 | Installer stops before writing anything, with an SSH, model, fingerprint or image error | The safety checks refused the run. | Read the exact message. Nothing should have been written to flash. Confirm the router still opens the Jio page at `192.168.31.1`, then diagnose before retrying. |
-| Installer wrote the spare slot, then reports no OpenWrt at `192.168.1.1` after 200 seconds | The temporary system did not answer. | Do not switch power off and on repeatedly and do not retry blindly. Check the Ethernet link and try `http://192.168.1.1`. Read the upstream [JIDU6701 notes](https://github.com/wpfyorg/idu-unlock/blob/main/docs/models/JIDU6701.md) and [firmware notes](https://github.com/wpfyorg/idu-unlock/blob/main/firmware/README.md); UART recovery is documented there as the fallback, but no UART pin photo is published and it was not needed on the tested units. |
-| Installer refuses the sysupgrade or reports a different router identity | A safety check failed. | Stop. Never force the image. Record the exact message and ask upstream; the unit may still be in the temporary system at `192.168.1.1`. |
+| Installer wrote the spare slot, then reports no OpenWrt at `192.168.1.1` after 200 seconds | The temporary system did not answer. | Do not switch power off and on repeatedly and do not retry blindly. Check the Ethernet link and try `http://192.168.1.1`. Read the bundled `stock-install/docs/models/JIDU6701.md` and `stock-install/firmware/README.md`; UART recovery is documented there as the fallback, but no UART pin photo is published and it was not needed on the tested units. |
+| Installer refuses the sysupgrade or reports a different router identity | A safety check failed. | Stop. Never force the image. Record the exact message and ask for help before retrying; the unit may still be in the temporary system at `192.168.1.1`. |
 | `http://192.168.1.1` does not open after the success message | The computer did not take a new lease or is using another adapter. | Wait, disable Wi-Fi and USB tethering, check the Ethernet adapter with `ipconfig`, unplug and replug the cable, then try again. |
 | The old Jio page still appears at `192.168.31.1` | The conversion did not complete or the installer stopped earlier. | Check whether `http://192.168.1.1` answers. Review the last error from the installer; do not repeat the flash without knowing why it stopped. |
 | LuCI works but there is no internet | Normal for a fresh install: no uplink or Wi-Fi is configured. | Follow [A to Z setup](a-to-z.md) for your chosen layout. |
@@ -227,8 +227,9 @@ The progress on the tested install looked like this:
 - [A to Z setup](a-to-z.md) — pick a layout, set Wi-Fi, and test real clients.
 - [Backups](backups.md) · [Upgrade OpenWrt](upgrade.md) · [Recovery decisions](recovery.md) · [Troubleshooting](troubleshooting.md)
 - [Field test record](test-record.md) — what was observed on both units and what was not.
-- Upstream tool: [README](https://github.com/wpfyorg/idu-unlock) · [Windows notes](https://github.com/wpfyorg/idu-unlock/blob/main/docs/WINDOWS.md) · [JIDU6701 model notes](https://github.com/wpfyorg/idu-unlock/blob/main/docs/models/JIDU6701.md) · [Manual OpenWrt notes](https://github.com/wpfyorg/idu-unlock/blob/main/OPENWRT.md)
+- Bundled installer reading (inside this package): `stock-install/README.md` · `stock-install/docs/WINDOWS.md` · `stock-install/docs/models/JIDU6701.md` · `stock-install/OPENWRT.md`
+- Upstream source project, for credit and source history only (you do not need it to install): [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock).
 
-The upstream tool is licensed under PolyForm Noncommercial 1.0.0. It is a separate project with its own terms and warranty disclaimer; this handbook only documents the route and does not redistribute its code.
+The installer in `stock-install/` is an unmodified subset of `wpfyorg/idu-unlock` at revision `11a627b68113c4769a30e955b705c2a62a16ca95`, redistributed under its PolyForm Noncommercial License 1.0.0 with its `LICENSE` and `NOTICE.md`. It is a separate project with its own terms and warranty disclaimer; no warranty is given. The rest of the handbook is independent documentation.
 
 [Backups](backups.md) · [Home](../README.md)

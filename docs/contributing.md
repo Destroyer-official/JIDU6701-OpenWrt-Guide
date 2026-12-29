@@ -7,7 +7,9 @@
 | `README.md` and `docs/*.md` | Primary documentation. Edit here first |
 | `tools/render_guide.py` | Combines Markdown into the offline HTML handbook |
 | `tools/guide.css` and `tools/guide.js` | Local navigation, layout, search and planner |
-| `tools/Assistant.ps1` and `START.cmd` | Windows helper and launcher |
+| `tools/Assistant.ps1` and `START.cmd` | Windows helper for an existing OpenWrt installation and launcher |
+| `tools/StockInstall.ps1` and `Stock-Install.cmd` | Windows menu that runs the bundled stock installer with the documented JIDU6701 options |
+| `stock-install/` | Pinned, unmodified subset of `wpfyorg/idu-unlock` at revision `11a627b`, with its license, file hashes and tests. Source and terms: `stock-install/NOTICE.md`. Do not edit these files in place |
 | `tools/check_image.py` | Local metadata and digest checker |
 | `tests/` | Positive and negative safety checks |
 | `KIT.txt` | Public file list used by the personal ZIP builder and distribution checks |
@@ -20,11 +22,15 @@ Run from the project root. The Python checker uses the standard library. Rebuild
 python -m pip install markdown-it-py==4.0.0
 python tools/render_guide.py
 python -m unittest discover -s tests
+cd stock-install
+python -m unittest discover -s tests
+cd ..
 powershell.exe -NoProfile -File tests/Check-Assistant.ps1
+powershell.exe -NoProfile -File tests/Check-StockInstall.ps1
 git diff --check
 ```
 
-Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The unit tests need no physical router. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
+Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The unit tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the second `unittest` command runs the upstream project's own tests from the bundled copy. `Stock-Install.cmd` is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
 
 ## Publish a change
 
@@ -33,6 +39,7 @@ Use a virtual environment for Python. On Windows run the PowerShell tests with W
 3. For new firmware support, verify official metadata and the full digest before editing the pin. Review version guards, image length, package differences, upgrade path, configuration backup and refusal cases. Never remove safeguards to pass a test.
 4. Review `git diff --cached` before publishing. Export only tracked guide files. Never bundle a working directory, system settings, firmware dumps or personal ZIPs.
 5. Test the released ZIP in a clean folder. Check that archives agree with the public manifest and verify the published digest. Update the test record only with completed checks.
+6. Never edit a file inside `stock-install/` in place. To move to a new upstream revision, copy the chosen upstream files verbatim, record the new commit, license and omitted files in `stock-install/NOTICE.md`, regenerate `stock-install/SHA256SUMS.txt`, update the handbook text and tests, and rerun both test suites. Check the upstream license first and keep its notice and attribution.
 
 ## Release checks
 

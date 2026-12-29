@@ -67,7 +67,7 @@ This exercise restored a recent same-version configuration on a working system. 
 
 ## Unit B — second conversion, install only
 
-**28 December 2026.** Unit B was converted from Jio stock to OpenWrt using the same `idu-unlock` Route A, the same pinned factory stage and the same official 25.12.6 sysupgrade as Unit A. The upstream tool revision used was `11a627b`.
+**28 December 2026.** Unit B was converted from Jio stock to OpenWrt using the same `idu-unlock` Route A, the same pinned factory stage and the same official 25.12.6 sysupgrade as Unit A. Both conversions used upstream revision `11a627b`, which is now bundled unmodified in `stock-install/` with its license and file hashes. The optional Windows menu `Stock-Install.cmd` was added afterwards and runs the same documented commands; it was not part of these two conversions.
 
 | Check | Observation |
 |---|---|

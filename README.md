@@ -4,9 +4,9 @@
 
 [Download the complete guide](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest/download/JIDU6701-Guide.zip) · [Release notes](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases) · [Windows helper](docs/windows.md) · [Developer lab](docs/developer.md)
 
-**Extract the ZIP and open `GUIDE.html`.** Both GitHub's Code → Download ZIP and the release include a searchable, printable handbook, a local subnet planner, scripts, source and tests. No install, sign-in or internet needed to read it. On Windows, `START.cmd` also opens a menu. Never run scripts from an unknown copy.
+**Extract the ZIP and open `GUIDE.html`.** Both GitHub's Code → Download ZIP and the release include the searchable, printable handbook, a local subnet planner, the pinned stock installer (`stock-install/`), scripts, source and tests. No install, sign-in or internet needed to read it. On Windows, `START.cmd` opens the post-install helper menu and `Stock-Install.cmd` opens the stock-install menu. Never run scripts from an unknown copy.
 
-> **Still on the original Jio screen?** [Install OpenWrt on a stock JIDU6701](docs/stock.md) is the complete step-by-step walkthrough. It uses the independent [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock) tool, which completed the install on both tested units (stock `R3.2.3` and `R2.0.19.5`). Uploading an OpenWrt file through the Jio web dashboard remains unsupported, and the handbook does not bundle the installer or a universal factory restore image.
+> **Still on the original Jio screen?** [Install OpenWrt on a stock JIDU6701](docs/stock.md) is the complete step-by-step walkthrough. The pinned [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock) installer (revision `11a627b`) is bundled unmodified in this package under `stock-install/` with its license (`stock-install/NOTICE.md`), so there is no second repository to download. It completed the install on both tested units (stock `R3.2.3` and `R2.0.19.5`). Uploading an OpenWrt file through the Jio web dashboard remains unsupported, and no universal factory restore image is included.
 
 ## Choose your starting point
 
@@ -48,7 +48,7 @@
 
 [Two-unit field test record](docs/test-record.md) records what was actually observed. **Unit A** was converted from stock `R3.2.3`, point-upgraded 25.12.6 → 25.12.7, run as a phone-hotspot extender with a 2.4 GHz access point, and passed a same-device settings-restore and reboot trial. **Unit B** was converted from stock `R2.0.19.5` to fresh OpenWrt 25.12.6 and checked for install integrity only. Other recipes are worked examples. Check hardware, packages and local requirements before applying them. Only the documented point upgrade is eligible for the Windows dry run.
 
-The public kit contains no private flash dumps, preloaded passwords, third-party packages or firmware binaries. Option 2 obtains a pinned official image once and builds an offline copy. Extra services and custom firmware builds require their own dependencies. No automatic installation runs when the handbook opens.
+The public kit contains no private flash dumps, preloaded passwords, prebuilt OpenWrt packages or firmware binaries. It does bundle the pinned, unmodified `idu-unlock` installer files under `stock-install/` (see its `NOTICE.md`); those are tool scripts, not OpenWrt packages. Option 2 obtains a pinned official image once and builds an offline copy. Extra services and custom firmware builds require their own dependencies. No automatic installation runs when the handbook opens.
 
 ## Reporting a problem
 

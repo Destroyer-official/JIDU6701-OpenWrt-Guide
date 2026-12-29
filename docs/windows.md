@@ -1,14 +1,16 @@
 # Start here on Windows
 
-**Before you begin:** look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. **This helper manages an existing OpenWrt installation; it never installs from Jio firmware or writes flash partitions.** If the interface still shows the Jio screen, follow [Install OpenWrt on a stock JIDU6701](stock.md) first. Do not upload a file to Jio's upgrade page.
+**Before you begin:** look at the case label yourself. Continue only with JIDU6701 and a router you own or administer. **The `START.cmd` helper manages an existing OpenWrt installation; it never installs from Jio firmware or writes flash partitions.** If the interface still shows the Jio screen, use the extracted folder's **Stock-Install.cmd** and follow [Install OpenWrt on a stock JIDU6701](stock.md) first. Do not upload a file to Jio's upgrade page.
 
 ## Prepare the kit once
 
-1. Download `JIDU6701-Guide.zip` from [Releases](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases). Verify its SHA-256 against the published release notes. Extract all files into a writable folder. Do not run programs inside a ZIP.
+1. Download `JIDU6701-Guide.zip` from [Releases](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest). Verify its SHA-256 against the published release notes. Extract all files into a writable folder and keep the `stock-install` folder and `Stock-Install.cmd` together with the handbook. Do not run programs inside a ZIP.
 2. Open **GUIDE.html** in a browser. It includes all chapters and works offline. If you do not use Windows, use the LuCI instructions. External links are references.
-3. Windows 10/11 users can run **START.cmd** from the extracted folder under their ordinary Windows account. Review the included script before running it. If local policy blocks it, follow the browser instructions instead. Do not disable security controls.
+3. Windows 10/11 users can run **START.cmd** from the extracted folder under their ordinary Windows account. Review the included scripts before running them. If local policy blocks a script, follow the browser instructions instead. Do not disable security controls.
 4. Select **2** once while online. The helper fetches the pinned 25.12.7 sysupgrade from OpenWrt, checks its exact byte count and SHA-256, then builds a personal offline ZIP in the same folder. This step requires neither a router login nor Python. If the correct file already exists in `firmware`, the helper verifies it without downloading it again.
 5. Extract that new ZIP onto the PC you will use beside the router. Select **3** to recheck the image offline. Keep a second copy on a private drive. An offline copy cannot tell if a newer security update exists.
+
+**Is the router still showing the Jio screen?** Do not run **START.cmd** for it and skip steps 4 and 5 for now. Run **Stock-Install.cmd** from the extracted folder and follow the [stock install walkthrough](stock.md). Steps 4 and 5 prepare the offline upgrade package for after OpenWrt is installed.
 
 **Already have the personal offline ZIP?** Start at step 5. There should be exactly one firmware image under `firmware`. Keep the original filename. A different version or profile is rejected.
 
@@ -38,6 +40,6 @@ Option 6 is limited to the tested **25.12.6 r33311-981c978eff SquashFS → 25.12
 
 ## What is inside
 
-The public ZIP includes the handbook, helper and tests. The Windows helper has no Python dependency. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. The helper will not configure your radios, change Windows networking, reset your router or write a partition. Installing OpenWrt on a stock Jio router is a separate procedure with its own prerequisites; see [Install OpenWrt on a stock JIDU6701](stock.md).
+The public ZIP includes the handbook, the Windows helper, the pinned `stock-install/` installer files with their license, and tests. The `START.cmd` helper has no Python dependency. The stock installer needs Python 3 and runs its own setup when you follow [Install OpenWrt on a stock JIDU6701](stock.md); `Stock-Install.cmd` only runs the bundled stock-install commands with the documented JIDU6701 options. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. `START.cmd` will not configure your radios, change Windows networking, reset your router or write a partition.
 
 [Backups](backups.md) · [Home](../README.md)

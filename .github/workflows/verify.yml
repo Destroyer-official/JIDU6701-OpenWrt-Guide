@@ -14,7 +14,11 @@ jobs:
         run: |
           sh -n tools/hardware.sh
           sh -n tools/network.sh
+          sh -n stock-install/flash.sh
+          sh -n stock-install/firmware/fwflash.sh
+          python3 -m pip install -r stock-install/requirements.txt
           python3 -m unittest discover -s tests -v
+          (cd stock-install && python3 -m unittest discover -s tests -v)
       - name: Rebuild offline handbook and detect stale content
         run: |
           python3 -m venv "$RUNNER_TEMP/handbook"
@@ -33,5 +37,12 @@ jobs:
       - name: Run Windows assistant guard tests
         shell: powershell
         run: .\tests\Check-Assistant.ps1
+      - name: Run stock installer menu guard tests
+        shell: powershell
+        run: .\tests\Check-StockInstall.ps1
+      - name: Install bundled installer runtime dependency
+        run: python -m pip install -r stock-install\requirements.txt
       - name: Run portable tests
         run: python -m unittest discover -s tests -v
+      - name: Run bundled installer tests
+        run: cd stock-install; python -m unittest discover -s tests -v
