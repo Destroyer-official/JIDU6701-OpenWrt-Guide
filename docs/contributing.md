@@ -22,15 +22,19 @@ Run from the project root. The Python checker uses the standard library. Rebuild
 python -m pip install markdown-it-py==4.0.0
 python tools/render_guide.py
 python -m unittest discover -s tests
-cd stock-install
-python -m unittest discover -s tests
-cd ..
 powershell.exe -NoProfile -File tests/Check-Assistant.ps1
 powershell.exe -NoProfile -File tests/Check-StockInstall.ps1
 git diff --check
 ```
 
-Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The unit tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the second `unittest` command runs the upstream project's own tests from the bundled copy. `Stock-Install.cmd` is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
+On **macOS or Linux**, also run the upstream installer's own tests from the bundled copy. They expect POSIX file modes and OpenSSL, so run them there (or in WSL), not with native Windows Python:
+
+```sh
+python3 -m pip install -r stock-install/requirements.txt
+(cd stock-install && python3 -m unittest discover -s tests)
+```
+
+Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the Ubuntu CI job runs the bundled project's tests. `Stock-Install.cmd` is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the backup gate, the incomplete-key guard and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
 
 ## Publish a change
 
