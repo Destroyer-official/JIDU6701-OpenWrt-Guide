@@ -3,7 +3,8 @@
 StockInstall.ps1 - Windows menu for installing OpenWrt on a stock JIDU6701.
 
 It only runs the bundled, unmodified wpfyorg/idu-unlock scripts in stock-install\
-with the JIDU6701 options documented in docs/stock.md. It never adds a forced-write
+with the JIDU6701 options documented in docs/stock.md. At startup every bundled
+file is checked against stock-install\SHA256SUMS.txt. It never adds a forced-write
 or skip-confirmation switch. Ethernet only. Read GUIDE.html -> Install from stock
 first. Use only on a router you own or have explicit permission to change.
 #>
@@ -15,18 +16,57 @@ $PowerShell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powersh
 $Flash = Join-Path $Stock 'flash.ps1'
 $FwFlash = Join-Path $Stock 'firmware\fwflash.ps1'
 $BackupDone = $false
+$InstallAttempted = $false
 
-function Test-BundledFiles {
+function Stop-Bundle([string]$Message) {
+    Write-Host "STOP: $Message" -ForegroundColor Red
+    Write-Host 'Extract the whole JIDU6701-Guide.zip again and keep the stock-install folder together. Nothing was run.'
+    exit 1
+}
+
+function Test-BundledIntegrity {
     $required = @($Flash, $FwFlash, (Join-Path $Stock 'idu.py'),
                   (Join-Path $Stock 'firmware\manifest.json'),
-                  (Join-Path $Stock 'firmware\onrouter\6j01.sh'))
+                  (Join-Path $Stock 'firmware\onrouter\6j01.sh'),
+                  (Join-Path $Stock 'SHA256SUMS.txt'))
     foreach ($path in $required) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-            Write-Host "STOP: missing bundled installer file: $path" -ForegroundColor Red
-            Write-Host 'Extract the whole JIDU6701-Guide.zip again and keep the stock-install folder together.'
-            exit 1
+            Stop-Bundle "missing bundled installer file: $path"
         }
     }
+    try {
+        $lines = [System.IO.File]::ReadAllLines((Join-Path $Stock 'SHA256SUMS.txt'), [System.Text.Encoding]::ASCII)
+    } catch {
+        Stop-Bundle 'could not read stock-install\SHA256SUMS.txt'
+    }
+    $checked = 0
+    foreach ($raw in $lines) {
+        $line = $raw.Trim()
+        if (-not $line) { continue }
+        $parts = $line -split '\s+', 2
+        if ($parts.Count -ne 2 -or $parts[0] -notmatch '^[0-9a-f]{64}$' -or
+            $parts[1] -match '^[\\/]' -or (($parts[1] -split '[\\/]') -contains '..') -or
+            $parts[1] -notmatch '^[A-Za-z0-9_.\-/]+$') {
+            Stop-Bundle 'stock-install\SHA256SUMS.txt has an unexpected line'
+        }
+        $rel = $parts[1]
+        $shown = 'stock-install\' + ($rel -replace '/', '\')
+        $path = Join-Path $Stock ($rel -replace '/', '\')
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            Stop-Bundle "bundled installer file is missing: $shown"
+        }
+        try {
+            $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+        } catch {
+            Stop-Bundle "could not read bundled installer file: $shown"
+        }
+        if ($actual -ne $parts[0]) {
+            Stop-Bundle "bundled installer file does not match its recorded SHA-256: $shown"
+        }
+        $checked++
+    }
+    if ($checked -eq 0) { Stop-Bundle 'stock-install\SHA256SUMS.txt is empty' }
+    Write-Host "Bundled installer integrity: $checked files match stock-install\SHA256SUMS.txt." -ForegroundColor DarkGray
 }
 
 function Test-Key {
@@ -36,14 +76,56 @@ function Test-Key {
 function Invoke-StockScript {
     param([string]$Script, [string[]]$ScriptArgs)
     Push-Location -LiteralPath $Stock
+    $previous = $ErrorActionPreference
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $code = $null
     try {
         # A child PowerShell keeps the menu alive even when the upstream script calls exit.
-        & $PowerShell -NoProfile -ExecutionPolicy Bypass -File $Script @ScriptArgs | Out-Host
-        return $LASTEXITCODE
+        # Native stderr must not become a terminating error here; the exit code decides.
+        $ErrorActionPreference = 'Continue'
+        $global:LASTEXITCODE = $null
+        & $PowerShell -NoProfile -ExecutionPolicy Bypass -File $Script @ScriptArgs 2>&1 | ForEach-Object {
+            $line = [string]$_
+            [void]$lines.Add($line)
+            Write-Host $line
+        }
+        $code = $global:LASTEXITCODE
     }
     finally {
+        $ErrorActionPreference = $previous
         Pop-Location
     }
+    return [pscustomobject]@{ ExitCode = $code; Output = ($lines -join "`n") }
+}
+
+function Test-InstallReachedWriteStage([string]$Output) {
+    return ($Output -match '(?m)^\[\*\] writing the idle UBI slot')
+}
+
+function Test-InstallStoppedBeforeWrite([string]$Output) {
+    # Only the pinned upstream fwflash.ps1 messages printed before its write stage count.
+    # Anything unrecognised is treated as a write-stage stop, which is the safe default.
+    if (Test-InstallReachedWriteStage $Output) { return $false }
+    foreach ($marker in @(
+        '[-] aborted',
+        '[-] download failed:',
+        'sha256 mismatch, refusing to use it',
+        '[-] no such file:',
+        'the manifest has no ',
+        '[-] missing ',
+        ' is missing',
+        'nothing was flashed',
+        'nothing was written',
+        'refusing to flash an unknown router',
+        'connected router is ',
+        'could not fingerprint ',
+        'no SSH key at ',
+        'automatic unlock on Windows needs an RSA key',
+        'root SSH still does not answer'
+    )) {
+        if ($Output.Contains($marker)) { return $true }
+    }
+    return $false
 }
 
 function Show-Menu {
@@ -61,6 +143,7 @@ function Show-Menu {
     Write-Host '  1  Step 3.2  Create SSH key (once; safe to repeat)'
     Write-Host '  2  Step 4    Detect stock router (read only; asks for the Jio admin password)'
     Write-Host '  3  Step 4    Check stock firmware compatibility (read only)'
+    Write-Host '  D  Step 4    Download and verify the OpenWrt images now (safe; no router changes)'
     Write-Host '  4  Step 5    Unlock and save the private stock backup (required before 5)'
     Write-Host '  5  Step 6    Install OpenWrt (destructive; asks you to type INSTALL, then 6j01)'
     Write-Host '  G            Open the step-by-step chapter in GUIDE.html'
@@ -102,10 +185,10 @@ function Confirm-Key {
     return $false
 }
 
-Test-BundledFiles
+Test-BundledIntegrity
 while ($true) {
     Show-Menu
-    $answer = Read-Host 'Choose 1, 2, 3, 4, 5, G or Q'
+    $answer = Read-Host 'Choose 1, 2, 3, D, 4, 5, G or Q'
     if ($null -eq $answer) { return }
     $choice = ([string]$answer).Trim().ToUpperInvariant()
     if ($choice -eq 'Q') { return }
@@ -118,15 +201,24 @@ while ($true) {
     if ($choice -eq '1') {
         New-StockKey
     }
+    elseif ($choice -eq 'D') {
+        Write-Host 'Running: .\firmware\fwflash.ps1 6j01 -DownloadOnly' -ForegroundColor DarkGray
+        $result = Invoke-StockScript $FwFlash @('6j01', '-DownloadOnly')
+        if ($result.ExitCode -eq 0) {
+            Write-Host 'Images are downloaded and verified in stock-install\firmware\downloads\6j01.' -ForegroundColor Green
+        } else {
+            Write-Host "Image download stopped with exit code $($result.ExitCode). No router changes were made. Read the message above and try D again." -ForegroundColor Red
+        }
+    }
     elseif ($choice -eq '2') {
         Write-Host 'Running: .\flash.ps1 detect' -ForegroundColor DarkGray
-        $code = Invoke-StockScript $Flash @('detect')
-        if ($code -ne 0) { Write-Host "Detect stopped with exit code $code. Read the message above." -ForegroundColor Red }
+        $result = Invoke-StockScript $Flash @('detect')
+        if ($result.ExitCode -ne 0) { Write-Host "Detect stopped with exit code $($result.ExitCode). Read the message above." -ForegroundColor Red }
     }
     elseif ($choice -eq '3') {
         Write-Host 'Running: .\flash.ps1 check' -ForegroundColor DarkGray
-        $code = Invoke-StockScript $Flash @('check')
-        if ($code -ne 0) { Write-Host "Check stopped with exit code $code. Read the message above; 'NO' means STOP." -ForegroundColor Red }
+        $result = Invoke-StockScript $Flash @('check')
+        if ($result.ExitCode -ne 0) { Write-Host "Check stopped with exit code $($result.ExitCode). Read the message above; 'NO' means STOP." -ForegroundColor Red }
     }
     elseif ($choice -eq '4') {
         if (-not (Confirm-Key)) {
@@ -134,19 +226,29 @@ while ($true) {
             [void](Read-Host 'Press Enter to return to the menu')
             continue
         }
+        # Only the most recent backup attempt in this session counts.
+        $BackupDone = $false
         Write-Host 'Running: .\flash.ps1 backup --key $HOME\.ssh\idu_rsa' -ForegroundColor DarkGray
         Write-Host 'The private backup folder will appear inside the stock-install folder.' -ForegroundColor Yellow
-        $code = Invoke-StockScript $Flash @('backup', '--key', $Key)
-        if ($code -eq 0) {
+        $result = Invoke-StockScript $Flash @('backup', '--key', $Key)
+        if ($result.ExitCode -eq 0) {
             $BackupDone = $true
             Write-Host 'Backup step finished. Keep that folder private and unchanged.' -ForegroundColor Green
             Write-Host 'Choice 5 can now run in this menu session.'
         } else {
-            Write-Host "Backup stopped with exit code $code. Read the message above before retrying." -ForegroundColor Red
+            Write-Host "Backup stopped with exit code $($result.ExitCode). Read the message above before retrying." -ForegroundColor Red
         }
     }
     elseif ($choice -eq '5') {
         if (-not (Confirm-Key)) {
+            Write-Host ''
+            [void](Read-Host 'Press Enter to return to the menu')
+            continue
+        }
+        if ($InstallAttempted) {
+            Write-Host 'STOP: the installer already ran in this menu session. Do not retry the flash from here.' -ForegroundColor Red
+            Write-Host 'Keep the router powered. Read the installer message above and the troubleshooting chapter before doing anything else.'
+            Write-Host 'If the installer had not reached the write stage (for example a download error), close this window, reopen Stock-Install.cmd, choose 4 and then choose 5.'
             Write-Host ''
             [void](Read-Host 'Press Enter to return to the menu')
             continue
@@ -165,16 +267,30 @@ while ($true) {
         } else {
             Write-Host 'Running: .\firmware\fwflash.ps1 6j01 -Router 192.168.31.1 -Key $HOME\.ssh\idu_rsa' -ForegroundColor DarkGray
             Write-Host 'The installer shows the files and asks you to type 6j01. Do not close this window.' -ForegroundColor Yellow
-            $code = Invoke-StockScript $FwFlash @('6j01', '-Router', '192.168.31.1', '-Key', $Key)
-            if ($code -eq 0) {
+            $result = Invoke-StockScript $FwFlash @('6j01', '-Router', '192.168.31.1', '-Key', $Key)
+            if ($null -eq $result.ExitCode) {
+                Write-Host 'STOP: the installer process could not start, so nothing was run.' -ForegroundColor Red
+                Write-Host 'Close this window, reopen Stock-Install.cmd and try again. If it repeats, use the manual commands in GUIDE.html.'
+            } elseif ($result.ExitCode -eq 0) {
+                $InstallAttempted = $true
+                $BackupDone = $false
                 Write-Host 'Installer finished. Open http://192.168.1.1 and follow Step 7 in the chapter.' -ForegroundColor Green
+            } elseif (Test-InstallStoppedBeforeWrite $result.Output) {
+                Write-Host "Installer stopped before writing anything to flash (exit code $($result.ExitCode))." -ForegroundColor Yellow
+                Write-Host 'Read the message above, fix the cause, and choose 5 again. Your choice 4 backup still counts in this menu.'
             } else {
-                Write-Host "Installer stopped with exit code $code. Read the message above and the troubleshooting table before doing anything else." -ForegroundColor Red
+                # From the upstream "writing the idle UBI slot" step onward, a failed
+                # script can leave the spare slot written even when its message says otherwise.
+                $InstallAttempted = $true
+                $BackupDone = $false
+                Write-Host "Installer stopped with exit code $($result.ExitCode) after the write step may have started." -ForegroundColor Red
+                Write-Host 'Do NOT choose 5 again and do NOT cut power. Keep the router powered and connected, read the message above, then follow the troubleshooting chapter.' -ForegroundColor Red
+                Write-Host 'If it mentions fw_setenv, Cannot open /dev/ubi, environment not initialized, or an on-router script failure, the spare slot may already be written even if a message says the slot was not written.' -ForegroundColor Yellow
             }
         }
     }
     else {
-        Write-Host 'Choose 1, 2, 3, 4, 5, G or Q.' -ForegroundColor Yellow
+        Write-Host 'Choose 1, 2, 3, D, 4, 5, G or Q.' -ForegroundColor Yellow
         continue
     }
     Write-Host ''
