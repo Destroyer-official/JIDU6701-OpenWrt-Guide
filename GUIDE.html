@@ -66,7 +66,7 @@ section{overflow-wrap:anywhere}
 @media print{.worksheet{display:none}}
 </style></head>
 <body id="top"><a class="skip" href="#start">Skip to guide</a>
-<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.4</small>
+<div class="wrap"><nav aria-label="Contents"><strong>JIDU6701</strong><small>OPENWRT HANDBOOK / 2.5</small>
 <div class="interactive"><input id="search" type="search" placeholder="Search all chapters" aria-label="Search chapters">
 <div id="results" aria-live="polite"></div></div>
 <div id="contents"><h3>Start here</h3><a href="#start"><b>00</b>Choose a project</a><a href="#a-to-z"><b>01</b>A to Z setup</a><a href="#stock"><b>02</b>Install from stock</a><a href="#hardware"><b>03</b>Hardware check</a><a href="#basics"><b>04</b>First 15 minutes</a><a href="#windows"><b>05</b>Windows helper</a><a href="#backups"><b>06</b>Backup & restore</a><h3>Build a network</h3><a href="#access-point"><b>07</b>Wired access point</a><a href="#gateway"><b>08</b>Ethernet gateway</a><a href="#hotspot"><b>09</b>Phone hotspot</a><a href="#isolation"><b>10</b>Guest & IoT</a><h3>Add services</h3><a href="#performance"><b>11</b>SQM & monitoring</a><a href="#services"><b>12</b>DNS & storage</a><a href="#vpn"><b>13</b>WireGuard</a><h3>Operate</h3><a href="#upgrade"><b>14</b>Upgrade OpenWrt</a><a href="#verification"><b>15</b>Test your network</a><a href="#recovery"><b>16</b>Recovery decisions</a><a href="#troubleshooting"><b>17</b>Troubleshoot</a><a href="#operations"><b>18</b>Command line</a><h3>Develop</h3><a href="#developer"><b>19</b>Developer lab</a><a href="#contributing"><b>20</b>Contribute</a><a href="#test-record"><b>21</b>Test evidence</a></div></nav>
@@ -256,7 +256,7 @@ section{overflow-wrap:anywhere}
 <a class="back" href="#top">↑ Back to contents</a></section><section id="stock"><small>02 &nbsp; / &nbsp; START HERE</small><h1>Install OpenWrt on a stock JIDU6701</h1>
 <p><strong>This is the complete first-install walkthrough for a JIDU6701 that still shows the Jio interface.</strong> Two physical units were converted from Jio stock firmware to OpenWrt over Ethernet with this route. Read the warnings first. If OpenWrt is already running, skip to <a href="#a-to-z">A to Z setup</a>.</p>
 <blockquote>
-<p><strong>What this does.</strong> The walkthrough uses the community tool <a href="https://github.com/wpfyorg/idu-unlock"><code>wpfyorg/idu-unlock</code></a>, bundled unmodified in this handbook at revision <code>11a627b</code> under its PolyForm Noncommercial 1.0.0 license (<code>stock-install/</code>). You do not need to download anything from another repository. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.</p>
+<p><strong>What this does.</strong> The walkthrough uses the community tool <a href="https://github.com/wpfyorg/idu-unlock"><code>wpfyorg/idu-unlock</code></a>, bundled unmodified in this handbook at revision <code>11a627b</code> under its PolyForm Noncommercial 1.0.0 license (<code>stock-install/</code>). You do not need to download the installer from another repository. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.</p>
 </blockquote>
 <blockquote>
 <p><strong>Before you continue.</strong> Modify only a router you own or have explicit permission to change. Converting it replaces the Jio software and may void warranty or affect service terms; leave leased equipment unchanged. Use <strong>Ethernet only</strong> from a direct cable between the computer and a router LAN port. Never upload an OpenWrt image through the Jio web page, never use a forced-write option such as <code>-F</code> or <code>--force</code>, and never disconnect power during a write.</p>
@@ -294,6 +294,7 @@ section{overflow-wrap:anywhere}
 </tbody>
 </table></div>
 <p><strong>Two conversions are not a guarantee.</strong> They cover these two units and stock releases. No failed install, power loss, factory-reset router, stock-firmware restore, or other model was tested. Restoring the saved stock files to Jio firmware has not been verified end to end. Uploading an OpenWrt image through the Jio dashboard remains unsupported.</p>
+<p>The handbook's Windows menu (<code>Stock-Install.cmd</code>) was added after both conversions. It runs the same commands, checks the bundled files against their recorded SHA-256 hashes, can pre-download the OpenWrt images, and refuses to repeat an install once its write step has begun. Those menu checks were verified by offline tests, not by a recorded router conversion.</p>
 <h2>The route in one picture</h2>
 <pre><code class="language-text">Stock JIDU6701 at 192.168.31.1 (Jio interface)
   1. Detect and check            read only
@@ -354,8 +355,8 @@ Fresh OpenWrt 25.12.6 at 192.168.1.1  →  set an admin password  →  A to Z se
 <h3>3.1 Extract the handbook and find the bundled installer</h3>
 <ol>
 <li>Download <code>JIDU6701-Guide.zip</code> from the <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest">handbook Releases page</a> if you have not already done so. Extract the whole ZIP into a writable folder such as <strong>Documents</strong> (on Windows: right-click the ZIP, choose <strong>Extract All</strong>, then open the extracted folder). Never run scripts from inside the ZIP.</li>
-<li>The stock installer is already inside the extracted folder, in <code>stock-install/</code>. It is the unmodified upstream revision <code>11a627b</code> used for both tested conversions, so do not download or mix in a different copy. <code>stock-install/NOTICE.md</code> records its source and license, and <code>stock-install/SHA256SUMS.txt</code> lists the exact file hashes.</li>
-<li>On Windows, the extracted folder also contains <strong>Stock-Install.cmd</strong>, a menu that runs the steps below in order. Double-click it and use choices 1 to 5; the two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.</li>
+<li>The stock installer is already inside the extracted folder, in <code>stock-install/</code>. It is the unmodified upstream revision <code>11a627b</code> used for both tested conversions, so do not download or mix in a different copy or edit its files. <code>stock-install/NOTICE.md</code> records its source and license, and <code>stock-install/SHA256SUMS.txt</code> lists the exact file hashes.</li>
+<li>On Windows, the extracted folder also contains <strong>Stock-Install.cmd</strong>, a menu that runs the steps below in order. Before showing the menu it checks every bundled installer file against <code>stock-install/SHA256SUMS.txt</code> and stops without running anything if a file is missing or changed. Use choices 1, 2, 3, 4 and 5, optionally <strong>D</strong> to download and verify both OpenWrt images early, <strong>G</strong> to open this chapter in <code>GUIDE.html</code>, or <strong>Q</strong> to quit. The two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.</li>
 </ol>
 <p>On <strong>Windows</strong> (manual route), open the <code>stock-install</code> folder inside the extracted handbook, click its address bar, type <code>powershell</code> and press Enter. The prompt should start with <code>PS</code> and show that folder. Check that the files are present:</p>
 <pre><code class="language-powershell">Get-ChildItem flash.ps1, firmware\fwflash.ps1
@@ -415,8 +416,12 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 </tbody>
 </table></div>
 <p>Too many wrong password attempts (about five) temporarily block the Jio login. If that happens, stop, wait, confirm the password, close other admin sessions, and try again once.</p>
+<p><strong>Optional online pre-download on Windows:</strong> choice <strong>D</strong> in <code>Stock-Install.cmd</code>, or the command below, downloads both pinned OpenWrt images and verifies each image's SHA-256 against the pinned manifest. It reads nothing from the router, makes no router changes and needs no router password:</p>
+<pre><code class="language-powershell">.\firmware\fwflash.ps1 6j01 -DownloadOnly
+</code></pre>
+<p>The images are kept in <code>stock-install\firmware\downloads\6j01\</code>. Step 6 checks them again before use, so you can also skip this step and let the installer download them. If a download fails, check the computer's internet connection and try again; never replace the files with images from another source.</p>
 <h2>Step 5 — Unlock and save the stock backup first</h2>
-<p>On <strong>Windows</strong> (in <code>Stock-Install.cmd</code>: choice <strong>4</strong>; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up):</p>
+<p>On <strong>Windows</strong> (in <code>Stock-Install.cmd</code>: choice <strong>4</strong>; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up). The menu resets that permission at the start of every backup attempt, so a failed backup keeps choice 5 blocked until a later backup succeeds:</p>
 <pre><code class="language-powershell">.\flash.ps1 backup --key $HOME\.ssh\idu_rsa
 </code></pre>
 <p>On <strong>macOS or Linux</strong>:</p>
@@ -450,7 +455,7 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 <pre><code class="language-sh">sudo ./flash.sh flash --key ~/.ssh/idu_rsa
 </code></pre>
 <p><code>6j01</code> is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select <code>6101</code> or <code>6j11</code>. The installer lists the files it will write and asks you to type <code>6j01</code> to continue. Type <code>6j01</code> and press Enter. On your first run, do not skip this confirmation with <code>-Yes</code> (Windows) or <code>--yes</code> (macOS/Linux, an option of <code>firmware/fwflash.sh</code>). If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.</p>
-<p>Both images come from the tool's pinned <code>fw-2026.10</code> manifest. The installer verifies them against these values and refuses a bad copy:</p>
+<p>Both images come from the tool's pinned <code>fw-2026.10</code> manifest on the upstream GitHub release page. No firmware binary is included in this handbook ZIP; choice <strong>D</strong> or the installer downloads them from that pinned release. The installer checks each image's SHA-256 against the pinned manifest and refuses a bad copy:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -485,6 +490,7 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 <li>Waits up to 3 minutes for the permanent system and finishes with: <code>done. Permanent OpenWrt is up on the same router at http://192.168.1.1 - LuCI, root, no password.</code></li>
 </ol>
 <p><strong>Messages that are normal.</strong> The router drops the connection while rebooting. A line such as <code>Commencing upgrade. Closing all shell sessions.</code> followed by <code>Command failed: ubus call system sysupgrade ... (Connection failed)</code> is the expected disconnect, not a failure. The installer pauses, waits and then verifies the result itself.</p>
+<p><strong>If the installer stops early.</strong> The Windows menu reads the installer's output. If it stopped before the line <code>[*] writing the idle UBI slot</code> (for example a download or unlock error, or a mistyped confirmation), nothing should have been written and the menu lets you choose 5 again with the same backup. Once it stops at or after that line, the menu refuses choice 5 for the rest of that menu session, because the spare slot may already be written even if the installer's last message says the slot was not written. Keep the router powered and follow the table below.</p>
 <p><strong>While it runs:</strong> leave the router's power and the Ethernet cable connected, do not close the PowerShell or Terminal window, and do not start a second flash, upload, or reboot by hand. The whole process takes several minutes. If the installer stops with an error, note the exact last lines and see the table below before doing anything else.</p>
 <h2>Step 7 — First login and checks</h2>
 <ol>
@@ -512,6 +518,11 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 <td>Stop. Do not use <code>--force</code>. Keep the unit as it is and ask for help with its exact version, or read the bundled <code>stock-install/README.md</code> and <code>stock-install/docs/BREEZE.md</code>.</td>
 </tr>
 <tr>
+<td><code>Stock-Install.cmd</code> stops with <code>does not match its recorded SHA-256</code> or <code>missing bundled installer file</code></td>
+<td>A file in <code>stock-install/</code> is missing, changed or incompletely extracted.</td>
+<td>Nothing was run. Do not edit files or bypass the check. Extract <code>JIDU6701-Guide.zip</code> again into a fresh folder and use that copy.</td>
+</tr>
+<tr>
 <td>Password rejected or login blocked</td>
 <td>The stock firmware temporarily locks the admin login after about five wrong attempts.</td>
 <td>Stop retrying, wait for the lockout to clear, confirm the admin password, close all Jio browser sessions and try once more.</td>
@@ -530,6 +541,16 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 <td>Installer stops before writing anything, with an SSH, model, fingerprint or image error</td>
 <td>The safety checks refused the run.</td>
 <td>Read the exact message. Nothing should have been written to flash. Confirm the router still opens the Jio page at <code>192.168.31.1</code>, then diagnose before retrying.</td>
+</tr>
+<tr>
+<td>Image download fails before flashing</td>
+<td>The computer could not reach the pinned upstream release, or a downloaded file failed its SHA-256 check.</td>
+<td>Check the internet connection, disable VPN or proxy interference, and retry choice <strong>D</strong> or <strong>5</strong>. Never substitute an image from another source or skip the hash check. If the pinned upstream release is no longer available, stop and ask for help.</td>
+</tr>
+<tr>
+<td>Installer stops after <code>[*] writing the idle UBI slot</code>, or mentions <code>fw_setenv</code>, <code>Cannot open /dev/ubi</code>, <code>environment not initialized</code> or an on-router script failure</td>
+<td>The spare slot may already be written, even if an installer error line says <code>the slot was not written</code>. The menu blocks another install attempt in that session.</td>
+<td>Do not choose 5 again and do not cut power. Check whether <code>http://192.168.1.1</code> answers, keep the router powered, and read the bundled <code>stock-install/docs/TROUBLESHOOTING.md</code> and <code>stock-install/docs/models/JIDU6701.md</code>. Recovery beyond that is technician-level UART/TFTP and was not tested for this handbook.</td>
 </tr>
 <tr>
 <td>Installer wrote the spare slot, then reports no OpenWrt at <code>192.168.1.1</code> after 200 seconds</td>
@@ -771,7 +792,7 @@ For a bridged AP, use the same subnet and a different unused management address.
 <p>Only accept an SSH host key after comparing its fingerprint with a trusted record or an independent local console. If the key changed unexpectedly, cancel and investigate. If SSH, tar or compatible scp support is missing, use LuCI. Do not expose SSH on the internet.</p>
 <p>Option 6 is limited to the tested <strong>25.12.6 r33311-981c978eff SquashFS → 25.12.7</strong> profile. It stops on different builds by version, revision or filesystem, including devices already on 25.12.7. It cannot verify every custom partition layout. It stages an image in RAM and removes it after the check when the connection is available. <strong>You review warnings and confirm the final upgrade in LuCI.</strong> A failed dry run is a stop signal.</p>
 <h2>What is inside</h2>
-<p>The public ZIP includes the handbook, the Windows helper, the pinned <code>stock-install/</code> installer files with their license, and tests. The <code>START.cmd</code> helper has no Python dependency. The stock installer needs Python 3 and runs its own setup when you follow <a href="#stock">Install OpenWrt on a stock JIDU6701</a>; <code>Stock-Install.cmd</code> only runs the bundled stock-install commands with the documented JIDU6701 options. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. <code>START.cmd</code> will not configure your radios, change Windows networking, reset your router or write a partition.</p>
+<p>The public ZIP includes the handbook, the Windows helper, the pinned <code>stock-install/</code> installer files with their license, and tests. The <code>START.cmd</code> helper has no Python dependency. The stock installer needs Python 3 and runs its own setup when you follow <a href="#stock">Install OpenWrt on a stock JIDU6701</a>. <code>Stock-Install.cmd</code> first verifies the bundled files against <code>stock-install/SHA256SUMS.txt</code> and stops if any are missing or changed; it then runs only the documented JIDU6701 commands (create key, detect, check, optional image pre-download, backup, install) with no force or skip switch. The personal ZIP includes the cached OpenWrt firmware and the handbook. The packaging step uses an explicit file list and does not collect backups. Never add a private file to either package. <code>START.cmd</code> will not configure your radios, change Windows networking, reset your router or write a partition.</p>
 <p><a href="#backups">Backups</a> · <a href="#start">Home</a></p>
 <a class="back" href="#top">↑ Back to contents</a></section><section id="backups"><small>06 &nbsp; / &nbsp; START HERE</small><h1>Back up before changing anything</h1>
 <h2>Know which file you have</h2>
@@ -1188,7 +1209,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </tbody>
 </table></div>
 <h2>Stock conversion recovery limits</h2>
-<p>Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the <a href="#stock">stock install walkthrough</a> and the notes bundled in <code>stock-install/</code> (start with <code>stock-install/docs/TROUBLESHOOTING.md</code> and <code>stock-install/docs/models/JIDU6701.md</code>). Do not force an image, use the Jio web uploader, or write another unit's partitions.</p>
+<p>Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the <a href="#stock">stock install walkthrough</a> and the notes bundled in <code>stock-install/</code> (start with <code>stock-install/docs/TROUBLESHOOTING.md</code> and <code>stock-install/docs/models/JIDU6701.md</code>). If the Windows menu or installer stops at or after the <code>writing the idle UBI slot</code> line, the spare slot may already hold OpenWrt even when an error message says the slot was not written; do not retry the flash or cut power. Do not force an image, use the Jio web uploader, or write another unit's partitions.</p>
 <h2>A rehearsal that does not touch flash</h2>
 <ol>
 <li>Save an encrypted backup using option <strong>5</strong> on a working router. Use <strong>8</strong> to locate it.</li>
@@ -1242,7 +1263,7 @@ c2792d7071bfc94512d43771676e73b42f4522c6a03de70ed05c8db44e288ddb
 </tr>
 <tr>
 <td>Stock install stops or reports an error</td>
-<td>Note the exact message. If it stopped before writing, confirm the Jio page still opens at <code>192.168.31.1</code>. If it wrote the factory stage and no OpenWrt answers at <code>192.168.1.1</code> after 200 seconds, keep power steady and read the recovery rows on the <a href="#stock">install page</a> before retrying. Never force an image.</td>
+<td>Note the exact message. If it stopped before <code>writing the idle UBI slot</code>, confirm the Jio page still opens at <code>192.168.31.1</code>. If it reached that line, or mentions <code>fw_setenv</code> or <code>/dev/ubi</code>, do not retry the flash and keep power steady; the spare slot may already be written even if the message says the slot was not written. If it wrote the factory stage and no OpenWrt answers at <code>192.168.1.1</code> after 200 seconds, read the recovery rows on the <a href="#stock">install page</a>. Never force an image.</td>
 </tr>
 <tr>
 <td>After an install, <code>192.168.1.1</code> does not open</td>
@@ -1428,7 +1449,7 @@ sha256sum bin/targets/mediatek/filogic/*jidu6j01*sysupgrade.bin
 </tr>
 <tr>
 <td><code>tools/StockInstall.ps1</code> and <code>Stock-Install.cmd</code></td>
-<td>Windows menu that runs the bundled stock installer with the documented JIDU6701 options</td>
+<td>Windows menu that verifies the bundled stock installer hashes, then runs the documented JIDU6701 commands and install retry rules</td>
 </tr>
 <tr>
 <td><code>stock-install/</code></td>
@@ -1461,7 +1482,7 @@ git diff --check
 <pre><code class="language-sh">python3.13 -m pip install -r stock-install/requirements.txt
 (cd stock-install &amp;&amp; python3.13 -m unittest discover -s tests)
 </code></pre>
-<p>Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and <code>tools/package.py</code> verify every vendored <code>stock-install/</code> file against <code>stock-install/SHA256SUMS.txt</code>; the Ubuntu CI job runs the bundled project's tests. <code>Stock-Install.cmd</code> is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the backup gate, the incomplete-key guard and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.</p>
+<p>Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and <code>tools/package.py</code> verify every vendored <code>stock-install/</code> file against <code>stock-install/SHA256SUMS.txt</code>; the Ubuntu CI job runs the bundled project's tests. <code>Stock-Install.cmd</code> is handbook code, not upstream. Its guard test checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the startup SHA-256 verification of the bundled files (and refusal of tampered or missing files), the backup gate and its reset after a failed backup, the incomplete-key guard, the install cancellation and retry rules (retry allowed only before the write stage), and a bundled <code>fwflash.ps1 -DryRun</code> run under Windows PowerShell 5.1. It uses temporary stub scripts and a throwaway profile; no router is contacted. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.</p>
 <h2>Publish a change</h2>
 <ol>
 <li>Create a focused branch. Explain which layout, version, hardware and symptom you are addressing. Separate field observations from proposals.</li>
@@ -1472,7 +1493,7 @@ git diff --check
 <li>Never edit a file inside <code>stock-install/</code> in place. To move to a new upstream revision, copy the chosen upstream files verbatim, record the new commit, license and omitted files in <code>stock-install/NOTICE.md</code>, regenerate <code>stock-install/SHA256SUMS.txt</code>, update the handbook text and tests, and rerun both test suites. Check the upstream license first and keep its notice and attribution.</li>
 </ol>
 <h2>Release checks</h2>
-<p>The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant guard tests. After committing changes, run <code>python tools/package.py</code> to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.</p>
+<p>The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant and stock-menu guard tests. After committing changes, run <code>python tools/package.py</code> to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.</p>
 <h2>Suggested field report</h2>
 <pre><code class="language-text">Retail model / hardware revision:
 OpenWrt release / target:
@@ -1634,7 +1655,7 @@ Rollback outcome:
 <p>These readings describe one unit at a single point in time. The link speed does not measure internet throughput.</p>
 <p>This exercise restored a recent same-version configuration on a working system. It does not establish restoration after a factory reset, a failed flash, a different release or a different router. Wireless association and traffic counters do not prove that a person browsed successfully from the client.</p>
 <h2>Unit B — second conversion, install only</h2>
-<p><strong>28 December 2026.</strong> Unit B was converted from Jio stock to OpenWrt using the same <code>idu-unlock</code> Route A, the same pinned factory stage and the same official 25.12.6 sysupgrade as Unit A. Both conversions used upstream revision <code>11a627b</code>, which is now bundled unmodified in <code>stock-install/</code> with its license and file hashes. The optional Windows menu <code>Stock-Install.cmd</code> was added afterwards and runs the same documented commands; it was not part of these two conversions.</p>
+<p><strong>28 December 2026.</strong> Unit B was converted from Jio stock to OpenWrt using the same <code>idu-unlock</code> Route A, the same pinned factory stage and the same official 25.12.6 sysupgrade as Unit A. Both conversions used upstream revision <code>11a627b</code>, which is now bundled unmodified in <code>stock-install/</code> with its license and file hashes. The optional Windows menu <code>Stock-Install.cmd</code> was added afterwards and runs the same documented commands; it was not part of these two conversions. Its later integrity check, image pre-download option and install retry rules were checked only by offline tests.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1797,7 +1818,7 @@ function drawChecks() {
 }
 el("profile").onchange = drawChecks;
 el("draft").onclick = () => {
-  const lines = ["JIDU6701 / Guide 2.4 / Self-reported field test", layouts[el("profile").value][0],
+  const lines = ["JIDU6701 / Guide 2.5 / Self-reported field test", layouts[el("profile").value][0],
     el("progress").textContent, ...[...el("checks").querySelectorAll("label")].map(label =>
     label.querySelector("select").value + " - " + label.firstChild.textContent)];
   const link = document.createElement("a");

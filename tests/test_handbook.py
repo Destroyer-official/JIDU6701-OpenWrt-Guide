@@ -50,11 +50,14 @@ class HandbookTests(unittest.TestCase):
         stock = (ROOT / 'docs/stock.md').read_text(encoding='utf-8')
         for required in ['\\flash.ps1 detect', '\\flash.ps1 backup --key $HOME\\.ssh\\idu_rsa',
                          'firmware\\fwflash.ps1 6j01 -Router 192.168.31.1 -Key $HOME\\.ssh\\idu_rsa',
+                         'firmware\\fwflash.ps1 6j01 -DownloadOnly',
                          'sudo ./flash.sh flash --key ~/.ssh/idu_rsa', 'R3.2.3', 'R2.0.19.5',
                          'https://github.com/wpfyorg/idu-unlock', 'mtd6', '192.168.1.1',
                          'mkdir -p ~/.ssh && chmod 700 ~/.ssh', 'briefly passwordless for root',
                          'DoS-prevention', '--yes', 'stock-install/', 'Stock-Install.cmd',
-                         '11a627b', 'stock-install/NOTICE.md', 'PolyForm Noncommercial License 1.0.0']:
+                         '11a627b', 'stock-install/NOTICE.md', 'PolyForm Noncommercial License 1.0.0',
+                         'SHA256SUMS.txt', 'does not match its recorded SHA-256',
+                         'writing the idle UBI slot', 'No firmware binary is included']:
             self.assertIn(required, stock)
         for avoided in ['--password', 'not bundled', 'does not bundle', 'not redistribute',
                         'Open [github.com/wpfyorg/idu-unlock](https://github.com/wpfyorg/idu-unlock) in a browser',
@@ -78,9 +81,19 @@ class HandbookTests(unittest.TestCase):
         for bad in ['--force', '-Yes', '--yes', '--password']:
             self.assertNotIn(bad, launcher)
         for needed in ["'detect'", "'check'", "'backup', '--key'", "'6j01', '-Router', '192.168.31.1', '-Key'",
-                       'Type INSTALL', 'firmware\\fwflash.ps1', 'run choice 4 first', '$BackupDone']:
+                       "'6j01', '-DownloadOnly'", 'Type INSTALL', 'firmware\\fwflash.ps1',
+                       'run choice 4 first', '$BackupDone', 'Test-BundledIntegrity', 'Get-FileHash',
+                       'does not match its recorded SHA-256', 'already ran in this menu session',
+                       'Test-InstallStoppedBeforeWrite', 'writing the idle UBI slot']:
             self.assertIn(needed, launcher)
-        self.assertIn('choice 5 stays blocked until this succeeds', (ROOT / 'docs/stock.md').read_text(encoding='utf-8'))
+        self.assertIn('choice 5 stays blocked until this succeeds', stock)
+        self.assertIn('does not match its recorded SHA-256', stock)
+        self.assertIn('writing the idle UBI slot', stock)
+        windows = (ROOT / 'docs/windows.md').read_text(encoding='utf-8')
+        for extra in ['SHA256SUMS.txt', 'no force or skip switch']:
+            self.assertIn(extra, windows)
+        self.assertIn('writing the idle UBI slot', (ROOT / 'docs/recovery.md').read_text(encoding='utf-8'))
+        self.assertIn('writing the idle UBI slot', (ROOT / 'docs/troubleshooting.md').read_text(encoding='utf-8'))
         cmd = (ROOT / 'Stock-Install.cmd').read_text(encoding='utf-8')
         self.assertIn('tools\\StockInstall.ps1', cmd)
 
@@ -112,6 +125,8 @@ class HandbookTests(unittest.TestCase):
         self.assertIn('11a627b68113c4769a30e955b705c2a62a16ca95', notice)
         self.assertIn('idu-unlock', notice)
         self.assertIn('PolyForm Noncommercial License 1.0.0', notice)
+        self.assertIn('pull requests #28 and #32', notice)
+        self.assertIn('SHA256SUMS.txt', notice)
         manifest = json.loads((stock / 'firmware/manifest.json').read_text(encoding='utf-8'))
         images = manifest['models']['6j01']['images']
         self.assertEqual(images['factory']['sha256'], 'c2644c167e251462203b8f603029ec58c1115060fa05de3debc350edce05a6ca')
@@ -120,16 +135,17 @@ class HandbookTests(unittest.TestCase):
         self.assertEqual(images['sysupgrade']['size'], 10055970)
 
     def test_release_version_labels(self):
-        self.assertIn('OPENWRT HANDBOOK / 2.4', HTML)
+        self.assertIn('OPENWRT HANDBOOK / 2.5', HTML)
+        self.assertNotIn('OPENWRT HANDBOOK / 2.4', HTML)
         js = (ROOT / 'tools/guide.js').read_text(encoding='utf-8')
-        self.assertIn('Guide 2.4', js)
-        self.assertNotIn('Guide 2.3', js)
+        self.assertIn('Guide 2.5', js)
+        self.assertNotIn('Guide 2.4', js)
         # .github is in the repository but not in the public ZIP, so only check it in a checkout.
         template = ROOT / '.github/ISSUE_TEMPLATE/field-report.yml'
         if template.is_file():
             text = template.read_text(encoding='utf-8')
-            self.assertIn('guide 2.4', text)
-            self.assertNotIn('guide 2.3', text)
+            self.assertIn('guide 2.5', text)
+            self.assertNotIn('guide 2.4', text)
 
     def test_bundled_assets(self):
         for item in ['tools/guide.css', 'tools/guide.js']:

@@ -14,7 +14,7 @@ Choose the symptom before taking action. Preserve the known working setup, backu
 
 ## Stock conversion recovery limits
 
-Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the [stock install walkthrough](stock.md) and the notes bundled in `stock-install/` (start with `stock-install/docs/TROUBLESHOOTING.md` and `stock-install/docs/models/JIDU6701.md`). Do not force an image, use the Jio web uploader, or write another unit's partitions.
+Both tested units kept a private stock backup from before flashing. Those backups were never restored, so they are not a verified recovery procedure. If an install from Jio firmware fails, keep power steady, note the exact error and follow the [stock install walkthrough](stock.md) and the notes bundled in `stock-install/` (start with `stock-install/docs/TROUBLESHOOTING.md` and `stock-install/docs/models/JIDU6701.md`). If the Windows menu or installer stops at or after the `writing the idle UBI slot` line, the spare slot may already hold OpenWrt even when an error message says the slot was not written; do not retry the flash or cut power. Do not force an image, use the Jio web uploader, or write another unit's partitions.
 
 ## A rehearsal that does not touch flash
 

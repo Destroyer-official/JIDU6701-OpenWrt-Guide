@@ -8,7 +8,7 @@
 | `tools/render_guide.py` | Combines Markdown into the offline HTML handbook |
 | `tools/guide.css` and `tools/guide.js` | Local navigation, layout, search and planner |
 | `tools/Assistant.ps1` and `START.cmd` | Windows helper for an existing OpenWrt installation and launcher |
-| `tools/StockInstall.ps1` and `Stock-Install.cmd` | Windows menu that runs the bundled stock installer with the documented JIDU6701 options |
+| `tools/StockInstall.ps1` and `Stock-Install.cmd` | Windows menu that verifies the bundled stock installer hashes, then runs the documented JIDU6701 commands and install retry rules |
 | `stock-install/` | Pinned, unmodified subset of `wpfyorg/idu-unlock` at revision `11a627b`, with its license, file hashes and tests. Source and terms: `stock-install/NOTICE.md`. Do not edit these files in place |
 | `tools/check_image.py` | Local metadata and digest checker |
 | `tests/` | Positive and negative safety checks |
@@ -34,7 +34,7 @@ python3.13 -m pip install -r stock-install/requirements.txt
 (cd stock-install && python3.13 -m unittest discover -s tests)
 ```
 
-Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the Ubuntu CI job runs the bundled project's tests. `Stock-Install.cmd` is handbook code, not upstream; its guard test only checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the backup gate, the incomplete-key guard and the quit path. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
+Use a virtual environment for Python. On Windows run the PowerShell tests with Windows PowerShell 5.1 or use a Windows CI runner. The tests need no physical router. The handbook tests and `tools/package.py` verify every vendored `stock-install/` file against `stock-install/SHA256SUMS.txt`; the Ubuntu CI job runs the bundled project's tests. `Stock-Install.cmd` is handbook code, not upstream. Its guard test checks syntax, the fixed JIDU6701 command arguments, the absence of force/skip switches, the startup SHA-256 verification of the bundled files (and refusal of tampered or missing files), the backup gate and its reset after a failed backup, the incomplete-key guard, the install cancellation and retry rules (retry allowed only before the write stage), and a bundled `fwflash.ps1 -DryRun` run under Windows PowerShell 5.1. It uses temporary stub scripts and a throwaway profile; no router is contacted. Preview GUIDE.html offline at narrow and wide widths. Check navigation, keyboard access, search, the planner, printing and the no-script fallback.
 
 ## Publish a change
 
@@ -47,7 +47,7 @@ Use a virtual environment for Python. On Windows run the PowerShell tests with W
 
 ## Release checks
 
-The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant guard tests. After committing changes, run `python tools/package.py` to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.
+The GitHub workflow runs Linux shell and Python tests, rebuilds the handbook, and exercises the Windows assistant and stock-menu guard tests. After committing changes, run `python tools/package.py` to build a deterministic ZIP from the committed public file list in a clean checkout. The script rejects uncommitted edits to tracked files. Verify the resulting digest against the actual download before announcing a release.
 
 ## Suggested field report
 

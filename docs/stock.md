@@ -2,7 +2,7 @@
 
 **This is the complete first-install walkthrough for a JIDU6701 that still shows the Jio interface.** Two physical units were converted from Jio stock firmware to OpenWrt over Ethernet with this route. Read the warnings first. If OpenWrt is already running, skip to [A to Z setup](a-to-z.md).
 
-> **What this does.** The walkthrough uses the community tool [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock), bundled unmodified in this handbook at revision `11a627b` under its PolyForm Noncommercial 1.0.0 license (`stock-install/`). You do not need to download anything from another repository. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.
+> **What this does.** The walkthrough uses the community tool [`wpfyorg/idu-unlock`](https://github.com/wpfyorg/idu-unlock), bundled unmodified in this handbook at revision `11a627b` under its PolyForm Noncommercial 1.0.0 license (`stock-install/`). You do not need to download the installer from another repository. The tool enables root SSH on the stock system, saves a private stock backup, writes a pinned OpenWrt 25.12.6 factory stage to the spare flash slot, boots it, and installs the official OpenWrt 25.12.6 JIDU6J01 sysupgrade. Both tested units finished on OpenWrt without a forced image.
 
 > **Before you continue.** Modify only a router you own or have explicit permission to change. Converting it replaces the Jio software and may void warranty or affect service terms; leave leased equipment unchanged. Use **Ethernet only** from a direct cable between the computer and a router LAN port. Never upload an OpenWrt image through the Jio web page, never use a forced-write option such as `-F` or `--force`, and never disconnect power during a write.
 
@@ -16,6 +16,8 @@
 | Stock backup | Saved before flashing | Saved before flashing; all eight partition files matched the router partition table sizes |
 
 **Two conversions are not a guarantee.** They cover these two units and stock releases. No failed install, power loss, factory-reset router, stock-firmware restore, or other model was tested. Restoring the saved stock files to Jio firmware has not been verified end to end. Uploading an OpenWrt image through the Jio dashboard remains unsupported.
+
+The handbook's Windows menu (`Stock-Install.cmd`) was added after both conversions. It runs the same commands, checks the bundled files against their recorded SHA-256 hashes, can pre-download the OpenWrt images, and refuses to repeat an install once its write step has begun. Those menu checks were verified by offline tests, not by a recorded router conversion.
 
 ## The route in one picture
 
@@ -54,8 +56,8 @@ Fresh OpenWrt 25.12.6 at 192.168.1.1  →  set an admin password  →  A to Z se
 ### 3.1 Extract the handbook and find the bundled installer
 
 1. Download `JIDU6701-Guide.zip` from the [handbook Releases page](https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest) if you have not already done so. Extract the whole ZIP into a writable folder such as **Documents** (on Windows: right-click the ZIP, choose **Extract All**, then open the extracted folder). Never run scripts from inside the ZIP.
-2. The stock installer is already inside the extracted folder, in `stock-install/`. It is the unmodified upstream revision `11a627b` used for both tested conversions, so do not download or mix in a different copy. `stock-install/NOTICE.md` records its source and license, and `stock-install/SHA256SUMS.txt` lists the exact file hashes.
-3. On Windows, the extracted folder also contains **Stock-Install.cmd**, a menu that runs the steps below in order. Double-click it and use choices 1 to 5; the two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.
+2. The stock installer is already inside the extracted folder, in `stock-install/`. It is the unmodified upstream revision `11a627b` used for both tested conversions, so do not download or mix in a different copy or edit its files. `stock-install/NOTICE.md` records its source and license, and `stock-install/SHA256SUMS.txt` lists the exact file hashes.
+3. On Windows, the extracted folder also contains **Stock-Install.cmd**, a menu that runs the steps below in order. Before showing the menu it checks every bundled installer file against `stock-install/SHA256SUMS.txt` and stops without running anything if a file is missing or changed. Use choices 1, 2, 3, 4 and 5, optionally **D** to download and verify both OpenWrt images early, **G** to open this chapter in `GUIDE.html`, or **Q** to quit. The two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.
 
 On **Windows** (manual route), open the `stock-install` folder inside the extracted handbook, click its address bar, type `powershell` and press Enter. The prompt should start with `PS` and show that folder. Check that the files are present:
 
@@ -123,9 +125,17 @@ The command asks for the router admin password. Typing stays hidden. The tool th
 
 Too many wrong password attempts (about five) temporarily block the Jio login. If that happens, stop, wait, confirm the password, close other admin sessions, and try again once.
 
+**Optional online pre-download on Windows:** choice **D** in `Stock-Install.cmd`, or the command below, downloads both pinned OpenWrt images and verifies each image's SHA-256 against the pinned manifest. It reads nothing from the router, makes no router changes and needs no router password:
+
+```powershell
+.\firmware\fwflash.ps1 6j01 -DownloadOnly
+```
+
+The images are kept in `stock-install\firmware\downloads\6j01\`. Step 6 checks them again before use, so you can also skip this step and let the installer download them. If a download fails, check the computer's internet connection and try again; never replace the files with images from another source.
+
 ## Step 5 — Unlock and save the stock backup first
 
-On **Windows** (in `Stock-Install.cmd`: choice **4**; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up):
+On **Windows** (in `Stock-Install.cmd`: choice **4**; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up). The menu resets that permission at the start of every backup attempt, so a failed backup keeps choice 5 blocked until a later backup succeeds:
 
 ```powershell
 .\flash.ps1 backup --key $HOME\.ssh\idu_rsa
@@ -176,7 +186,7 @@ sudo ./flash.sh flash --key ~/.ssh/idu_rsa
 
 `6j01` is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select `6101` or `6j11`. The installer lists the files it will write and asks you to type `6j01` to continue. Type `6j01` and press Enter. On your first run, do not skip this confirmation with `-Yes` (Windows) or `--yes` (macOS/Linux, an option of `firmware/fwflash.sh`). If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.
 
-Both images come from the tool's pinned `fw-2026.10` manifest. The installer verifies them against these values and refuses a bad copy:
+Both images come from the tool's pinned `fw-2026.10` manifest on the upstream GitHub release page. No firmware binary is included in this handbook ZIP; choice **D** or the installer downloads them from that pinned release. The installer checks each image's SHA-256 against the pinned manifest and refuses a bad copy:
 
 | Image | Purpose | Size | SHA-256 |
 |---|---|---|---|
@@ -193,6 +203,8 @@ The progress on the tested install looked like this:
 6. Waits up to 3 minutes for the permanent system and finishes with: `done. Permanent OpenWrt is up on the same router at http://192.168.1.1 - LuCI, root, no password.`
 
 **Messages that are normal.** The router drops the connection while rebooting. A line such as `Commencing upgrade. Closing all shell sessions.` followed by `Command failed: ubus call system sysupgrade ... (Connection failed)` is the expected disconnect, not a failure. The installer pauses, waits and then verifies the result itself.
+
+**If the installer stops early.** The Windows menu reads the installer's output. If it stopped before the line `[*] writing the idle UBI slot` (for example a download or unlock error, or a mistyped confirmation), nothing should have been written and the menu lets you choose 5 again with the same backup. Once it stops at or after that line, the menu refuses choice 5 for the rest of that menu session, because the spare slot may already be written even if the installer's last message says the slot was not written. Keep the router powered and follow the table below.
 
 **While it runs:** leave the router's power and the Ethernet cable connected, do not close the PowerShell or Terminal window, and do not start a second flash, upload, or reboot by hand. The whole process takes several minutes. If the installer stops with an error, note the exact last lines and see the table below before doing anything else.
 
@@ -211,10 +223,13 @@ The progress on the tested install looked like this:
 | What you see | What it means | What to do |
 |---|---|---|
 | `check` prints `NO` | Neither known unlock route is available on this stock build. | Stop. Do not use `--force`. Keep the unit as it is and ask for help with its exact version, or read the bundled `stock-install/README.md` and `stock-install/docs/BREEZE.md`. |
+| `Stock-Install.cmd` stops with `does not match its recorded SHA-256` or `missing bundled installer file` | A file in `stock-install/` is missing, changed or incompletely extracted. | Nothing was run. Do not edit files or bypass the check. Extract `JIDU6701-Guide.zip` again into a fresh folder and use that copy. |
 | Password rejected or login blocked | The stock firmware temporarily locks the admin login after about five wrong attempts. | Stop retrying, wait for the lockout to clear, confirm the admin password, close all Jio browser sessions and try once more. |
 | Unlock starts, then says the router never called back | The router could not reach the small callback server on the computer. | Confirm same LAN and no VPN, allow Python on Private networks, run PowerShell as Administrator, disable other adapters, or pass `--address` with the computer's Ethernet IPv4 address from `ipconfig`. |
 | `cannot listen on port 80` or `already in use` | Another program owns port 80 or Windows denied the port. | Close the program using port 80, or reopen PowerShell as Administrator and retry. `netstat -ano \| findstr :80` lists the holder. |
 | Installer stops before writing anything, with an SSH, model, fingerprint or image error | The safety checks refused the run. | Read the exact message. Nothing should have been written to flash. Confirm the router still opens the Jio page at `192.168.31.1`, then diagnose before retrying. |
+| Image download fails before flashing | The computer could not reach the pinned upstream release, or a downloaded file failed its SHA-256 check. | Check the internet connection, disable VPN or proxy interference, and retry choice **D** or **5**. Never substitute an image from another source or skip the hash check. If the pinned upstream release is no longer available, stop and ask for help. |
+| Installer stops after `[*] writing the idle UBI slot`, or mentions `fw_setenv`, `Cannot open /dev/ubi`, `environment not initialized` or an on-router script failure | The spare slot may already be written, even if an installer error line says `the slot was not written`. The menu blocks another install attempt in that session. | Do not choose 5 again and do not cut power. Check whether `http://192.168.1.1` answers, keep the router powered, and read the bundled `stock-install/docs/TROUBLESHOOTING.md` and `stock-install/docs/models/JIDU6701.md`. Recovery beyond that is technician-level UART/TFTP and was not tested for this handbook. |
 | Installer wrote the spare slot, then reports no OpenWrt at `192.168.1.1` after 200 seconds | The temporary system did not answer. | Do not switch power off and on repeatedly and do not retry blindly. Check the Ethernet link and try `http://192.168.1.1`. Read the bundled `stock-install/docs/models/JIDU6701.md` and `stock-install/firmware/README.md`; UART recovery is documented there as the fallback, but no UART pin photo is published and it was not needed on the tested units. |
 | Installer refuses the sysupgrade or reports a different router identity | A safety check failed. | Stop. Never force the image. Record the exact message and ask for help before retrying; the unit may still be in the temporary system at `192.168.1.1`. |
 | `http://192.168.1.1` does not open after the success message | The computer did not take a new lease or is using another adapter. | Wait, disable Wi-Fi and USB tethering, check the Ethernet adapter with `ipconfig`, unplug and replug the cable, then try again. |
