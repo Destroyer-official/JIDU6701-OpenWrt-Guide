@@ -356,7 +356,7 @@ Fresh OpenWrt 25.12.6 at 192.168.1.1  →  set an admin password  →  A to Z se
 <ol>
 <li>Download <code>JIDU6701-Guide.zip</code> from the <a href="https://github.com/Destroyer-official/JIDU6701-OpenWrt-Guide/releases/latest">handbook Releases page</a> if you have not already done so. Extract the whole ZIP into a writable folder such as <strong>Documents</strong> (on Windows: right-click the ZIP, choose <strong>Extract All</strong>, then open the extracted folder). Never run scripts from inside the ZIP.</li>
 <li>The stock installer is already inside the extracted folder, in <code>stock-install/</code>. It is the unmodified upstream revision <code>11a627b</code> used for both tested conversions, so do not download or mix in a different copy or edit its files. <code>stock-install/NOTICE.md</code> records its source and license, and <code>stock-install/SHA256SUMS.txt</code> lists the exact file hashes.</li>
-<li>On Windows, the extracted folder also contains <strong>Stock-Install.cmd</strong>, a menu that runs the steps below in order. Before showing the menu it checks every bundled installer file against <code>stock-install/SHA256SUMS.txt</code> and stops without running anything if a file is missing or changed. Use choices 1, 2, 3, 4 and 5, optionally <strong>D</strong> to download and verify both OpenWrt images early, <strong>G</strong> to open this chapter in <code>GUIDE.html</code>, or <strong>Q</strong> to quit. The two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.</li>
+<li>On Windows, the extracted folder also contains <strong>Stock-Install.cmd</strong>, a menu that runs the steps below in order. Before showing the menu it checks every bundled installer file against <code>stock-install/SHA256SUMS.txt</code> and stops without running anything if a file is missing or changed. Use choices 1, 2, 3, 4 and 5, optionally <strong>D</strong> to download and verify the pinned OpenWrt images early, <strong>G</strong> to open this chapter in <code>GUIDE.html</code>, or <strong>Q</strong> to quit. The two recorded conversions used the command line, and the menu was added later to run the same commands. You can still type the commands yourself as shown below.</li>
 </ol>
 <p>On <strong>Windows</strong> (manual route), open the <code>stock-install</code> folder inside the extracted handbook, click its address bar, type <code>powershell</code> and press Enter. The prompt should start with <code>PS</code> and show that folder. Check that the files are present:</p>
 <pre><code class="language-powershell">Get-ChildItem flash.ps1, firmware\fwflash.ps1
@@ -416,10 +416,10 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 </tbody>
 </table></div>
 <p>Too many wrong password attempts (about five) temporarily block the Jio login. If that happens, stop, wait, confirm the password, close other admin sessions, and try again once.</p>
-<p><strong>Optional online pre-download on Windows:</strong> choice <strong>D</strong> in <code>Stock-Install.cmd</code>, or the command below, downloads both pinned OpenWrt images and verifies each image's SHA-256 against the pinned manifest. It reads nothing from the router, makes no router changes and needs no router password:</p>
+<p><strong>Optional online pre-download on Windows:</strong> choice <strong>D</strong> in <code>Stock-Install.cmd</code>, or the command below, downloads the three pinned OpenWrt images and verifies each image's SHA-256 against the pinned manifest: the factory stage, the sysupgrade and the official initramfs kernel. It reads nothing from the router, makes no router changes and needs no router password:</p>
 <pre><code class="language-powershell">.\firmware\fwflash.ps1 6j01 -DownloadOnly
 </code></pre>
-<p>The images are kept in <code>stock-install\firmware\downloads\6j01\</code>. Step 6 checks them again before use, so you can also skip this step and let the installer download them. If a download fails, check the computer's internet connection and try again; never replace the files with images from another source.</p>
+<p>The images are kept in <code>stock-install\firmware\downloads\6j01\</code>. Step 6 verifies the two images it uses again before use, so you can also skip this step and let the installer download them. If a download fails, check the computer's internet connection and try again; never replace the files with images from another source.</p>
 <h2>Step 5 — Unlock and save the stock backup first</h2>
 <p>On <strong>Windows</strong> (in <code>Stock-Install.cmd</code>: choice <strong>4</strong>; choice 5 stays blocked until this succeeds in the same menu session, so restart the menu and choose 4 again if you closed it after backing up). The menu resets that permission at the start of every backup attempt, so a failed backup keeps choice 5 blocked until a later backup succeeds:</p>
 <pre><code class="language-powershell">.\flash.ps1 backup --key $HOME\.ssh\idu_rsa
@@ -455,7 +455,7 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 <pre><code class="language-sh">sudo ./flash.sh flash --key ~/.ssh/idu_rsa
 </code></pre>
 <p><code>6j01</code> is the image family for JIDU6701 in the tool's manifest, not the name printed on the sticker. Never select <code>6101</code> or <code>6j11</code>. The installer lists the files it will write and asks you to type <code>6j01</code> to continue. Type <code>6j01</code> and press Enter. On your first run, do not skip this confirmation with <code>-Yes</code> (Windows) or <code>--yes</code> (macOS/Linux, an option of <code>firmware/fwflash.sh</code>). If the unit is still locked, the installer runs the unlocker itself and asks for the admin password.</p>
-<p>Both images come from the tool's pinned <code>fw-2026.10</code> manifest on the upstream GitHub release page. No firmware binary is included in this handbook ZIP; choice <strong>D</strong> or the installer downloads them from that pinned release. The installer checks each image's SHA-256 against the pinned manifest and refuses a bad copy:</p>
+<p>The two images used for the install come from the tool's pinned <code>fw-2026.10</code> manifest on the upstream GitHub release page. No firmware binary is included in this handbook ZIP; choice <strong>D</strong> or the installer downloads them from that pinned release. The installer checks each image's SHA-256 against the pinned manifest and refuses a bad copy:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -480,9 +480,10 @@ ssh-keygen -t rsa -b 2048 -f ~/.ssh/idu_rsa
 </tr>
 </tbody>
 </table></div>
+<p>Choice <strong>D</strong> also caches a third file from the same manifest, the official temporary-system image <code>openwrt-25.12.6-mediatek-filogic-jiorouter_ax6000-jidu6j01-initramfs-kernel.bin</code> (9,315,004 bytes, SHA-256 <code>16227e90fdde6669a8b71de5bec8020f980065bbee843101ace2004e1892de76</code>). The tested install does not use that file; it is the image the untested UART/TFTP route would boot.</p>
 <p>The progress on the tested install looked like this:</p>
 <ol>
-<li>Verifies or downloads both images. Each line ends in <code>(verified)</code> or <code>(cached)</code>.</li>
+<li>Verifies or downloads the two images it needs (factory stage and sysupgrade). Each line ends in <code>(verified)</code> or <code>(cached)</code>.</li>
 <li>Checks root SSH and the connected hardware: <code>[+] connected hardware is JIDU6701</code>. It also fingerprints the router's factory (MFG) partition.</li>
 <li>Uploads the factory stage and a small on-router script. The script writes the spare slot (<code>[+] target: /dev/mtd6 (6)</code>), points U-Boot at it and reboots.</li>
 <li>Waits up to 3 minutes for the temporary OpenWrt system at <code>192.168.1.1</code>, then confirms that its MFG fingerprint matches the stock router before uploading anything else.</li>

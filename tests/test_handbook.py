@@ -57,8 +57,14 @@ class HandbookTests(unittest.TestCase):
                          'DoS-prevention', '--yes', 'stock-install/', 'Stock-Install.cmd',
                          '11a627b', 'stock-install/NOTICE.md', 'PolyForm Noncommercial License 1.0.0',
                          'SHA256SUMS.txt', 'does not match its recorded SHA-256',
-                         'writing the idle UBI slot', 'No firmware binary is included']:
+                         'writing the idle UBI slot', 'No firmware binary is included',
+                         'downloads the three pinned OpenWrt images',
+                         '16227e90fdde6669a8b71de5bec8020f980065bbee843101ace2004e1892de76',
+                         'Verifies or downloads the two images it needs']:
             self.assertIn(required, stock)
+        for stale in ['both pinned OpenWrt images', 'download and verify both OpenWrt images',
+                      'Both images come from']:
+            self.assertNotIn(stale, stock)
         for avoided in ['--password', 'not bundled', 'does not bundle', 'not redistribute',
                         'Open [github.com/wpfyorg/idu-unlock](https://github.com/wpfyorg/idu-unlock) in a browser',
                         'Choose **Code → Download ZIP**', 'idu-unlock-main']:
